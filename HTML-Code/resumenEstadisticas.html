@@ -1,0 +1,89 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS-Code/resumenEstadisticas.css">
+
+<section class="resumen-estadisticas" id="resumenEstadisticas" aria-label="Resumen general el gimnasio">
+    <div class="resumen-grid" id="seumenGrid">
+
+        <!-- Cilentes activos (harcodeado)-->
+        <article class="kpi-card" data-kpi="clientes_activos">
+            <div class="kpi-header">
+                <span class="kpi-title">CLIENTES ACTIVOS</span>
+                <span class="kpi-badge kpi-badge--info">Activos</span>
+            </div>
+            <div class="kpi-value" data-field="valor">184</div>
+            <div class="kpi-footer">
+                <span class="kpi-trend kpi-trend--up" data-field="tendencia">
+                    <span class="trend-arrow" aria-hidden="true">▲</span>
+                    <span data-field="porcentaje">+8.2%</span>
+                </span>
+                <span class="kpi-compare" data-field="comaprativa">vs mes anterior (170)</span>
+            </div>
+        </article>
+        <!--Membresías por vencer (hardcodeado)-->
+        <article class="kpi-card" data-kpi="membresias_por_vencer">
+            <div class="kpi-header">
+                <span class="kpi-title"> MEMBRESÍAS POR VENCER</span>
+                <span class="kpi-badge kpi-badge--warn">Prox 7 días</span>
+            </div>
+            <div class="kpi-value" data-field="valor">19</div>
+            <div class="kpi-footer">
+                <span class="kpi-trend kpi-trend--down" data-field="tendencia">
+                    <span class="trend-arrow" aria-hidden="true">▼</span>
+                    <span data-field="porcentaje">-13.6%</span>
+                </span>
+                <span class="kpi-compare" data-field="comaprativa">vs mes anterior (22)</span>
+            </div>
+        </article>
+        <!--Membresias venciads (harcodeado)-->
+        <article class="kpi-card" data-kpi="membresias_vencidas">
+            <div class="kpi-header">
+                <span class="kpi-title">MEMBRESÍAS VENCIDAS</span>
+                <span class="kpi-badge kpi-badge--danger">Sin renovar</span> 
+            </div>
+            <div class="kpi-value" data-field="valor">11</div>
+            <div class="kpi-footer">
+                <span class="kpi-trend kpi-trend--up-bad" data-field="tendencia">
+                    <span class="trend-arrow" aria-hidden="true">▲</span>
+                    <span data-field="porcentaje" >+10.0%</span>
+                </span>
+                <span class="kpi-compare" data-field="comaprativa">vs. mes anterior(10)</span>
+            </div>
+        </article>
+        <!--Ingresos del mes (hardcodeado)-->
+        <article class="kpi-card" data-kpi="ingresos_mes">
+            <div class="kpi-header">
+                <span class="kpi-title">INGRESOS DEL MES</span>
+                <span class="kpi-badge kpi-badge--lime">Total MXN</span>
+            </div>
+            <div class="kpi-value" data-field="valor">$64,850</div>
+            <div class="kpi-footer">
+                <span class="kpi-trend kpi-trend--up" data-field="tendencia">
+                    <span class="trend-arrow" aria-hidden="true">▲</span>
+                    <span data-field="porcentaje">+12.4%</span>
+                </span>
+                <span class="kpi-compare" data-field="comparativa">vs. mes anterior ($57,695)</span>
+            </div>
+        </article>
+        <!--Ventas del mes (harcodeado)-->
+        <article class="kpi-card" data-kpi="ventas_mes">
+            <div class="kpi-header">
+                <span class="kpi-title">VENTAS DEL MES</span>
+                <span class="kpi-badge kpi-badge--info">Productos</span>
+            </div>
+            <div class="kpi-value" data-field="valor">142</div>
+            <div class="kpi-footer">
+                <span class="kpi-trend kpi-trend--down-bad" data-field="tendencia">
+                    <span class="trend-arrow" aria-hidden="true">▼</span>
+                    <span data-field="porcentaje">-4.1%</span>
+                </span>
+                <span class="kpi-compare" data-field="comparativa">vs. mes anterior (148)</span>
+            </div>
+        </article>
+
+
+    
+
+    </div>
+</section>

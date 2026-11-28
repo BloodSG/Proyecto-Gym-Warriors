@@ -1,0 +1,194 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS-Code/ingresosEstadisticas.css">
+
+<section class="ingresos-estadisticas" id="ingresosEstadisticas" aria-label="Ingresos mensuales por membresías y ventas">
+    <div class="ingresos-card">
+        <div class="ingresos-top">
+            <div>
+                <p class="ingresos-eyebrow">INGRESOS MENSUALES</p>
+                <h3 class="ingresos-titulo">Membresías vs. Ventas por mes</h3>
+            </div>
+
+            <div class="ingresos-leyenda" aria-label="Simbología de la gráfica">
+                <span class="leyenda-item">
+                    <span class="leyenda-swatch leyenda-swatch--membresias" aria-hidden="true"></span>
+                    <span>Membresías</span>
+                </span>
+                <span class="leyenda-item">
+                    <span class="leyenda-swatch leyenda-swatch--ventas" aria-hidden="true"></span>
+                    <span>Ventas</span>
+                </span>
+            </div>
+        </div>
+
+        <!--Ejwmplos hardcodeados-->
+        <!-- Altura de cada barra calculada respecto a un máximo de referencia ($90,000) -->
+        <div class="barras-apiladas-wrapper" id="graficaIngresosMensuales" data-max-ref="90000">
+            <div class="barras-grid" id="barrasIngresosGrid">
+                <!-- Enero -->
+                <div class="mes-columna" data-mes="Ene" data-membresias="42000" data-ventas="14500" data-total="56500">
+                    <span class="mes-total" data-field="total">$56,500</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 62.78%;">
+                            <div class="segmento segmento--ventas" style="height: 25.66%;" data-field="seg-ventas" title="Ventas: $14,500"></div>
+                            <div class="segmento segmento--membresias" style="height: 74.34%;" data-field="seg-membresias" title="Membresías: $42,000"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Ene</span>
+                </div>
+
+                <!-- Febrero -->
+                <div class="mes-columna" data-mes="Feb" data-membresias="45800" data-ventas="16200" data-total="62000">
+                    <span class="mes-total" data-field="total">$62,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 68.89%;">
+                            <div class="segmento segmento--ventas" style="height: 26.13%;" data-field="seg-ventas" title="Ventas: $16,200"></div>
+                            <div class="segmento segmento--membresias" style="height: 73.87%;" data-field="seg-membresias" title="Membresías: $45,800"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Feb</span>
+                </div>
+
+                <!-- Marzo -->
+                <div class="mes-columna" data-mes="Mar" data-membresias="48500" data-ventas="18900" data-total="67400">
+                    <span class="mes-total" data-field="total">$67,400</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 74.89%;">
+                            <div class="segmento segmento--ventas" style="height: 28.04%;" data-field="seg-ventas" title="Ventas: $18,900"></div>
+                            <div class="segmento segmento--membresias" style="height: 71.96%;" data-field="seg-membresias" title="Membresías: $48,500"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Mar</span>
+                </div>
+
+                <!-- Abril -->
+                <div class="mes-columna" data-mes="Abr" data-membresias="44200" data-ventas="15300" data-total="59500">
+                    <span class="mes-total" data-field="total">$59,500</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 66.11%;">
+                            <div class="segmento segmento--ventas" style="height: 25.71%;" data-field="seg-ventas" title="Ventas: $15,300"></div>
+                            <div class="segmento segmento--membresias" style="height: 74.29%;" data-field="seg-membresias" title="Membresías: $44,200"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Abr</span>
+                </div>
+
+                <!-- Mayo -->
+                <div class="mes-columna" data-mes="May" data-membresias="51000" data-ventas="21400" data-total="72400">
+                    <span class="mes-total" data-field="total">$72,400</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 80.44%;">
+                            <div class="segmento segmento--ventas" style="height: 29.56%;" data-field="seg-ventas" title="Ventas: $21,400"></div>
+                            <div class="segmento segmento--membresias" style="height: 70.44%;" data-field="seg-membresias" title="Membresías: $51,000"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">May</span>
+                </div>
+
+                <!-- Junio -->
+                <div class="mes-columna" data-mes="Jun" data-membresias="49300" data-ventas="19700" data-total="69000">
+                    <span class="mes-total" data-field="total">$69,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 76.67%;">
+                            <div class="segmento segmento--ventas" style="height: 28.55%;" data-field="seg-ventas" title="Ventas: $19,700"></div>
+                            <div class="segmento segmento--membresias" style="height: 71.45%;" data-field="seg-membresias" title="Membresías: $49,300"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Jun</span>
+                </div>
+
+                <!-- Julio -->
+                <div class="mes-columna" data-mes="Jul" data-membresias="53600" data-ventas="22900" data-total="76500">
+                    <span class="mes-total" data-field="total">$76,500</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 85.00%;">
+                            <div class="segmento segmento--ventas" style="height: 29.93%;" data-field="seg-ventas" title="Ventas: $22,900"></div>
+                            <div class="segmento segmento--membresias" style="height: 70.07%;" data-field="seg-membresias" title="Membresías: $53,600"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Jul</span>
+                </div>
+
+                <!-- Agosto -->
+                <div class="mes-columna" data-mes="Ago" data-membresias="50200" data-ventas="18800" data-total="69000">
+                    <span class="mes-total" data-field="total">$69,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 76.67%;">
+                            <div class="segmento segmento--ventas" style="height: 27.25%;" data-field="seg-ventas" title="Ventas: $18,800"></div>
+                            <div class="segmento segmento--membresias" style="height: 72.75%;" data-field="seg-membresias" title="Membresías: $50,200"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Ago</span>
+                </div>
+
+                <!-- Septiembre -->
+                <div class="mes-columna" data-mes="Sep" data-membresias="55400" data-ventas="23600" data-total="79000">
+                    <span class="mes-total" data-field="total">$79,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 87.78%;">
+                            <div class="segmento segmento--ventas" style="height: 29.87%;" data-field="seg-ventas" title="Ventas: $23,600"></div>
+                            <div class="segmento segmento--membresias" style="height: 70.13%;" data-field="seg-membresias" title="Membresías: $55,400"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Sep</span>
+                </div>
+
+                <!-- Octubre -->
+                <div class="mes-columna" data-mes="Oct" data-membresias="52800" data-ventas="21200" data-total="74000">
+                    <span class="mes-total" data-field="total">$74,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 82.22%;">
+                            <div class="segmento segmento--ventas" style="height: 28.65%;" data-field="seg-ventas" title="Ventas: $21,200"></div>
+                            <div class="segmento segmento--membresias" style="height: 71.35%;" data-field="seg-membresias" title="Membresías: $52,800"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Oct</span>
+                </div>
+
+                <!-- Noviembre -->
+                <div class="mes-columna" data-mes="Nov" data-membresias="57900" data-ventas="25100" data-total="83000">
+                    <span class="mes-total" data-field="total">$83,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 92.22%;">
+                            <div class="segmento segmento--ventas" style="height: 30.24%;" data-field="seg-ventas" title="Ventas: $25,100"></div>
+                            <div class="segmento segmento--membresias" style="height: 69.76%;" data-field="seg-membresias" title="Membresías: $57,900"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Nov</span>
+                </div>
+
+                <!-- Diciembre -->
+                <div class="mes-columna" data-mes="Dic" data-membresias="46500" data-ventas="19500" data-total="66000">
+                    <span class="mes-total" data-field="total">$66,000</span>
+                    <div class="barra-track">
+                        <div class="barra-pila" style="height: 73.33%;">
+                            <div class="segmento segmento--ventas" style="height: 29.55%;" data-field="seg-ventas" title="Ventas: $19,500"></div>
+                            <div class="segmento segmento--membresias" style="height: 70.45%;" data-field="seg-membresias" title="Membresías: $46,500"></div>
+                        </div>
+                    </div>
+                    <span class="mes-etiqueta" data-field="mes">Dic</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATE -->
+    <!-- Al inyectar cada mes:
+         - altura .barra-pila = (total / maxEscala) * 100%
+         - altura .segmento--ventas = (ventas / total) * 100%
+         - altura .segmento--membresias = (membresias / total) * 100% -->
+    <template id="tplColumnaIngresoMes">
+        <div class="mes-columna" data-mes="" data-membresias="" data-ventas="" data-total="">
+            <span class="mes-total" data-field="total"></span>
+            <div class="barra-track">
+                <div class="barra-pila" style="height: 0%;">
+                    <div class="segmento segmento--ventas" style="height: 0%;" data-field="seg-ventas" title=""></div>
+                    <div class="segmento segmento--membresias" style="height: 0%;" data-field="seg-membresias" title=""></div>
+                </div>
+            </div>
+            <span class="mes-etiqueta" data-field="mes"></span>
+        </div>
+    </template>
+</section>

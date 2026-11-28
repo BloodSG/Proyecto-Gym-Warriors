@@ -1,0 +1,59 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS-Code/membresiasEstadisticas.css">
+
+<section class="membresias-estadisticas" id="membresiasEstadisticas" aria-label="Membresías por vencer">
+    <div class="membresias-card">
+        <div class="membresias-top">
+            <div>
+                <p class="membresias-eyebrow">CONTROL DE VENCIMIENTOS</p>
+                <h3 class="membresias-titulo">Membresías por vencer</h3>
+                <p class="membresias-sub">Seguimiento de fechas de vencimiento y días restantes por cliente.</p>
+            </div>
+
+            <div class="membresias-leyenda" aria-label="Estados de urgencia">
+                <span class="leyenda-urgencia leyenda-urgencia--amarillo">
+                    <span class="punto-estado" aria-hidden="true"></span>
+                    <span>≤ 5 días restantes</span>
+                </span>
+                <span class="leyenda-urgencia leyenda-urgencia--rojo">
+                    <span class="punto-estado" aria-hidden="true"></span>
+                    <span>Vencida</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="tabla-membresias-wrap">
+            <table class="tabla-membresias" id="tablaMembresiasPorVencer">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Tipo de membresía</th>
+                        <th>Fecha de vencimiento</th>
+                        <th>Días restantes</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoMembresiasPorVencer">
+                    <!-- Filas inyectadas desde backend usando #tplFilaMembresia -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TEMPLATE PARA BACKEND (PHP / JS) -->
+    <!-- Reglas de clase al inyectar:
+         - Si dias < 0: agregar clase "fila-vencida" en <tr> y "pill-dias--rojo" en .pill-dias
+         - Si dias >= 0 y dias <= 5: agregar clase "fila-por-vencer" en <tr> y "pill-dias--amarillo" en .pill-dias
+         - Si dias > 5: sin clase de alerta en <tr> y "pill-dias--normal" en .pill-dias -->
+    <template id="tplFilaMembresia">
+        <tr data-estado="" data-dias="">
+            <td class="col-cliente" data-field="cliente"></td>
+            <td data-field="membresia"></td>
+            <td data-field="fecha_vencimiento"></td>
+            <td data-field="dias_restantes">
+                <span class="pill-dias"></span>
+            </td>
+        </tr>
+    </template>
+</section>

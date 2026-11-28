@@ -1,0 +1,24 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS-Code/estadosEstadisticas.css">
+
+<!-- ESTADOS DE GRÁFICAS Y TABLAS (Cargando / Vacío / Error) -->
+<div class="estado-datos-box" data-estado-contenedor role="status" aria-live="polite">
+    <!-- 1. Cargando -->
+    <div class="estado-item estado-item--cargando" data-estado="cargando">
+        <span class="estado-spinner" aria-hidden="true"></span>
+        <p class="estado-texto" data-field="cargando">Cargando...</p>
+    </div>
+
+    <!-- 2. Sin datos en el periodo -->
+    <div class="estado-item estado-item--vacio" data-estado="vacio" hidden>
+        <p class="estado-texto" data-field="vacio">No hay datos en este periodo</p>
+    </div>
+
+    <!-- 3. Error con botón Reintentar -->
+    <div class="estado-item estado-item--error" data-estado="error" hidden>
+        <p class="estado-texto estado-texto--error" data-field="error">No se pudo cargar, intenta de nuevo</p>
+        <button type="button" class="btn-reintentar" data-accion="reintentar">Reintentar</button>
+    </div>
+</div>

@@ -1,0 +1,190 @@
+.membresias-estadisticas {
+    box-sizing: border-box;
+    padding: 18px;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--text, #f2f5fa);
+}
+
+.membresias-estadisticas *,
+.membresias-estadisticas *::before,
+.membresias-estadisticas *::after {
+    box-sizing: border-box;
+}
+
+.membresias-card {
+    padding: 18px;
+    border: 1px solid var(--border, #232c40);
+    border-radius: 8px;
+    background: var(--bg-elevated, #10151f);
+}
+
+.membresias-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.membresias-eyebrow {
+    margin: 0 0 4px;
+    color: var(--blue, #4d9fff);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.membresias-titulo {
+    margin: 0 0 4px;
+    color: var(--text, #f2f5fa);
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.membresias-sub {
+    margin: 0;
+    color: var(--text-dim, #8b97ad);
+    font-size: 10px;
+}
+
+.membresias-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 11px;
+    border: 1px solid var(--border, #232c40);
+    border-radius: 6px;
+    background: var(--card, #131a28);
+}
+
+.leyenda-urgencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.punto-estado {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.leyenda-urgencia--amarillo {
+    color: #f5b841;
+}
+
+.leyenda-urgencia--amarillo .punto-estado {
+    background: #f5b841;
+}
+
+.leyenda-urgencia--rojo {
+    color: #ff6b6b;
+}
+
+.leyenda-urgencia--rojo .punto-estado {
+    background: #ff6b6b;
+}
+
+.tabla-membresias-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border, #232c40);
+    border-radius: 6px;
+}
+
+.tabla-membresias {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.tabla-membresias thead th {
+    padding: 11px 12px;
+    background: var(--card, #131a28);
+    border-bottom: 1px solid var(--border, #232c40);
+    color: var(--blue, #4d9fff);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.tabla-membresias tbody td {
+    padding: 11px 12px;
+    border-top: 1px solid var(--border, #232c40);
+    color: var(--text-dim, #8b97ad);
+    vertical-align: middle;
+}
+
+.tabla-membresias tbody tr:first-child td {
+    border-top: 0;
+}
+
+.col-cliente {
+    color: var(--text, #f2f5fa) !important;
+    font-weight: 600;
+}
+
+/* Resaltado de fila: amarillo (<= 5 días) y rojo (ya venció) */
+.tabla-membresias tbody tr.fila-por-vencer {
+    background: rgba(245, 184, 65, 0.09);
+}
+
+.tabla-membresias tbody tr.fila-por-vencer:hover {
+    background: rgba(245, 184, 65, 0.14);
+}
+
+.tabla-membresias tbody tr.fila-vencida {
+    background: rgba(255, 107, 107, 0.10);
+}
+
+.tabla-membresias tbody tr.fila-vencida:hover {
+    background: rgba(255, 107, 107, 0.16);
+}
+
+.pill-dias {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pill-dias--amarillo {
+    background: rgba(245, 184, 65, 0.18);
+    border: 1px solid rgba(245, 184, 65, 0.45);
+    color: #f5b841;
+}
+
+.pill-dias--rojo {
+    background: rgba(255, 107, 107, 0.18);
+    border: 1px solid rgba(255, 107, 107, 0.45);
+    color: #ff6b6b;
+}
+
+.pill-dias--normal {
+    background: rgba(178, 220, 82, 0.12);
+    color: var(--lime, #b2dc52);
+}
+
+@media (max-width: 760px) {
+    .membresias-estadisticas {
+        padding: 14px;
+    }
+
+    .membresias-card {
+        padding: 14px;
+    }
+
+    .membresias-top {
+        flex-direction: column;
+    }
+}
