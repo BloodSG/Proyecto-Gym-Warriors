@@ -25,15 +25,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         //los usuaruios fijos ya que la fokin base no acepta null
-        $id_usuario = 'CLI001';
-        $id_coach = 'EMP002';
+        
         $fecha_creacion = date('Y-m-d');
-        $estatus = 'activa';
+        
 
         //creo la rutina en la tabla
-        $query = "INSERT INTO rutinas (id_rutina, id_usuario, id_coach, nombre_rutina, fecha_creacion, estatus) VALUES (?, ?, ?, ?, ?, ?)";
+        $query = "INSERT INTO rutinas (id_rutina,nombre_rutina, fecha_creacion) VALUES (?, ?, ?)";
         $stmt = $conexion->prepare($query);
-        $stmt->execute([$id_rutina, $id_usuario, $id_coach, $nombre_rutina, $fecha_creacion, $estatus]);
+        $stmt->execute([$id_rutina, $nombre_rutina, $fecha_creacion]);
 
         //redirijo a la pagina para comenzar a agregarle ejercicios
         header("Location: ../HTML-Code/nueva_rutina.html?id_rutina=" . $id_rutina . "#ejercicios");

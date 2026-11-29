@@ -1,28 +1,28 @@
 <?php
-function verificar_permisos($roles_permitidos = []) {
-    if(session_status() === PHP_SESSION_NONE){
+function verificar_permisos($roles_permitidos = ['Manager']) {
+    if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
 
     // Verificamos que haya iniciado sesión
-    if(!isset($_SESSION['tipo_usuario'])){
-        echo"<script>
+    if (!isset($_SESSION['tipo_usuario'])) {
+        echo "<script>
                 alert('Acceso no autorizado.');
-                window.location.href = 'loginView.html';
-            </script>";
+                window.location.href = '../HTML-Code/loginView.html';
+              </script>";
         exit();
     }
 
-    // Obtenemos el rol o subrol actual del usuario
+    $tipo_actual = $_SESSION['tipo_usuario'] ?? '';
     $subrol_actual = $_SESSION['subrol'] ?? '';
 
-    // Comprobamos si su rol está dentro de los permitidos para esta vista
-    if(!in_array($subrol_actual, $roles_permitidos)){
+    // Solo dejamos pasar si es empleado y su puesto/rol está permitido 
+    if ($tipo_actual !== 'empleado' || !in_array($subrol_actual, $roles_permitidos, true)) {
         http_response_code(403);
-        echo"<script>
+        echo "<script>
                 alert('Acceso denegado: No tienes permiso para ver este módulo.');
-                window.location.href = 'index.html';
-            </script>";
+                window.location.href = '../HTML-Code/loginView.html';
+              </script>";
         exit();
     }
 }
