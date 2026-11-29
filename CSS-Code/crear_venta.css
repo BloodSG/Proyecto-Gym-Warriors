@@ -352,9 +352,6 @@ ul {
     list-style: none;
 }
 
-/* ==========================================================
-   ESTRUCTURA Y COMPONENTES EXCLUSIVOS DE LA VISTA DE VENTAS (POS)
-   ================================================---------- */
 
 .pos_grid_layout {
     display: grid;
@@ -493,6 +490,14 @@ ul {
     gap: 10px;
 }
 
+.pos_nombre_box {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 .input_pago {
     background: var(--bg);
     border: 1px solid var(--border);

@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0a0e17;
+    --bg-elevated: #10151f;
+    --card: #131a28;
+    --border: #232c40;
+    --lime: #b2dc52;
+    --blue: #4d9fff;
+    --text: #f2f5fa;
+    --text-dim: #8b97ad;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.apertura_container {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.apertura_header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.apertura_titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.5px;
+}
+
+.apertura_subtitulo {
+    color: var(--text-dim);
+    font-size: 12px;
+    margin: 0;
+}
+
+.apertura_fecha_hora {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.info_box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info_box span {
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.info_box strong {
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.form_apertura {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.grupo_form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grupo_form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+}
+
+.input_prefijo {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 12px;
+}
+
+.input_prefijo:focus-within {
+    border-color: var(--lime);
+}
+
+.input_prefijo span {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.input_prefijo input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.input_prefijo input:focus {
+    outline: none;
+}
+
+.boton_abrir_caja {
+    background: var(--lime);
+    color: #0a0e17;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.boton_abrir_caja:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.boton_abrir_caja:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

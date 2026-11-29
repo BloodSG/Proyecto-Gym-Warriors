@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de venta</title>
+    <link rel="stylesheet" href="../CSS-Code/ticket_venta.css">
+</head>
+<body>
+
+    <div class="ticket_wrapper">
+        <div class="ticket_acciones">
+            <button type="button" id="btn-imprimir" class="btn_imprimir" onclick="window.print()">
+                Imprimir / Guardar PDF
+            </button>
+        </div>
+
+        <article class="ticket_hoja">
+            <header class="ticket_encabezado">
+                <h1 class="ticket_titulo">FITNESS WARRIORS</h1>
+                <p class="ticket_subtitulo">Comprobante de venta</p>
+            </header>
+
+            <hr class="ticket_divisor">
+
+            <section class="ticket_datos">
+                <div class="ticket_fila_meta">
+                    <span>Folio:</span>
+                    <strong id="ticket-folio">VNT-0001</strong>
+                </div>
+                <div class="ticket_fila_meta">
+                    <span>Fecha:</span>
+                    <strong id="ticket-fecha">29/11/2026 13:25</strong>
+                </div>
+                <div class="ticket_fila_meta">
+                    <span>Método de pago:</span>
+                    <strong id="ticket-metodo">Efectivo</strong>
+                </div>
+            </section>
+
+            <hr class="ticket_divisor">
+
+            <section class="ticket_productos">
+                <table class="tabla_ticket">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cant.</th>
+                            <th>Precio</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticket-cuerpo">
+                        <tr>
+                            <!-- Aquí se agregarán dinámicamente los productos y membresías vendidos -->
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <hr class="ticket_divisor">
+
+            <footer class="ticket_pie">
+                <div class="ticket_total">
+                    <span>TOTAL:</span>
+                    <strong id="ticket-total">$480.00</strong>
+                </div>
+                <p class="ticket_gracias">¡Gracias por su compra!</p>
+            </footer>
+        </article>
+    </div>
+
+</body>
+</html>

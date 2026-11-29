@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apertura de caja</title>
+    <link rel="stylesheet" href="../CSS-Code/detalle_cortedecaja.css">
+</head>
+<body>
+
+    <main class="apertura_container">
+        <header class="apertura_header">
+            <h1 class="apertura_titulo">APERTURA DE CAJA</h1>
+            <p class="apertura_subtitulo">Ingresa el fondo inicial con el que empieza el día.</p>
+        </header>
+
+        <div class="apertura_fecha_hora">
+            <div class="info_box">
+                <span>Fecha actual</span>
+                <strong id="fecha-actual">--/--/----</strong>
+            </div>
+            <div class="info_box">
+                <span>Hora actual</span>
+                <strong id="hora-actual">--:--:--</strong>
+            </div>
+        </div>
+
+        <form id="form-apertura-caja" class="form_apertura">
+            <div class="grupo_form">
+                <label for="fondo-inicial">Fondo inicial </label>
+                <div class="input_prefijo">
+                    <span>$</span>
+                    <input type="number" id="fondo-inicial" name="fondo_inicial" placeholder="0.00" min="0" step="0.50" required>
+                </div>
+            </div>
+
+            <button type="submit" id="btn-abrir-caja" class="boton_abrir_caja">
+                ABRIR CAJA
+            </button>
+        </form>
+    </main>
+
+    <script>
+        const fechaActualEl = document.getElementById('fecha-actual');
+        const horaActualEl = document.getElementById('hora-actual');
+        const formApertura = document.getElementById('form-apertura-caja');
+        const fondoInicialInput = document.getElementById('fondo-inicial');
+
+        function actualizarFechaHora() {
+            const ahora = new Date();
+            fechaActualEl.textContent = ahora.toLocaleDateString('es-MX', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            horaActualEl.textContent = ahora.toLocaleTimeString('es-MX', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+        }
+
+        actualizarFechaHora();
+        setInterval(actualizarFechaHora, 1000);
+
+        formApertura.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fondo = parseFloat(fondoInicialInput.value);
+
+            if (isNaN(fondo) || fondo < 0) return;
+
+            const formatoMXN = new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN'
+            }).format(fondo);
+
+            alert(`Caja abierta con ${formatoMXN}\nFecha: ${fechaActualEl.textContent} · Hora: ${horaActualEl.textContent}`);
+            window.location.href = 'crear_venta.html';
+        });
+    </script>
+</body>
+</html>

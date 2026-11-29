@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0a0e17;
+    --bg-elevated: #10151f;
+    --card: #131a28;
+    --card-hover: #1b2640;
+    --border: #232c40;
+    --lime: #b2dc52;
+    --green-sobrante: #4ade80;
+    --red-faltante: #f87171;
+    --text: #f2f5fa;
+    --text-dim: #8b97ad;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.estadisticas_container {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.estadisticas_header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.estadisticas_titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.estadisticas_subtitulo {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin: 0;
+}
+
+.card_estadistica {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card_header_flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card_titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+.leyenda_caja {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.leyenda_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.punto_estado {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.estado_sobrante {
+    background-color: var(--green-sobrante);
+}
+
+.estado_faltante {
+    background-color: var(--red-faltante);
+}
+
+.tabla_contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla_caja {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.tabla_caja th {
+    background: var(--bg);
+    color: var(--text-dim);
+    padding: 11px 12px;
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabla_caja td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tabla_caja tbody tr:hover {
+    background: var(--card-hover);
+}
+
+.tabla_caja th:nth-child(3),
+.tabla_caja td:nth-child(3),
+.tabla_caja th:nth-child(4),
+.tabla_caja td:nth-child(4),
+.tabla_caja th:nth-child(6),
+.tabla_caja td:nth-child(6) {
+    text-align: right;
+}
+
+.tabla_caja th:nth-child(5),
+.tabla_caja td:nth-child(5) {
+    text-align: center;
+}
+
+.badge_estado {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge_sobrante {
+    color: var(--green-sobrante);
+    background: rgba(74, 222, 128, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.badge_faltante {
+    color: var(--red-faltante);
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.badge_exacto {
+    color: var(--text-dim);
+    background: rgba(139, 151, 173, 0.14);
+    border: 1px solid rgba(139, 151, 173, 0.3);
+}
+
+.diff_sobrante {
+    color: var(--green-sobrante) !important;
+    font-weight: 700;
+}
+
+.diff_faltante {
+    color: var(--red-faltante) !important;
+    font-weight: 700;
+}
+
+.diff_exacto {
+    color: var(--text-dim) !important;
+    font-weight: 600;
+}
+
+.fila_suma_total td {
+    background: var(--bg-elevated);
+    border-top: 2px solid var(--border);
+    border-bottom: none;
+    padding: 13px 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fila_suma_total td:first-child {
+    color: var(--text);
+    letter-spacing: 0.3px;
+}

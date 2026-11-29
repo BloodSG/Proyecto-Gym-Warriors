@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-pantalla: #0a0e17;
+    --bg-hoja: #ffffff;
+    --texto: #111827;
+    --texto-tenue: #4b5563;
+    --borde: #d1d5db;
+    --acento: #b2dc52;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background-color: var(--bg-pantalla);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.ticket_wrapper {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ticket_acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn_imprimir {
+    background: var(--acento);
+    color: #0a0e17;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn_imprimir:hover {
+    opacity: 0.9;
+}
+
+.ticket_hoja {
+    width: 100%;
+    background: var(--bg-hoja);
+    color: var(--texto);
+    border-radius: 8px;
+    padding: 20px 18px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ticket_encabezado {
+    text-align: center;
+}
+
+.ticket_titulo {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.ticket_subtitulo {
+    margin: 0;
+    font-size: 12px;
+    color: var(--texto-tenue);
+}
+
+.ticket_divisor {
+    border: none;
+    border-top: 1px dashed var(--borde);
+    margin: 14px 0;
+}
+
+.ticket_datos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.ticket_fila_meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ticket_fila_meta span {
+    color: var(--texto-tenue);
+}
+
+.tabla_ticket {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tabla_ticket th {
+    text-align: left;
+    color: var(--texto-tenue);
+    font-weight: 600;
+    padding: 0 4px 8px 4px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.tabla_ticket td {
+    padding: 8px 4px;
+    border-bottom: 1px dashed #e5e7eb;
+    vertical-align: top;
+}
+
+.tabla_ticket th:nth-child(2),
+.tabla_ticket td:nth-child(2) {
+    text-align: center;
+}
+
+.tabla_ticket th:nth-child(3),
+.tabla_ticket td:nth-child(3),
+.tabla_ticket th:nth-child(4),
+.tabla_ticket td:nth-child(4) {
+    text-align: right;
+}
+
+.ticket_pie {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket_total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ticket_gracias {
+    margin: 4px 0 0 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--texto-tenue);
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+    }
+
+    .ticket_wrapper {
+        max-width: 100%;
+    }
+
+    .ticket_acciones {
+        display: none;
+    }
+
+    .ticket_hoja {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 10px;
+    }
+}
