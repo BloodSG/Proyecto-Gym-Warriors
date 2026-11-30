@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="../CSS-Code/estadisticasprincipal.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
     <div class="app-shell">
         <aside class="sidebar">
@@ -59,17 +58,28 @@
                     </form>
                 </section>
 
+                <div class="report-actions" aria-label="Herramientas de estadísticas">
+                    <a class="secondary-button" href="EstadisticasTabla.html">Ver como tabla</a>
+                    <a class="primary-button" id="enlaceReporte" href="ReporteEstadisticas.html">Reporte imprimible</a>
+                </div>
+
                 <section class="statistics-section" aria-label="Secciones de estadísticas">
                     <div class="tab-list" aria-label="Categorías de estadísticas">
-                        <button class="tab active" type="button" disabled aria-current="page">Resumen</button>
-                        <button class="tab" type="button">Membresías</button>
-                        <button class="tab" type="button">Ingresos</button>
-                        <button class="tab" type="button">Ventas y productos</button>
-                        <button class="tab" type="button">Rutinas</button>
-                        <button class="tab" type="button">Caja</button>
+                        <a class="tab" href="resumenEstadisticas.html" target="contenidoEstadisticas">Resumen</a>
+                        <a class="tab" href="estadisticas_membresias.html" target="contenidoEstadisticas">Membresías</a>
+                        <a class="tab" href="estadisticasingresos.html" target="contenidoEstadisticas">Ingresos</a>
+                        <a class="tab" href="estadisticasventas.html" target="contenidoEstadisticas">Ventas y productos</a>
+                        <a class="tab" href="estadisticas_rutinas.html" target="contenidoEstadisticas">Rutinas</a>
+                        <a class="tab" href="estadisticas_caja.html" target="contenidoEstadisticas">Caja</a>
                     </div>
 
-                    <div class="tab-content-slot" aria-label="Área reservada para la interfaz de estadísticas"></div>
+                    <iframe
+                        class="tab-content-slot"
+                        name="contenidoEstadisticas"
+                        src="resumenEstadisticas.html"
+                        title="Contenido de estadísticas"
+                        loading="lazy">
+                    </iframe>
                 </section>
             </div>
         </main>

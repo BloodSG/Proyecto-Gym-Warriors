@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas en tabla | Fitness Warriors</title>
+    <link rel="stylesheet" href="../CSS-Code/EstadisticasTabla.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="admin.html"><img src="../Recursos/Img_sis/LogoWarriors.svg" alt="Fitness Warriors"></a>
+            <p class="sidebar-label">Administración</p>
+            <nav class="main-nav" aria-label="Navegación administrativa">
+                <a href="admin.html">Inicio</a>
+                <a href="bajaempl.html">Empleados</a>
+                <a href="proveedores.html">Proveedores</a>
+                <a href="productosAdmin.html">Productos</a>
+                <a href="tablaclientes.html">Clientes</a>
+                <a href="ventasadmin.html">Ventas</a>
+                <a href="altarutina.html">Rutinas</a>
+                <a href="entrevistas.html">Entrevistas</a>
+                <a href="membrdispoadmin.html">Membresías</a>
+                <a href="medidasadmin.html">Medidas</a>
+                <a href="cortedecaja.html">Corte de caja</a>
+                <a class="active" href="estadisticasprincipal.html">Estadísticas</a>
+            </nav>
+            <a class="logout" href="loginView.html">Cerrar sesión</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar"><h1><span></span>Estadísticas</h1><div class="profile"><strong>AD</strong><span>Administrador</span></div></header>
+            <div class="content-wrap">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">VISTA DE DATOS</p>
+                        <h2>Estadísticas en tabla</h2>
+                        <p>Periodo seleccionado: ____________________</p>
+                    </div>
+                    <a class="primary-button" href="estadisticasprincipal.html">Ver gráficas</a>
+                </header>
+
+                <nav class="section-links" aria-label="Secciones del reporte">
+                    <a href="#resumen">Resumen</a>
+                    <a href="#membresias">Membresías</a>
+                    <a href="#ingresos">Ingresos</a>
+                    <a href="#ventas">Ventas y productos</a>
+                    <a href="#rutinas">Rutinas</a>
+                    <a href="#caja">Caja</a>
+                </nav>
+
+                <section class="table-card" id="resumen">
+                    <div class="table-heading"><div><p class="eyebrow">01 · RESUMEN</p><h3>Indicadores generales</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Indicador</th><th>Valor del periodo</th><th>Periodo anterior</th><th>Variación</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+                <section class="table-card" id="membresias">
+                    <div class="table-heading"><div><p class="eyebrow">02 · MEMBRESÍAS</p><h3>Actividad de membresías</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Tipo de membresía</th><th>Nuevas</th><th>Renovaciones</th><th>Activas</th><th>Vencidas</th></tr></thead><tbody><tr><td colspan="5" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+                <section class="table-card" id="ingresos">
+                    <div class="table-heading"><div><p class="eyebrow">03 · INGRESOS</p><h3>Ingresos por periodo</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Membresías</th><th>Productos</th><th>Total</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+                <section class="table-card" id="ventas">
+                    <div class="table-heading"><div><p class="eyebrow">04 · VENTAS Y PRODUCTOS</p><h3>Ventas por producto</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Unidades vendidas</th><th>Importe</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+                <section class="table-card" id="rutinas">
+                    <div class="table-heading"><div><p class="eyebrow">05 · RUTINAS</p><h3>Asignaciones de rutinas</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Rutina</th><th>Asignaciones</th><th>Clientes</th><th>Periodo</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+                <section class="table-card" id="caja">
+                    <div class="table-heading"><div><p class="eyebrow">06 · CAJA</p><h3>Resumen de caja</h3></div><a href="estadisticasprincipal.html" class="text-link">Ver gráfica</a></div>
+                    <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Ingresos</th><th>Egresos</th><th>Balance</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">Aún no hay datos para mostrar.</td></tr></tbody></table></div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

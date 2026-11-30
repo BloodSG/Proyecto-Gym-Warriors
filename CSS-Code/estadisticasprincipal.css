@@ -157,6 +157,24 @@ button, input { font: inherit; }
     font-weight: 700;
 }
 .filter-button:hover { filter: brightness(1.08); }
+.report-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: -7px 0 12px;
+}
+.primary-button, .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.primary-button { background: var(--lime); color: #111b0b; }
+.secondary-button { border: 1px solid var(--border); background: var(--card); color: var(--text); }
 
 .statistics-section {
     overflow: hidden;
@@ -174,23 +192,24 @@ button, input { font: inherit; }
 }
 .tab {
     flex: 0 0 auto;
+    display: block;
     padding: 11px 13px;
-    border: 0;
     border-bottom: 2px solid transparent;
-    background: transparent;
     color: var(--text-dim);
-    cursor: default;
     font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
+    text-decoration: none;
 }
-.tab:disabled { opacity: 1; }
-.tab.active {
-    border-bottom-color: var(--lime);
-    color: var(--lime);
-}
+.tab:hover { border-bottom-color: var(--lime); color: var(--lime); }
 
-.tab-content-slot { min-height: 420px; }
+.tab-content-slot {
+    display: block;
+    width: 100%;
+    min-height: 700px;
+    border: 0;
+    background: var(--card);
+}
 
 @media (max-width: 900px) {
     .page-heading { align-items: stretch; flex-direction: column; }
@@ -213,4 +232,5 @@ button, input { font: inherit; }
     .date-filter { align-items: stretch; flex-direction: column; }
     .date-field input { width: 100%; }
     .filter-button { width: 100%; }
+    .report-actions { flex-direction: column; }
 }
