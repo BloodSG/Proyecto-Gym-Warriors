@@ -47,11 +47,12 @@
         <section class="panel">
             <h2>Resumen del día</h2>
             <div class="resumen-grid">
-                <div><span>Total en efectivo</span><strong>$650.00</strong></div>
-                <div><span>Total por transferencias</span><strong>$800.00</strong></div>
-                <div><span>Total con tarjeta</span><strong>$300.00</strong></div>
-                <div class="resumen-total"><span>Total de ventas</span><strong>$1,750.00</strong></div>
+                <div><span>Total en efectivo</span><strong id="total-efectivo">$0.00</strong></div>
+                <div><span>Total por transferencias</span><strong id="total-transferencias">$0.00</strong></div>
+                <div><span>Total con tarjeta</span><strong id="total-tarjeta">$0.00</strong></div>
+                <div class="resumen-total"><span>Total de ventas</span><strong id="total-ventas">$0.00</strong></div>
             </div>
+            <p class="form-message" id="resumen-mensaje" role="status"></p>
         </section>
 
         <form class="panel cierre-form" id="cierre-form">
@@ -74,6 +75,7 @@
         </form>
     </main>
     <script src="../SCRIPT-Code/cortedecaja.js"></script>
+    <script src="../SCRIPT-Code/resumenDelDia.js"></script>
 </body>
 
 </html>

@@ -9,7 +9,6 @@ const textoDiferencia = document.getElementById("diferencia");
 const mensajeFormulario = document.getElementById("form-message");
 const botonCerrarCaja = document.querySelector(".btn-confirmar");
 const textoResponsable = document.querySelectorAll(".datos .dato strong")[1];
-const textosTotales = document.querySelectorAll(".resumen-grid strong");
 let efectivoEsperado = 0;
 
 function mostrarDiferencia() {
@@ -28,9 +27,6 @@ campoFondoInicial.readOnly = true;
 campoFondoInicial.value = 0;
 campoEfectivoContado.value = "";
 textoResponsable.textContent = "";
-textosTotales.forEach(textoTotal => {
-    textoTotal.textContent = formatoMoneda.format(0);
-});
 textoEfectivoEsperado.textContent = formatoMoneda.format(0);
 mostrarDiferencia();
 
@@ -63,10 +59,6 @@ fetch("../PHP-Code/caja.php?action=estado")
             return;
         }
         campoFondoInicial.value = resumen.fondo_inicial;
-        textosTotales[0].textContent = formatoMoneda.format(resumen.totales.efectivo);
-        textosTotales[1].textContent = formatoMoneda.format(resumen.totales.transferencias);
-        textosTotales[2].textContent = formatoMoneda.format(resumen.totales.tarjeta);
-        textosTotales[3].textContent = formatoMoneda.format(resumen.totales.total);
         efectivoEsperado = resumen.efectivo_esperado;
         textoEfectivoEsperado.textContent = formatoMoneda.format(efectivoEsperado);
         if (resumen.cerrada) {
