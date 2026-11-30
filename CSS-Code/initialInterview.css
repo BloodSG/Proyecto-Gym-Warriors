@@ -236,6 +236,228 @@ dialog::backdrop { background: rgba(3, 6, 12, .76); }
     border: 0;
 }
 
+/* ---------- FORMULARIO NUTRICIONAL ---------- */
+
+.subtitulo-form {
+    color: var(--lime);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.formularioEntrada form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.formularioEntrada form p {
+    grid-column: 1 / -1;
+    margin: 12px 0 2px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--blue);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.formularioEntrada form > label,
+.campo-alcohol > label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.formularioEntrada input[type="text"],
+.formularioEntrada input[type="email"],
+.formularioEntrada input[type="number"],
+.formularioEntrada input[type="tel"],
+.formularioEntrada input[type="date"],
+.formularioEntrada select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: 0;
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 11px;
+}
+
+.formularioEntrada input:focus,
+.formularioEntrada select:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(178, 220, 82, 0.14);
+}
+
+.formularioEntrada input:disabled,
+.formularioEntrada select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.grupo-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.opcion-check,
+.opcion-radio {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.opcion-radio:hover,
+.opcion-check:hover {
+    border-color: var(--lime);
+}
+
+.opcion-radio input,
+.opcion-check input {
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--lime);
+}
+
+.opcion-radio span,
+.opcion-check span {
+    white-space: nowrap;
+}
+
+.campo-alcohol {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.grupo-compromiso {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-elevated);
+}
+
+.escala-compromiso {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.item-escala {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.item-escala:hover {
+    border-color: var(--lime);
+}
+
+.item-escala input {
+    margin: 0;
+    accent-color: var(--lime);
+}
+
+.etiquetas-escala {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-dim);
+    font-size: 10px;
+}
+
+.caja-consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-elevated);
+}
+
+.caja-consentimiento input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    accent-color: var(--lime);
+    cursor: pointer;
+}
+
+.consentimiento-label {
+    color: var(--text-dim);
+    font-size: 10px;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.btn-enviar {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 6px;
+    padding: 11px 16px;
+    background: var(--lime);
+    color: #111b0b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.btn-enviar:hover {
+    filter: brightness(1.08);
+}
+
+.mensaje-alerta {
+    padding: 11px 14px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mensaje-alerta--success {
+    background: rgba(178, 220, 82, 0.14);
+    border: 1px solid var(--lime);
+    color: var(--lime);
+}
+
+.mensaje-alerta--error {
+    background: rgba(255, 107, 107, 0.14);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
 @media (max-width: 760px) {
     .sidebar { width: 67px; padding: 12px 8px; }
     .brand { padding: 4px 0 16px; }
@@ -249,6 +471,7 @@ dialog::backdrop { background: rgba(3, 6, 12, .76); }
     .main-content { width: calc(100% - 67px); margin-left: 67px; }
     .topbar { padding: 0 15px; }
     .content-wrap { width: min(calc(100% - 24px), 620px); }
+    .escala-compromiso { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
@@ -259,245 +482,6 @@ dialog::backdrop { background: rgba(3, 6, 12, .76); }
     .primary-button { text-align: center; }
     .section-heading { align-items: flex-start; flex-direction: column; }
     .edit-grid, .form-grid { grid-template-columns: 1fr; }
-}
-/* ---------- FORMULARIO NUTRICIONAL ---------- */
-
-.formularioEntrada{
-    max-width:1100px;
-    margin:auto;
-}
-
-.formularioEntrada img{
-    display:block;
-    width:150px;
-    margin:0 auto 20px;
-}
-
-.formularioEntrada h1{
-    text-align:center;
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:32px;
-    margin-bottom:25px;
-}
-
-.formularioEntrada .introForm{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:9px;
-    padding:20px;
-    margin-bottom:25px;
-}
-
-.formularioEntrada .introForm h2{
-    text-align:center;
-    margin:0;
-}
-
-.formularioEntrada form{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:16px;
-}
-
-.formularioEntrada form p{
-    grid-column:span 2;
-    margin:15px 0 5px;
-    padding-bottom:8px;
-    border-bottom:1px solid var(--border);
-
-    color:var(--lime);
-
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:24px;
-}
-
-.formularioEntrada form label{
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-}
-
-.full-width{
-    grid-column:span 2;
-}
-
-.formularioEntrada input[type="text"],
-.formularioEntrada input[type="number"],
-.formularioEntrada input[type="tel"],
-.formularioEntrada input[type="date"],
-.formularioEntrada select{
-
-    width:100%;
-    padding:11px;
-
-    border:1px solid var(--border);
-    border-radius:5px;
-
-    background:var(--bg-elevated);
-    color:var(--text);
-}
-
-.formularioEntrada input:focus,
-.formularioEntrada select:focus{
-
-    outline:none;
-    border-color:var(--lime);
-
-    box-shadow:0 0 0 3px rgba(178,220,82,.15);
-}
-
-.grupo-opciones{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.opcion-check,
-.opcion-radio{
-    flex:0 0 auto;
-    min-height:50px;
-
-    display:flex !important;
-    align-items:center !important;
-    gap:10px;
-
-    padding:12px 16px;
-
-    border:1px solid var(--border);
-    border-radius:6px;
-
-    background:var(--bg-elevated);
-}
-
-.opcion-radio:hover,
-.opcion-check:hover{
-    border-color:var(--lime);
-}
-
-.opcion-radio input,
-.opcion-check input{
-    accent-color:var(--lime);
-}
-
-.grupo-compromiso{
-    display:flex;
-    flex-direction:column;
-
-    background:var(--card);
-
-    border:1px solid var(--border);
-    border-radius:9px;
-
-    padding:18px;
-}
-
-.escala-compromiso{
-    display:grid;
-    grid-template-columns:repeat(10,1fr);
-    gap:8px;
-}
-
-.item-escala{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-
-    background:var(--bg-elevated);
-
-    border:1px solid var(--border);
-    border-radius:5px;
-
-    padding:10px;
-}
-
-.item-escala:hover{
-    border-color:var(--lime);
-}
-
-.etiquetas-escala{
-    display:flex;
-    justify-content:space-between;
-    margin-top:10px;
-
-    color:var(--text-dim);
-    font-size:11px;
-}
-
-.caja-consentimiento{
-   background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 18px;
-    
-    /* Nuevas propiedades para alinear el checkbox a la izquierda del texto */
-    display: flex;
-    align-items: flex-start; /* Alinea el checkbox arriba si el texto ocupa varias líneas */
-    gap: 12px; /* Espacio entre el checkbox y el texto */
-}
-
-.consentimiento-label{
-    color: var(--text);
-    font-size: 13px;
-    line-height: 1.5;
-    cursor: pointer;;
-}
-.consentimiento-label input[type="checkbox"] {
-    margin-top: 2px; /* Ajuste fino para centrarlo visualmente con la primera línea */
-    accent-color: var(--lime);
-    flex-shrink: 0; /* Evita que el checkbox se deforme */
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-}
-
-
-
-
-.btn-enviar{
-    grid-column:span 2;
-
-    background:var(--lime);
-    color:#111b0b;
-
-    padding:14px;
-
-    border:none;
-    border-radius:5px;
-
-    font-weight:700;
-    cursor:pointer;
-}
-
-.btn-enviar:hover{
-    filter:brightness(1.1);
-}
-
-@media(max-width:768px){
-
-    .formularioEntrada form{
-        grid-template-columns:1fr;
-    }
-
-    .full-width,
-    .btn-enviar,
-    .formularioEntrada form p{
-        grid-column:span 1;
-    }
-
-    .escala-compromiso{
-        grid-template-columns:repeat(5,1fr);
-    }
-}
-.subtitulo-form{
-    font-size:18px;
-    color:var(--lime);
-}
-.opcion-radio input,
-.opcion-check input{
-    margin:0;
-    flex-shrink:0;
-}
-.opcion-radio span,
-.opcion-check span{
-    white-space:nowrap;
+    .formularioEntrada form { grid-template-columns: 1fr; }
+    .btn-enviar { width: 100%; justify-self: stretch; }
 }
