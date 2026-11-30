@@ -20,7 +20,7 @@ formularioApertura.addEventListener("submit", (evento) => {
                 return;
             }
             if (respuesta.status === "success") {
-                window.location.href = "crear_venta.html";
+                window.location.href = "cortedecaja.html";
                 return;
             }
             alert(respuesta.mensaje);
