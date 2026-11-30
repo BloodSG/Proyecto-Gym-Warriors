@@ -73,48 +73,7 @@
             <p class="form-message" id="form-message" role="status"></p>
         </form>
     </main>
-    <script>
-        const fondo = document.getElementById("fondo-inicial");
-        const contado = document.getElementById("efectivo-contado");
-        const esperado = document.getElementById("efectivo-esperado");
-        const diferencia = document.getElementById("diferencia");
-        const dinero = new Intl.NumberFormat("es-MX", {
-            style: "currency",
-            currency: "MXN"
-        });
-        const fecha = new Date();
-        document.getElementById("fecha").textContent = fecha.toLocaleDateString("es-MX");
-
-        function actualizarDiferencia() {
-            const esperadoValor = Number(fondo.value || 0) + 650;
-            const diferenciaValor = Number(contado.value || 0) - esperadoValor;
-            esperado.textContent = dinero.format(esperadoValor);
-            diferencia.textContent = dinero.format(diferenciaValor);
-            diferencia.className = diferenciaValor === 0 ? "dif-ok" : "dif-mal";
-        }
-        fondo.addEventListener("input", actualizarDiferencia);
-        contado.addEventListener("input", actualizarDiferencia);
-        actualizarDiferencia();
-
-        document.getElementById("cierre-form").addEventListener("submit", (event) => {
-            event.preventDefault();
-            const corte = {
-                fecha: fecha.toISOString().slice(0, 10),
-                responsable: "Administrador",
-                fondoInicial: Number(fondo.value || 0),
-                efectivo: 650,
-                transferencias: 800,
-                tarjeta: 300,
-                total: 1750,
-                contado: Number(contado.value || 0),
-                diferencia: Number(contado.value || 0) - Number(fondo.value || 0) - 650
-            };
-            const historial = JSON.parse(localStorage.getItem("fitness-warriors-cortes") || "[]");
-            historial.unshift(corte);
-            localStorage.setItem("fitness-warriors-cortes", JSON.stringify(historial));
-            window.location.href = "historialcortes.html";
-        });
-    </script>
+    <script src="../SCRIPT-Code/cortedecaja.js"></script>
 </body>
 
 </html>

@@ -52,15 +52,10 @@ function fechaVisible(fecha) {
 }
 
 // Calcular estado de la membresia Activa, Por vencer o Vencida
-function estadoMembresia(fechaVencimiento) {
-    const hoy = new Date();
-    hoy.setHours(0,0,0,0);
+function estadoMembresia(registro) {
+    const dias=registro.diasRestantes;
 
-    const vencimiento=fechaLocal(fechaVencimiento);
-
-    const dias=Math.ceil((vencimiento-hoy)/86400000);
-
-    if (dias < 0) {
+    if (registro.estadoVigencia === "Vencida") {
         return {
             nombre: "Vencida",
             clase: "expired",
@@ -68,14 +63,13 @@ function estadoMembresia(fechaVencimiento) {
         };
     }
 
-    if (dias <= 7) {
+    if (registro.estadoVigencia === "Por vencer") {
         return {
             nombre: "Por vencer",
             clase: "warning",
             dias
         };
     }
-
 
     return {
         nombre: "Activa",
@@ -107,9 +101,7 @@ function actualizarResumen(registros) {
     const estados=
         registros.map(
             registro=>
-            estadoMembresia(
-                registro.fechaVencimiento
-            )
+            estadoMembresia(registro)
         );
     
     // se obtiene el total de clientes con membresia
@@ -160,9 +152,7 @@ function mostrarRegistros(registros) {
         )
         .forEach(registro=>{
             const estado=
-                estadoMembresia(
-                    registro.fechaVencimiento
-                );
+                estadoMembresia(registro);
             const fila=
                 document.createElement("tr");
 

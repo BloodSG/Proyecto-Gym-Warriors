@@ -1,5 +1,7 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
+date_default_timezone_set('America/Mexico_City');
+const DIAS_POR_VENCER = 7;
 try {
     require_once "libreria.php";
     $conexion=conectaDB();
@@ -14,14 +16,28 @@ try {
     $consulta=$conexion->prepare($sql);
     $consulta->execute();
 
+    $hoy=new DateTimeImmutable('today');
     $datos=[];
     while($fila=$consulta->fetch(PDO::FETCH_ASSOC)){
+        $fechaVencimiento=(new DateTimeImmutable($fila["fecha_vencimiento"]))->setTime(0, 0);
+        $diasRestantes=(int)$hoy->diff($fechaVencimiento)->format('%r%a');
+        if($diasRestantes<0){
+            $estadoVigencia="Vencida";
+        }
+        elseif($diasRestantes<=DIAS_POR_VENCER){
+            $estadoVigencia="Por vencer";
+        }
+        else{
+            $estadoVigencia="Activa";
+        }
         $datos[]=[
             "nombre"=>$fila["nombre"],
             "id"=>$fila["id_usuario"],
             "membresia"=>$fila["nombre_tipo"],
             "fechaInicio"=>$fila["fecha_inicio"],
-            "fechaVencimiento"=>$fila["fecha_vencimiento"]];
+            "fechaVencimiento"=>$fila["fecha_vencimiento"],
+            "diasRestantes"=>$diasRestantes,
+            "estadoVigencia"=>$estadoVigencia];
     }
 
     echo json_encode([

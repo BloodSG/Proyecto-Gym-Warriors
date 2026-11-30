@@ -181,29 +181,7 @@
             }
         }
     </style>
-    <script>
-        const fechaSeleccionada = new URLSearchParams(window.location.search).get("fecha");
-        const cortes = JSON.parse(localStorage.getItem("fitness-warriors-cortes") || "[]");
-        const corte = cortes.find((item) => item.fecha === fechaSeleccionada);
-        if (corte) {
-            const dinero = new Intl.NumberFormat("es-MX", {
-                style: "currency",
-                currency: "MXN"
-            });
-            document.getElementById("detalle-fecha").textContent = new Date(`${corte.fecha}T12:00:00`).toLocaleDateString("es-MX");
-            document.getElementById("detalle-responsable").textContent = corte.responsable;
-            document.getElementById("detalle-fondo").textContent = dinero.format(corte.fondoInicial);
-            document.getElementById("detalle-efectivo").textContent = dinero.format(corte.efectivo);
-            document.getElementById("detalle-transferencias").textContent = dinero.format(corte.transferencias);
-            document.getElementById("detalle-tarjeta").textContent = dinero.format(corte.tarjeta);
-            document.getElementById("detalle-total").textContent = dinero.format(corte.total);
-            document.getElementById("detalle-esperado").textContent = dinero.format(corte.fondoInicial + corte.efectivo);
-            document.getElementById("detalle-contado").textContent = dinero.format(corte.contado);
-            const diferencia = document.getElementById("detalle-diferencia");
-            diferencia.textContent = dinero.format(corte.diferencia);
-            diferencia.className = corte.diferencia === 0 ? "dif-ok" : "dif-mal";
-        }
-    </script>
+    <script src="../SCRIPT-Code/detallecorte.js"></script>
 </body>
 
 </html>

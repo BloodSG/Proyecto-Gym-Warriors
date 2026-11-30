@@ -122,34 +122,7 @@
         </section>
     </div>
 
-    <script>
-        const historial = JSON.parse(localStorage.getItem("fitness-warriors-cortes") || "[]");
-        const tbody = document.getElementById("historial-cortes");
-        const filaVacia = tbody.querySelector(".fila-vacia");
-        const dinero = new Intl.NumberFormat("es-MX", {
-            style: "currency",
-            currency: "MXN"
-        });
-        const params = new URLSearchParams(window.location.search);
-        const desde = params.get("fecha_desde");
-        const hasta = params.get("fecha_hasta");
-        const cortesGuardados = historial.filter((corte) =>
-            (!desde || corte.fecha >= desde) && (!hasta || corte.fecha <= hasta)
-        );
-
-        cortesGuardados.forEach((corte) => {
-                    const row = document.createElement("tr");
-                    row.innerHTML = `
-                <td><a href="detallecorte.html?fecha=${encodeURIComponent(corte.fecha)}">${new Date(`${corte.fecha}T12:00:00`).toLocaleDateString("es-MX")}</a></td>
-                <td>${corte.responsable}</td>
-                <td class="num">${dinero.format(corte.total)}</td>
-                <td class="num ${corte.diferencia === 0 ? "dif-ok" : "dif-mal"}">${dinero.format(corte.diferencia)}</td>
-                <td><a class="btn-sec btn-detalle" href="detallecorte.html?fecha=${encodeURIComponent(corte.fecha)}">Ver detalle</a></td>
-            `;
-            tbody.insertBefore(row, filaVacia);
-        });
-        filaVacia.hidden = cortesGuardados.length > 0;
-    </script>
+    <script src="../SCRIPT-Code/historialcortes.js"></script>
 </body>
 
 </html>

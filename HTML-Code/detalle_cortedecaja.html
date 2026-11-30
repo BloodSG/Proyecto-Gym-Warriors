@@ -63,21 +63,7 @@
 
         actualizarFechaHora();
         setInterval(actualizarFechaHora, 1000);
-
-        formApertura.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const fondo = parseFloat(fondoInicialInput.value);
-
-            if (isNaN(fondo) || fondo < 0) return;
-
-            const formatoMXN = new Intl.NumberFormat('es-MX', {
-                style: 'currency',
-                currency: 'MXN'
-            }).format(fondo);
-
-            alert(`Caja abierta con ${formatoMXN}\nFecha: ${fechaActualEl.textContent} · Hora: ${horaActualEl.textContent}`);
-            window.location.href = 'crear_venta.html';
-        });
     </script>
+    <script src="../SCRIPT-Code/aperturacaja.js"></script>
 </body>
 </html>
