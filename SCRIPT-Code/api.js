@@ -235,53 +235,135 @@ export async function cargaListaEjercicios(id_rutina)
 
 
 
+export async function verComprobante(idComprobante) 
+{
+    if (!idComprobante) 
+    {   
+        alert("Falto un id para la consulta")
+        throw new Error("Falto un id para la consulta");
+    }
+
+    const url=`${consultaComprobante}?action=consulta&comando=comprobante&id=${encodeURIComponent(idComprobante)}`;
+    const respuesta= await fetch(url);
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        if (datos.redirect) 
+        {
+            alert(datos.mensaje)
+            window.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    if(datos.status!="success")
+    {
+        alert(datos.mensaje)
+        return null;
+    }
+    return datos;
+    
+}
+
+
+export async function rechazarComprobante(idComprobante)
+{   
+    if (!idComprobante) 
+    {
+        throw new Error("Falto un id para rechazar");
+    }
+
+    const formdata= new FormData();
+    formdata.append("id_comprobante", idComprobante);
+
+    const url=`${consultaComprobante}?action=validar&comando=rechazar`;
+    const respuesta= await fetch(url, 
+        {
+            method: 'POST', 
+            body: formdata
+        });
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        if (datos.redirect) {
+            alert(datos.mensaje)
+            window.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    return datos;
+}
+
+
+export async function aceptarComprobante(idComprobante)
+{   
+    if (!idComprobante) 
+    {
+        throw new Error("Falto un id para aprobar");
+    }
+
+    const formdata= new FormData();
+    formdata.append("id_comprobante", idComprobante);
+
+    const url=`${consultaComprobante}?action=validar&comando=aprobar`;
+    const respuesta= await fetch(url, 
+        {
+            method: 'POST', 
+            body: formdata
+        });
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        if (datos.redirect) {
+            alert(datos.mensaje)
+            window.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    return datos;
+}
+
+
+export async function listaPagos()
+{   
+    const url=`${consultaComprobante}?action=consulta&comando=PagosAdmin`;
+    const respuesta= await fetch(url);
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        if (datos.redirect) {
+            alert(datos.mensaje)
+            window.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    return datos;
+}
 
 
 
 
+export async function autorizacion()
+{   
+    document.documentElement.style.visibility = 'hidden';
+    const url=`${consultaComprobante}?action=consulta&comando=sesion`;
+    const respuesta= await fetch(url);
+    const datos = await respuesta.json();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    if (!respuesta.ok) {
+        if (datos.redirect) {
+            alert(datos.mensaje)
+            window.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    document.documentElement.style.visibility = 'visible';
+    return datos;
+}
 
 
 export async function estadoPago()

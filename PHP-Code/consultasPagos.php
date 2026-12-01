@@ -31,8 +31,10 @@ catch (Exception $e)
 $mensaje="No se ha validado nada";
 $status="error";
 $data=null;
+$action=$_GET["action"] ?? "";
+$comando=$_GET["comando"] ?? "";
 
-if($_GET["action"]=="subir")
+if($action=="subir")
 {   
     if((!isset($_SESSION["logueado"])) || ($_SESSION["tipo_usuario"] !== "Cliente"))
     {   
@@ -205,7 +207,145 @@ if($_GET["action"]=="subir")
     }
     
 }
-else if($_GET["action"]=="consulta" && $_GET["comando"]=="historial")
+
+else if($action=="consulta" && $comando=="sesion")
+{
+    if((!isset($_SESSION["logueado"])) || 
+    (!isset($_SESSION["id_usuario"])) ||
+    (!isset($_SESSION["id_empleado"])))
+    {   
+        session_unset();
+        session_destroy();
+
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "Hubo un error en la session, favor de volver a inicira session",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $id_usuario=$_SESSION["id_empleado"];
+
+    $query="SELECT  1 AS encontrado
+            FROM empleados as e
+            INNER JOIN rol as r
+            ON e.id_rol=r.id_rol
+            AND (r.nombre_rol='Manager'
+            OR r.nombre_rol='Recepcionista')
+            WHERE e.id_empleado=?";
+    
+    $Puente=$conexion->prepare($query);
+    $Puente->execute([$id_usuario]);
+
+    $encontrado=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$encontrado)
+    {
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "No tienes permisos para acceder a este modulo",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+    $status="success";
+    $mensaje="El usuario se ha validado";
+    
+}
+
+else if($action=="consulta" && $comando=="PagosAdmin")
+{
+    if((!isset($_SESSION["logueado"])) || 
+    (!isset($_SESSION["id_usuario"])) ||
+    (!isset($_SESSION["id_empleado"])))
+    {   
+        session_unset();
+        session_destroy();
+
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "Hubo un error en la session, favor de volver a inicira session",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $id_usuario=$_SESSION["id_empleado"];
+
+    $query="SELECT  1 AS encontrado
+            FROM empleados as e
+            INNER JOIN rol as r
+            ON e.id_rol=r.id_rol
+            AND (r.nombre_rol='Manager'
+            OR r.nombre_rol='Recepcionista')
+            WHERE e.id_empleado=?";
+    
+    $Puente=$conexion->prepare($query);
+    $Puente->execute([$id_usuario]);
+
+    $encontrado=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$encontrado)
+    {
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "No tienes permisos para acceder a este modulo",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $query1="SELECT p.id_pago,
+                    p.id_venta,
+                    CONCAT_WS(' ', u.nombre, u.apellido_1) AS nombre_completo,
+                    p.monto,
+                    p.fecha_pago,
+                    c.fecha_subida,
+                    p.estado AS estado_pago,
+                    c.id_comprobante,
+                    c.ruta_archivo,
+                    c.estado AS estado_comprobante,
+                    MAX(d.id_membresia) AS id_membresia,
+                    MAX(d.id_producto) AS id_producto
+            FROM comprobante_pago AS c
+            INNER JOIN pago AS p
+            ON c.id_pago=p.id_pago
+            INNER JOIN venta AS v
+            ON p.id_venta=v.id_venta
+            INNER JOIN usuariocliente as u 
+            ON v.id_usuario=u.id_usuario
+            INNER JOIN detalle_venta as d
+            ON d.id_venta=v.id_venta
+            GROUP BY c.id_comprobante, p.id_pago, p.id_venta, u.nombre, u.apellido_1,
+                     p.monto, p.fecha_pago, c.fecha_subida, p.estado, c.ruta_archivo, c.estado
+            ORDER BY c.fecha_subida DESC";
+    
+    $Puente=$conexion->prepare($query1);
+    $Puente->execute();
+
+    $historial=$Puente->fetchAll(PDO::FETCH_ASSOC);
+    if(!$historial)
+    {
+        $status="success";
+        $mensaje="No hay ventas registradas aun";
+        salidaForzosa($status,$mensaje);
+    }
+    $status="success";
+    $mensaje="Historial de pagos obtenido";
+    $data=$historial;
+
+    
+}
+
+
+else if($action=="consulta" && $comando=="historial")
 {
     if((!isset($_SESSION["logueado"])) || ($_SESSION["tipo_usuario"] !== "Cliente"))
     {   
@@ -256,7 +396,8 @@ else if($_GET["action"]=="consulta" && $_GET["comando"]=="historial")
 }
 
 
-else if($_GET["action"]=="consulta" && $_GET["comando"]=="estadoPago")
+
+else if($action=="consulta" && $comando=="estadoPago")
 {
     if((!isset($_SESSION["logueado"])) || ($_SESSION["tipo_usuario"] !== "Cliente"))
     {   
@@ -333,6 +474,341 @@ else if($_GET["action"]=="consulta" && $_GET["comando"]=="estadoPago")
     $status="success";
     $mensaje="Hay pagos pendientes";
     $data=$estado;
+}
+
+else if($action=="consulta" && $comando=="comprobante")
+{
+    if((!isset($_SESSION["logueado"])) || 
+    (!isset($_SESSION["id_usuario"])) ||
+    (!isset($_SESSION["id_empleado"])))
+    {   
+        session_unset();
+        session_destroy();
+
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "Hubo un error en la session, favor de volver a inicira session",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $id_usuario=$_SESSION["id_empleado"];
+
+    $query="SELECT  1 AS encontrado
+            FROM empleados as e
+            INNER JOIN rol as r
+            ON e.id_rol=r.id_rol
+            AND (r.nombre_rol='Manager'
+            OR r.nombre_rol='Recepcionista')
+            WHERE e.id_empleado=?";
+    
+    $Puente=$conexion->prepare($query);
+    $Puente->execute([$id_usuario]);
+
+    $encontrado=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$encontrado)
+    {
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "No tienes permisos para acceder a este modulo",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+    $idComprobante=$_GET['id'] ?? '';
+
+    if(!$idComprobante)
+    {
+        $status="error";
+        $mensaje="Falta el id del comprobante";
+        salidaForzosa($status,$mensaje);
+    }
+
+    $query1="SELECT ruta_archivo
+            FROM comprobante_pago
+            WHERE id_comprobante=?";
+    
+    $Puente=$conexion->prepare($query1);
+    $Puente->execute([$idComprobante]);
+
+    $ruta=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$ruta)
+    {
+        $status="error";
+        $mensaje="No hay un archivo pre-cargado con ese id";
+        salidaForzosa($status,$mensaje);
+    }
+    $status="success";
+    $mensaje="Historial de pagos obtenido";
+    $data=$ruta;
+
+    
+}
+
+else if($action=="validar" && $comando=="aprobar")
+{
+    if((!isset($_SESSION["logueado"])) || 
+    (!isset($_SESSION["id_usuario"])) ||
+    (!isset($_SESSION["id_empleado"])))
+    {   
+        session_unset();
+        session_destroy();
+
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "Hubo un error en la session, favor de volver a inicira session",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $id_empleado=$_SESSION["id_empleado"];
+
+    $query="SELECT  1 AS encontrado
+            FROM empleados as e
+            INNER JOIN rol as r
+            ON e.id_rol=r.id_rol
+            AND (r.nombre_rol='Manager'
+            OR r.nombre_rol='Recepcionista')
+            WHERE e.id_empleado=?";
+    
+    $Puente=$conexion->prepare($query);
+    $Puente->execute([$id_empleado]);
+
+    $encontrado=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$encontrado)
+    {
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "No tienes permisos para acceder a este modulo",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $idComprobante=$_POST["id_comprobante"] ?? "";
+    if(!$idComprobante)
+    {
+        $status="error";
+        $mensaje="Falta el id del comprobante";
+        salidaForzosa($status,$mensaje);
+    }
+
+    try
+    {
+        $conexion->beginTransaction();
+
+        // Bloquea el comprobante para evitar que dos admins lo aprueben al mismo tiempo
+        $query="SELECT c.id_comprobante, c.id_pago, c.estado, p.id_venta
+                FROM comprobante_pago AS c
+                INNER JOIN pago AS p
+                ON c.id_pago=p.id_pago
+                WHERE c.id_comprobante=?
+                FOR UPDATE";
+        $Puente=$conexion->prepare($query);
+        $Puente->execute([$idComprobante]);
+        $comprobante=$Puente->fetch(PDO::FETCH_ASSOC);
+
+        if(!$comprobante)
+        {
+            $conexion->rollBack();
+            salidaForzosa("error", "No se encontro el comprobante seleccionado");
+        }
+        if($comprobante["estado"] !== "pendiente")
+        {
+            $conexion->rollBack();
+            salidaForzosa("error", "Este comprobante ya fue revisado");
+        }
+
+        $ahora=date('Y-m-d H:i:s');
+
+        $query1="UPDATE comprobante_pago
+                SET estado='aprobado',
+                    id_empleado=?,
+                    fecha_revision=?
+                WHERE id_comprobante=?";
+        $Puente=$conexion->prepare($query1);
+        $Puente->execute([$id_empleado, $ahora, $idComprobante]);
+
+        $query2="UPDATE pago
+                SET estado='completada'
+                WHERE id_pago=?";
+        $Puente=$conexion->prepare($query2);
+        $Puente->execute([$comprobante["id_pago"]]);
+
+        $query3="UPDATE venta
+                SET estado='completada'
+                WHERE id_venta=?";
+        $Puente=$conexion->prepare($query3);
+        $Puente->execute([$comprobante["id_venta"]]);
+
+        // Si la venta incluye membresia, la activa desde el momento de aprobacion
+        $query4="UPDATE membresia_cliente AS mc
+                INNER JOIN membresia AS m
+                ON mc.id_membresia=m.id_membresia
+                SET mc.estado='activo',
+                    mc.fecha_inicio=?,
+                    mc.fecha_vencimiento=DATE_ADD(?, INTERVAL m.duracion_dias DAY)
+                WHERE mc.id_venta=?";
+        $Puente=$conexion->prepare($query4);
+        $Puente->execute([$ahora, $ahora, $comprobante["id_venta"]]);
+
+        $conexion->commit();
+        $status="success";
+        $mensaje="Comprobante aprobado correctamente";
+    }
+    catch(Exception $e)
+    {
+        if($conexion->inTransaction())
+        {
+            $conexion->rollBack();
+        }
+        salidaForzosa("error", "No se pudo aprobar el comprobante, vuelva a intentarlo");
+    }
+}
+
+else if($action=="validar" && $comando=="rechazar")
+{
+    if((!isset($_SESSION["logueado"])) || 
+    (!isset($_SESSION["id_usuario"])) ||
+    (!isset($_SESSION["id_empleado"])))
+    {   
+        session_unset();
+        session_destroy();
+
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "Hubo un error en la session, favor de volver a inicira session",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $id_empleado=$_SESSION["id_empleado"];
+
+    $query="SELECT  1 AS encontrado
+            FROM empleados as e
+            INNER JOIN rol as r
+            ON e.id_rol=r.id_rol
+            AND (r.nombre_rol='Manager'
+            OR r.nombre_rol='Recepcionista')
+            WHERE e.id_empleado=?";
+    
+    $Puente=$conexion->prepare($query);
+    $Puente->execute([$id_empleado]);
+
+    $encontrado=$Puente->fetch(PDO::FETCH_ASSOC);
+    if(!$encontrado)
+    {
+        http_response_code(401);
+        echo json_encode([
+            "logueado" => false,
+            "datos" => null,
+            "mensaje"=> "No tienes permisos para acceder a este modulo",
+            "redirect" => "../HTML-Code/loginView.html"
+        ]);
+        exit();
+    }
+
+    $idComprobante=$_POST["id_comprobante"] ?? "";
+    if(!$idComprobante)
+    {
+        $status="error";
+        $mensaje="Falta el id del comprobante";
+        salidaForzosa($status,$mensaje);
+    }
+
+    try
+    {
+        $conexion->beginTransaction();
+
+        $query="SELECT c.id_comprobante, 
+                        c.id_pago, 
+                        c.estado, 
+                        p.id_venta, 
+                        v.estado AS estado_venta
+                FROM comprobante_pago AS c
+                INNER JOIN pago AS p
+                ON c.id_pago=p.id_pago
+                INNER JOIN venta AS v
+                ON p.id_venta=v.id_venta
+                WHERE c.id_comprobante=?
+                FOR UPDATE";
+        $Puente=$conexion->prepare($query);
+        $Puente->execute([$idComprobante]);
+        $comprobante=$Puente->fetch(PDO::FETCH_ASSOC);
+
+        if(!$comprobante)
+        {
+            $conexion->rollBack();
+            salidaForzosa("error", "No se encontro el comprobante seleccionado");
+        }
+        if($comprobante["estado"] !== "pendiente")
+        {
+            $conexion->rollBack();
+            salidaForzosa("error", "Este comprobante ya fue revisado");
+        }
+
+        $ahora=date('Y-m-d H:i:s');
+
+        $query1="UPDATE comprobante_pago
+                 SET estado='rechazado',
+                     id_empleado=?,
+                     fecha_revision=?
+                 WHERE id_comprobante=?";
+        $Puente=$conexion->prepare($query1);
+        $Puente->execute([$id_empleado, $ahora, $idComprobante]);
+
+        $query2="UPDATE pago
+                 SET estado='cancelada'
+                 WHERE id_pago=?";
+        $Puente=$conexion->prepare($query2);
+        $Puente->execute([$comprobante["id_pago"]]);
+
+        $query3="UPDATE venta
+                 SET estado='cancelada',
+                     motivo_cancelacion='Comprobante de pago rechazado',
+                     fecha_cancelacion=?,
+                     cancelado_por=?
+                 WHERE id_venta=?";
+        $Puente=$conexion->prepare($query3);
+        $Puente->execute([$ahora, $id_empleado, $comprobante["id_venta"]]);
+
+        // Devuelve el stock solo si la venta seguia pendiente cuando se cancelo
+        if($comprobante["estado_venta"] === "pendiente")
+        {
+            $query4="UPDATE producto AS prod
+                     INNER JOIN detalle_venta AS d
+                     ON d.id_producto=prod.id_producto
+                     SET prod.stock=prod.stock + d.cantidad
+                     WHERE d.id_venta=? AND d.id_producto IS NOT NULL";
+            $Puente=$conexion->prepare($query4);
+            $Puente->execute([$comprobante["id_venta"]]);
+        }
+
+        $conexion->commit();
+        $status="success";
+        $mensaje="Comprobante rechazado y venta cancelada";
+    }
+    catch(Exception $e)
+    {
+        if($conexion->inTransaction())
+        {
+            $conexion->rollBack();
+        }
+        salidaForzosa("error", "No se pudo rechazar el comprobante, vuelva a intentarlo");
+    }
 }
 
 echo json_encode([
