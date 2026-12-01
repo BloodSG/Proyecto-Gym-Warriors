@@ -150,9 +150,21 @@ select:focus-visible, textarea:focus-visible {
 }
 
 /* Insignias de estado (Badges) */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
 .badge.completada {
     background: rgba(178, 220, 82, .13);
     color: var(--lime);
+}
+
+.badge.pendiente {
+    background: rgba(77, 159, 255, .13);
+    color: var(--blue);
 }
 
 .badge.cancelada {

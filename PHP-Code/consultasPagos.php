@@ -608,10 +608,13 @@ else if($action=="validar" && $comando=="aprobar")
         $conexion->beginTransaction();
 
         // Bloquea el comprobante para evitar que dos admins lo aprueben al mismo tiempo
-        $query="SELECT c.id_comprobante, c.id_pago, c.estado, p.id_venta
+        $query="SELECT c.id_comprobante, c.id_pago, c.estado, p.id_venta,
+                       v.estado AS estado_venta
                 FROM comprobante_pago AS c
                 INNER JOIN pago AS p
                 ON c.id_pago=p.id_pago
+                INNER JOIN venta AS v
+                ON p.id_venta=v.id_venta
                 WHERE c.id_comprobante=?
                 FOR UPDATE";
         $Puente=$conexion->prepare($query);
@@ -627,6 +630,11 @@ else if($action=="validar" && $comando=="aprobar")
         {
             $conexion->rollBack();
             salidaForzosa("error", "Este comprobante ya fue revisado");
+        }
+        if($comprobante["estado_venta"] !== "pendiente")
+        {
+            $conexion->rollBack();
+            salidaForzosa("error", "La venta ya no esta pendiente y no se puede aprobar.");
         }
 
         $ahora=date('Y-m-d H:i:s');

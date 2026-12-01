@@ -8,7 +8,7 @@ function cargarVentas(){
         tabla.innerHTML="";
         if(resultado.estado===false){
             tabla.innerHTML=`<tr>
-                                <td colspan="5">
+                                <td colspan="6">
                                     Error al cargar ventas
                                 </td>
                             </tr>`;
@@ -19,7 +19,7 @@ function cargarVentas(){
         const ventas=resultado.datos;
         if(ventas.length===0){
             tabla.innerHTML=`<tr>
-                                <td colspan="5" class="vacio">
+                                <td colspan="6" class="vacio">
                                     No hay ventas registradas
                                 </td>
                             </tr>`;
@@ -36,6 +36,11 @@ function cargarVentas(){
                                 <td class="num">$${parseFloat(venta.total).toFixed(2)}</td>
                                 <td>
                                     <span class="pago ${venta.metodo_pago}">${venta.metodo_pago}</span>
+                                </td>
+                                <td>
+                                    <span class="pago ${venta.estado_pago === "completada" ? "completada" : venta.estado_pago}">
+                                        ${venta.estado_pago === "completada" ? "Aprobado" : venta.estado_pago || "Pendiente"}
+                                    </span>
                                 </td>
                             </tr>`;
         });

@@ -58,61 +58,13 @@
                                 </tr>
                             </thead>
                             <tbody id="tabla-ventas-body">
-                                <tr data-id="101">
-                                    <td>#101</td>
-                                    <td>Juan Pérez</td>
-                                    <td>Membresía mensual</td>
-                                    <td>$500.00</td>
-                                    <td>13/11/2026</td>
-                                    <td><span class="badge completada">Completada</span></td>
-                                    <td>
-                                        <button type="button" class="btn-cancelar-venta" popovertarget="modalCancelar">Cancelar venta</button>
-                                    </td>
-                                </tr>
-                                <tr data-id="102">
-                                    <td>#102</td>
-                                    <td>María López</td>
-                                    <td>Proteína</td>
-                                    <td>$850.00</td>
-                                    <td>13/11/2026</td>
-                                    <td><span class="badge completada">Completada</span></td>
-                                    <td>
-                                        <button type="button" class="btn-cancelar-venta" popovertarget="modalCancelar">Cancelar venta</button>
-                                    </td>
-                                </tr>
-                                <tr data-id="103">
-                                    <td>#103</td>
-                                    <td>Carlos Ruiz</td>
-                                    <td>Bebida energética</td>
-                                    <td>$45.00</td>
-                                    <td>12/11/2026</td>
-                                    <td><span class="badge cancelada">Cancelada</span></td>
-                                    <td>
-                                        <span class="texto-auxiliar">N/A</span>
-                                    </td>
-                                </tr>
+                                <tr><td colspan="7">Cargando ventas...</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </section>
             </div>
         </div>
-
-        <template id="template-fila-venta">
-            <tr data-id="{id}">
-                <td class="col-id">#{id}</td>
-                <td class="col-cliente">{cliente}</td>
-                <td class="col-concepto">{concepto}</td>
-                <td class="col-total">${total}</td>
-                <td class="col-fecha">{fecha}</td>
-                <td>
-                    <span class="badge {claseEstado}">{estado}</span>
-                </td>
-                <td class="col-acciones">
-                    {accionHtml}
-                </td>
-            </tr>
-        </template>
 
         <div id="modalCancelar" popover class="modal-popover">
             <div class="modal-content">
@@ -122,7 +74,7 @@
                 <form id="formCancelarVenta" method="POST">
                     <div class="form-group">
                         <label for="motivoCancelacion">Motivo de cancelación (Obligatorio):</label>
-                        <textarea id="motivoCancelacion" name="motivo" required placeholder="Escribe el motivo detallado..."></textarea>
+                        <textarea id="motivoCancelacion" name="motivo" required maxlength="500" placeholder="Escribe el motivo detallado..."></textarea>
                     </div>
 
                     <div class="modal-actions">
@@ -132,5 +84,6 @@
                 </form>
             </div>
         </div>
+        <script src="../SCRIPT-Code/cancelar_venta.js"></script>
     </body>
 </html>

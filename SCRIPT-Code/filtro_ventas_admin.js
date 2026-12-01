@@ -66,7 +66,7 @@ formFiltros.addEventListener("submit", function (e) {
     if (fecha_inicial !== "" && fecha_final !== "" && fecha_inicial > fecha_final) {
         const filaAviso = document.createElement("tr");
         filaAviso.id = "fila_sin_resultados";
-        filaAviso.innerHTML = '<td class="vacio" colspan="5" style="text-align: center;">La fecha "Desde" no puede ser mayor que "Hasta"</td>';
+        filaAviso.innerHTML = '<td class="vacio" colspan="6" style="text-align: center;">La fecha "Desde" no puede ser mayor que "Hasta"</td>';
 
         const filas = tbody.querySelectorAll("tr");
         for (let i = 0; i < filas.length; i++) {
@@ -116,7 +116,7 @@ formFiltros.addEventListener("submit", function (e) {
     if (encontradas === 0) {
         const filaAviso = document.createElement("tr");
         filaAviso.id = "fila_sin_resultados";
-        filaAviso.innerHTML = '<td class="vacio" colspan="5" style="text-align: center;">No se encontró ninguna venta</td>';
+        filaAviso.innerHTML = '<td class="vacio" colspan="6" style="text-align: center;">No se encontró ninguna venta</td>';
         tbody.appendChild(filaAviso);
     }
 });
