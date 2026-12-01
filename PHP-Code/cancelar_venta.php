@@ -146,11 +146,17 @@ try {
     }
 
     $desactivarMembresias = $conexion->prepare(
-        "UPDATE membresia_cliente
-         SET estado = 'inactivo'
-         WHERE id_venta = ?"
+        "UPDATE membresia_cliente AS mc
+         INNER JOIN detalle_venta AS d
+             ON d.id_venta = mc.id_venta
+             AND d.id_membresia = mc.id_membresia
+         SET mc.estado = 'inactivo'
+         WHERE d.id_venta = ?
+           AND d.id_membresia IS NOT NULL
+           AND mc.estado <> 'inactivo'"
     );
     $desactivarMembresias->execute([$idVenta]);
+    $membresiasDesactivadas = $desactivarMembresias->rowCount() > 0;
 
     $cancelarPagos = $conexion->prepare(
         "UPDATE pago SET estado = 'cancelada' WHERE id_venta = ?"
@@ -172,7 +178,10 @@ try {
     ]);
 
     $conexion->commit();
-    responderCancelacion(200, true, 'Venta cancelada. Se restauro el stock y se inactivaron las membresias.');
+    $mensaje = $membresiasDesactivadas
+        ? 'Venta cancelada. Se restauro el stock y se inactivo la membresia de esa venta.'
+        : 'Venta cancelada. Se restauro el stock.';
+    responderCancelacion(200, true, $mensaje);
 } catch (Throwable $error) {
     if (isset($conexion) && $conexion->inTransaction()) {
         $conexion->rollBack();

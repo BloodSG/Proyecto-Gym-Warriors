@@ -663,10 +663,14 @@ else if($action=="validar" && $comando=="aprobar")
         $query4="UPDATE membresia_cliente AS mc
                 INNER JOIN membresia AS m
                 ON mc.id_membresia=m.id_membresia
+                INNER JOIN detalle_venta AS d
+                ON d.id_venta=mc.id_venta
+                AND d.id_membresia=mc.id_membresia
                 SET mc.estado='activo',
                     mc.fecha_inicio=?,
                     mc.fecha_vencimiento=DATE_ADD(?, INTERVAL m.duracion_dias DAY)
-                WHERE mc.id_venta=?";
+                WHERE mc.id_venta=?
+                AND d.id_membresia IS NOT NULL";
         $Puente=$conexion->prepare($query4);
         $Puente->execute([$ahora, $ahora, $comprobante["id_venta"]]);
 
