@@ -120,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST")
         if ($rutaImagenFinal !== "") 
         {
             $query3="INSERT 
-                    INTO ImgProductos (id_producto, url) 
+                    INTO imgproductos (id_producto, url) 
                     VALUES (?, ?)";
             $Puente=$conexion->prepare($query3);
             $Puente->execute([$id_producto, $rutaImagenFinal]);

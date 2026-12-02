@@ -23,7 +23,7 @@ if (isset($_GET['action']))
             JOIN Proveedor as prov
             ON prod.id_proveedor=prov.id_proveedor
             AND prod.id_producto=?
-            LEFT JOIN ImgProductos as ImgP
+            LEFT JOIN imgproductos as ImgP
             ON ImgP.id_producto=prod.id_producto";
 
             $Puente=$conexion->prepare($query);
@@ -52,7 +52,7 @@ if (isset($_GET['action']))
         FROM
         Producto AS prod JOIN Categoria_Producto as cat
         ON prod.id_categoria=cat.id_categoria AND prod.nombre like ?
-        LEFT JOIN ImgProductos as ImgP
+        LEFT JOIN imgproductos as ImgP
         ON ImgP.id_producto=prod.id_producto";
     
     $Puente=$conexion->prepare($query);
@@ -81,7 +81,7 @@ if (isset($_GET['action']))
                 FROM
                 Producto AS prod JOIN Categoria_Producto as cat
                 ON prod.id_categoria=cat.id_categoria AND cat.nombre_categoria=?
-                LEFT JOIN ImgProductos as ImgP
+                LEFT JOIN imgproductos as ImgP
                 ON ImgP.id_producto=prod.id_producto";
             
             $categoria=$_GET['categoria'];
@@ -107,7 +107,7 @@ if (isset($_GET['action']))
                 FROM
                 Producto AS prod JOIN Categoria_Producto as cat
                 ON prod.id_categoria=cat.id_categoria
-                LEFT JOIN ImgProductos as ImgP
+                LEFT JOIN imgproductos as ImgP
                 ON ImgP.id_producto=prod.id_producto";
             $Puente=$conexion->prepare($query);
             $Puente->execute();
@@ -141,7 +141,7 @@ if (isset($_GET['action']))
             LEFT JOIN Proveedor as prov
             ON prod.id_proveedor=prov.id_proveedor
             AND prod.id_producto=?
-            LEFT JOIN ImgProductos as ImgP
+            LEFT JOIN imgproductos as ImgP
             ON ImgP.id_producto=prod.id_producto
             ";
 
@@ -212,7 +212,7 @@ if (isset($_GET['action']))
             {
                 $conexion->beginTransaction();
                 
-                $queryImg="SELECT url FROM ImgProductos WHERE id_producto=?";
+                $queryImg="SELECT url FROM imgproductos WHERE id_producto=?";
                 $Puente=$conexion->prepare($queryImg);
                 $Puente->execute([$producto]);
                 $imgData=$Puente->fetch(PDO::FETCH_ASSOC);
@@ -227,7 +227,7 @@ if (isset($_GET['action']))
                 }
 
                 $query1="DELETE 
-                        FROM ImgProductos
+                        FROM imgproductos
                         WHERE
                         id_producto=?";
                         
@@ -354,7 +354,7 @@ if (isset($_GET['action']))
                     
                     if (move_uploaded_file($ubicacionTemporal, $rutaFinalGuardado)) 
                     {   
-                        $queryImg="SELECT url FROM ImgProductos WHERE id_producto=?";
+                        $queryImg="SELECT url FROM imgproductos WHERE id_producto=?";
                         $Puente=$conexion->prepare($queryImg);
                         $Puente->execute([$producto]);
                         $imgData=$Puente->fetch(PDO::FETCH_ASSOC);
@@ -365,14 +365,26 @@ if (isset($_GET['action']))
                             if (file_exists($rutaFisica)) 
                             {
                                 unlink($rutaFisica); 
+                                $query3="UPDATE imgproductos
+                                SET url=?
+                                WHERE id_producto=?";
+                            }
+                            else
+                            {
+                                $query3="INSERT 
+                                        INTO imgproductos (url, id_producto)
+                                        VALUES (?, ?)";
                             }
                         }
+                        else
+                        {
+                            $query3="INSERT 
+                                    INTO imgproductos (url, id_producto)
+                                    VALUES (?, ?)";
+                        }
 
-                        $rutaImagenFinal=$carpetaDeServidor . $nombreSeguroUnico;
-                        $query3="UPDATE ImgProductos
-                        SET url=?
-                        WHERE id_producto=?";
                         
+                        $rutaImagenFinal=$carpetaDeServidor . $nombreSeguroUnico;
                         $Puente=$conexion->prepare($query3);
                         $Puente->execute([$rutaImagenFinal,$producto]);
                     }
