@@ -50,8 +50,13 @@ async function cargaDia()
         return;
     }
     let lista_html=``;
+    
     console.log(ejercicios);
     ejercicios.data.forEach(eyersisio => {
+        let htmlvideo=``;
+        const video=eyersisio.video_url;
+        if(video)
+        {htmlvideo=`<source src="${video}" type="video/mp4">`}
         lista_html+=`<article class="ejercicio-card">
                             <div class="ejercicio-info">
                                 <h3>${eyersisio.orden}. ${eyersisio.nombre_ejercicio}</h3>
@@ -64,8 +69,7 @@ async function cargaDia()
                             </div>
                             <div class="ejercicio-video" id="video_ejercicio">
                                 <video class="video-local" controls>
-                                    <source src="../Recursos/res_rutina/603bb672a3c13c4b1bf375ba64f747f8.mp4" type="video/mp4">
-                                    Tu navegador no soporta la reproducción de video.
+                                    ${htmlvideo}
                                 </video>
                             </div>
                         </article>`;
