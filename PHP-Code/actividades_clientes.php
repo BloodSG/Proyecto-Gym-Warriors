@@ -69,10 +69,16 @@ try
         }
  
         // Ejercicios de la rutina del cliente en ese dia
-        $query = "SELECT detalle.id_detalle_rutina
+        $query = "SELECT DISTINCT detalle.id_detalle_rutina
                   FROM detalle_rutinas AS detalle
                   INNER JOIN rutinas AS rutina ON rutina.id_rutina = detalle.id_rutina
-                  WHERE rutina.id_usuario = ? AND LOWER(detalle.dia_semana) = ?";
+                  INNER JOIN asignacion_rutinas AS asignacion
+                          ON asignacion.id_rutina = rutina.id_rutina
+                  WHERE asignacion.id_usuario = ?
+                    AND LOWER(asignacion.estatus) = 'activa'
+                    AND DATE(asignacion.fecha_inicio) <= CURDATE()
+                    AND (asignacion.fecha_fin IS NULL OR DATE(asignacion.fecha_fin) >= CURDATE())
+                    AND REPLACE(REPLACE(REPLACE(LOWER(detalle.dia_semana), 'á', 'a'), 'í', 'i'), 'é', 'e') = ?";
         $Puente = $conexion->prepare($query);
         $Puente->execute([$usuario, $dia]);
         $ejercicios = $Puente->fetchAll(PDO::FETCH_COLUMN);

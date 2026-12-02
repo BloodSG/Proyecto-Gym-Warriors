@@ -8,7 +8,8 @@
         content="Fitness Warriors: entrenamiento, membresías, productos y acompañamiento para alcanzar tus objetivos.">
     <title>Fitness Warriors | Entrena más fuerte</title>
     <link rel="icon" type="image/svg+xml" href="../Recursos/Img_sis/LogoWarriors.svg">
-    <link rel="stylesheet" href="../CSS-Code/paginaprincipal.css">
+    <link rel="stylesheet" href="../CSS-Code/paginaprincipal.css?v=2">
+    <script type="module" src="../SCRIPT-Code/paginaPrincipal.js?v=2"></script>
 </head>
 
 <body>
@@ -53,8 +54,6 @@
                     <h2>20% de descuento en suplementos</h2>
                     <p>Usa el código <strong>GYM-WARRIORS</strong> al finalizar tu compra.</p>
                 </div>
-                <a class="promo-button" href="productosClientes.html">Aprovechar oferta <span
-                        aria-hidden="true">→</span></a>
             </div>
         </section>
 
@@ -66,45 +65,8 @@
                 </div>
                 <p>Opciones flexibles para entrenar a tu ritmo.</p>
             </div>
-            <div class="membership-grid">
-                <article class="membership-card">
-                    <p class="card-label">PARA COMENZAR</p>
-                    <h3>Básica</h3>
-                    <p class="price">$300 <span>/ 30 días</span></p>
-                    <p>Clases de CrossFit o boxeo para comenzar a moverte y ganar condición.</p>
-                    <ul>
-                        <li>Clases de CrossFit</li>
-                        <li>Clases de boxeo</li>
-                        <li>Acceso durante 30 días</li>
-                    </ul>
-                    <a class="outline-button" href="#contacto">Solicitar información</a>
-                </article>
-                <article class="membership-card featured">
-                    <span class="featured-label">MÁS ELEGIDA</span>
-                    <p class="card-label">ENTRENAMIENTO PERSONALIZADO</p>
-                    <h3>Personalizada</h3>
-                    <p class="price">$500 <span>/ 30 días</span></p>
-                    <p>Combina nuestras clases con una rutina personalizada de pesas.</p>
-                    <ul>
-                        <li>Clases de CrossFit o boxeo</li>
-                        <li>Rutina personalizada</li>
-                        <li>Seguimiento de tus avances</li>
-                    </ul>
-                    <a class="primary-button" href="#contacto">Quiero esta membresía</a>
-                </article>
-                <article class="membership-card">
-                    <p class="card-label">PLAN COMPLETO</p>
-                    <h3>Pro</h3>
-                    <p class="price">$700 <span>/ 30 días</span></p>
-                    <p>El acompañamiento completo para mejorar tu rendimiento y tus hábitos.</p>
-                    <ul>
-                        <li>Clases de CrossFit o boxeo</li>
-                        <li>Rutina personalizada</li>
-                        <li>Dieta y suplementación</li>
-                    </ul>
-                    <a class="outline-button" href="#contacto">Solicitar información</a>
-                </article>
-            </div>
+            <p class="section-load-message" id="mensaje-membresias" role="status" aria-live="polite">Cargando membresías...</p>
+            <div class="membership-grid" id="lista-membresias"></div>
         </section>
 
         <section class="section products-section" id="productos">
@@ -113,34 +75,9 @@
                     <p class="eyebrow">TIENDA WARRIORS</p>
                     <h2>Productos para complementar tu entrenamiento</h2>
                 </div>
-                <a class="text-button" href="productosClientes.html">Ver catálogo completo <span aria-hidden="true">→</span></a>
             </div>
-            <div class="product-grid">
-                <article class="product-card">
-                    <img src="../Recursos/img_prods/Wey_chocolate.webp" alt="Proteína whey sabor chocolate">
-                    <div>
-                        <p class="product-category">SUPLEMENTOS</p>
-                        <h3>Whey Chocolate</h3>
-                        <p>Apoya tu recuperación después del entrenamiento.</p>
-                    </div>
-                </article>
-                <article class="product-card">
-                    <img src="../Recursos/img_prods/pre_entreno_pshyco.webp" alt="Pre-entreno Psycho">
-                    <div>
-                        <p class="product-category">SUPLEMENTOS</p>
-                        <h3>Pre-entreno Psycho</h3>
-                        <p>Más energía y enfoque para tus sesiones.</p>
-                    </div>
-                </article>
-                <article class="product-card product-card-placeholder">
-                    <div class="product-icon" aria-hidden="true">+</div>
-                    <div>
-                        <p class="product-category">EQUIPAMIENTO</p>
-                        <h3>Accesorios de entrenamiento</h3>
-                        <p>Pregunta por la disponibilidad de productos en recepción.</p>
-                    </div>
-                </article>
-            </div>
+            <p class="section-load-message" id="mensaje-productos" role="status" aria-live="polite">Cargando productos...</p>
+            <div class="product-grid" id="lista-productos"></div>
         </section>
 
         <section class="section benefits-section" id="nosotros">

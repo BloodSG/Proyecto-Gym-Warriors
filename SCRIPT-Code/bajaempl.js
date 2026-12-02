@@ -4,6 +4,37 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 let empleadosData = []; // Guardamos los datos para usarlos al editar
+const buscadorEmpleados = document.getElementById('employee-search');
+const mensajeVacio = document.getElementById('empty-state');
+
+function normalizarBusqueda(texto) {
+    return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+}
+
+function filtrarEmpleados() {
+    const terminos = normalizarBusqueda(buscadorEmpleados.value).split(/\s+/).filter(Boolean);
+    const filas = document.querySelectorAll('#employee-table tr');
+    let coincidencias = 0;
+
+    filas.forEach(function(fila) {
+        const coincide = terminos.every(termino => fila.dataset.busqueda.includes(termino));
+        fila.hidden = !coincide;
+        if (coincide) {
+            coincidencias++;
+        }
+    });
+
+    mensajeVacio.hidden = coincidencias > 0;
+    if (coincidencias === 0) {
+        mensajeVacio.textContent = terminos.length
+            ? 'No se encontraron empleados que coincidan con la búsqueda.'
+            : 'No hay empleados registrados.';
+    }
+}
 
 function cargarEmpleados() {
     fetch('../PHP-Code/bajaempl.php', {
@@ -20,11 +51,23 @@ function cargarEmpleados() {
         tabla.innerHTML = ''; // Limpiamos la tabla
 
         if (!empleados || empleados.length === 0) {
+            document.getElementById('empty-state').hidden = false;
+            document.getElementById('empty-state').textContent = 'No hay empleados registrados.';
             return;
         }
 
         empleados.forEach(function(emp) {
             let fila = document.createElement('tr');
+            fila.dataset.busqueda = normalizarBusqueda([
+                emp.nombre,
+                emp.apellido_1,
+                emp.apellido_2,
+                emp.puesto,
+                emp.correo,
+                emp.curp,
+                emp.turno,
+                emp.estado_laboral
+            ].join(' '));
 
             // Pintamos las columnas + los botones de Editar y Eliminar
             fila.innerHTML = `
@@ -48,6 +91,8 @@ function cargarEmpleados() {
             tabla.appendChild(fila);
         });
 
+        filtrarEmpleados();
+
         // Activamos la funcionalidad del botón Editar para cada fila
         configurarBotonesEditar();
 
@@ -56,6 +101,8 @@ function cargarEmpleados() {
         console.log("Error al cargar los datos: ", error);
     });
 }
+
+buscadorEmpleados.addEventListener('input', filtrarEmpleados);
 
 function configurarBotonesEditar() {
     const editDialog = document.getElementById('edit-dialog');

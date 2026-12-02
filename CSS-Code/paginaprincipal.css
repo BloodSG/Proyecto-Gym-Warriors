@@ -142,6 +142,8 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 }
 .section-heading > p { max-width: 250px; margin: 0; color: var(--text-dim); font-size: 12px; line-height: 1.5; text-align: right; }
 .membership-grid, .product-grid, .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.section-load-message { margin: 0; color: var(--text-dim); font-size: 12px; }
+.section-load-message[hidden] { display: none; }
 .membership-card {
     position: relative;
     display: flex;
@@ -162,8 +164,7 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 .membership-card li::before { margin-right: 8px; color: var(--lime); content: "✓"; font-weight: 700; }
 .membership-card .primary-button, .membership-card .outline-button { margin-top: auto; }
 .products-section { border-top: 1px solid var(--border); }
-.product-card { display: grid; grid-template-columns: 105px 1fr; gap: 17px; align-items: center; min-height: 150px; padding: 15px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); }
-.product-card img { width: 105px; height: 118px; border-radius: 5px; object-fit: cover; background: var(--bg-elevated); }
+.product-card { display: flex; align-items: center; min-height: 150px; padding: 20px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); }
 .product-card h3, .benefit h3 { margin: 0 0 7px; font-family: 'Barlow Condensed', sans-serif; font-size: 23px; }
 .product-card p:not(.product-category), .benefit p { margin: 0; color: var(--text-dim); font-size: 10px; line-height: 1.5; }
 .product-category { margin-bottom: 7px; font-size: 8px; }
@@ -219,8 +220,6 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
     .section-heading > p { text-align: left; }
     .hero-actions { flex-wrap: wrap; }
     .promo-banner { align-items: flex-start; flex-direction: column; padding: 24px 22px 24px 29px; }
-    .product-card { grid-template-columns: 85px 1fr; }
-    .product-card img { width: 85px; height: 100px; }
     .site-footer { grid-template-columns: 1fr; }
     .site-footer > p:not(.copyright), .social-links { text-align: left; }
 }

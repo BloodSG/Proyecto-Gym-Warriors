@@ -23,33 +23,49 @@ function formatearFecha(fecha) {
         return "Sin fecha";
     }
 
-    return new Date(fecha).toLocaleDateString("es-MX");
+    const fechaDia = String(fecha).split(" ")[0];
+    const partes = fechaDia.split("-");
+    return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : fechaDia;
 }
 
 function mostrarRutinas(rutinas) {
     // Pinta las rutinas asignadas en la primera tabla
     const cuerpo = document.querySelector(".consulta:first-of-type tbody");
+    cuerpo.replaceChildren();
 
     if (!rutinas.length) {
-        cuerpo.innerHTML = '<tr><td colspan="3">No tienes rutinas asignadas.</td></tr>';
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 3;
+        celda.textContent = "No tienes rutinas asignadas.";
+        fila.appendChild(celda);
+        cuerpo.appendChild(fila);
         return;
     }
 
-    cuerpo.innerHTML = rutinas.map(rutina => `
-        <tr>
-            <td>${rutina.nombre_rutina}</td>
-            <td>${formatearFecha(rutina.fecha_creacion)}</td>
-            <td>${rutina.estatus}</td>
-        </tr>
-    `).join("");
+    rutinas.forEach(rutina => {
+        const fila = document.createElement("tr");
+        [rutina.nombre_rutina, formatearFecha(rutina.fecha_inicio), rutina.estatus].forEach(valor => {
+            const celda = document.createElement("td");
+            celda.textContent = valor || "";
+            fila.appendChild(celda);
+        });
+        cuerpo.appendChild(fila);
+    });
 }
 
 function mostrarActividades(actividades) {
     // Pinta los ejercicios correspondientes al día seleccionado
     const cuerpo = document.querySelector(".consulta:nth-of-type(2) tbody");
+    cuerpo.replaceChildren();
 
     if (!actividades.length) {
-        cuerpo.innerHTML = '<tr><td colspan="4">No hay actividades para este día.</td></tr>';
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 4;
+        celda.textContent = "No hay actividades para este día.";
+        fila.appendChild(celda);
+        cuerpo.appendChild(fila);
         return;
     }
 
@@ -68,9 +84,19 @@ async function cargarRutinas() {
     // Carga las rutinas al abrir la vista
     try {
         const respuesta = await consultarEndpoint("rutinas");
+        if (respuesta.status !== "success") {
+            throw new Error(respuesta.mensaje || "No fue posible cargar tus rutinas.");
+        }
         mostrarRutinas(respuesta.data || []);
     } catch (error) {
         console.error("No se pudieron cargar las rutinas:", error);
+        const cuerpo = document.querySelector(".consulta:first-of-type tbody");
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 3;
+        celda.textContent = "No fue posible consultar tus rutinas.";
+        fila.appendChild(celda);
+        cuerpo.replaceChildren(fila);
     }
 }
 
@@ -83,9 +109,19 @@ async function cargarActividades(dia) {
 
     try {
         const respuesta = await consultarEndpoint("actividades", { dia });
+        if (respuesta.status !== "success") {
+            throw new Error(respuesta.mensaje || "No fue posible cargar las actividades.");
+        }
         mostrarActividades(respuesta.data || []);
     } catch (error) {
         console.error("No se pudieron cargar las actividades:", error);
+        const cuerpo = document.querySelector(".consulta:nth-of-type(2) tbody");
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 4;
+        celda.textContent = "No fue posible consultar las actividades.";
+        fila.appendChild(celda);
+        cuerpo.replaceChildren(fila);
     }
 }
 

@@ -2,7 +2,7 @@
 require_once("libreria.php");
 $conexion = conectaDB();
 
-$consulta = "SELECT id_empleado, curp, rfc, correo, salario, fecha_contratacion, puesto, turno, estado_laboral, contacto_emergencia_nom, contacto_emergencia_tel FROM Empleados";
+$consulta = "SELECT id_empleado, nombre, apellido_1, apellido_2, curp, rfc, correo, salario, fecha_contratacion, puesto, turno, estado_laboral, contacto_emergencia_nom, contacto_emergencia_tel FROM Empleados";
 $stmt = $conexion->prepare($consulta);
 $stmt->execute();
 $empleados = $stmt->fetchAll(PDO::FETCH_ASSOC);
