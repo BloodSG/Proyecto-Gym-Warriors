@@ -1,0 +1,165 @@
+@media (min-width: 761px) {
+    .app-shell {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        width: 205px;
+        padding: 18px 15px;
+        background: linear-gradient(180deg, var(--bg-elevated, #10151f), var(--bg));
+        border-right: 1px solid var(--border);
+    }
+
+    .brand {
+        display: block;
+        padding: 0 10px 14px;
+    }
+
+    .brand img {
+        display: block;
+        width: 145px;
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .sidebar-label {
+        margin: 7px 27px 22px;
+        color: var(--text-dim);
+        font-size: 11px;
+    }
+
+    .main-nav {
+        display: grid;
+        gap: 3px;
+    }
+
+    .main-nav a,
+    .logout {
+        display: flex;
+        align-items: center;
+        padding: 9px 10px;
+        border-left: 3px solid transparent;
+        border-radius: 5px;
+        color: var(--text-dim);
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .main-nav a:hover,
+    .main-nav .active {
+        border-left-color: var(--lime);
+        background: var(--card);
+        color: var(--text);
+    }
+
+    .main-nav .nav-icon,
+    .logout .nav-icon {
+        display: none;
+    }
+
+    .logout {
+        margin-top: auto;
+    }
+
+    .app-shell > .main-content {
+        width: calc(100% - 205px);
+        margin-left: 205px;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-shell {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .app-shell > .sidebar {
+        position: static;
+        flex: 0 0 67px;
+        width: 67px;
+        padding: 12px 8px;
+    }
+
+    .app-shell > .sidebar .brand {
+        padding: 4px 0 16px;
+    }
+
+    .app-shell > .sidebar .brand img {
+        width: 50px;
+    }
+
+    .app-shell > .sidebar .sidebar-label {
+        display: none;
+    }
+
+    .app-shell > .sidebar .main-nav a,
+    .app-shell > .sidebar .logout {
+        justify-content: center;
+        gap: 0;
+        padding: 11px 4px;
+        font-size: 0;
+    }
+
+    .app-shell > .sidebar .main-nav a .nav-icon,
+    .app-shell > .sidebar .logout .nav-icon {
+        display: none;
+    }
+
+    .app-shell > .main-content {
+        width: calc(100% - 67px);
+        margin-left: 0;
+    }
+
+    .main-nav a[href="princi.html"]::before,
+    .main-nav a[href="#inicio"]::before {
+        content: "⌂";
+    }
+
+    .main-nav a[href="rutinas_cliente.html"]::before {
+        content: "♧";
+    }
+
+    .main-nav a[href="medidascliente.html"]::before {
+        content: "⌁";
+    }
+
+    .main-nav a[href="miMembresia.html"]::before {
+        content: "▣";
+    }
+
+    .main-nav a[href="estadodepago.html"]::before {
+        content: "▤";
+    }
+
+    .main-nav a[href="productosClientes.html"]::before {
+        content: "◈";
+    }
+
+    .main-nav a[href="reglamento.html"]::before,
+    .main-nav a[href="#reglamento"]::before {
+        content: "≡";
+    }
+
+    .main-nav a[href="historialPagos.html"]::before {
+        content: "↻";
+    }
+
+    .logout::before {
+        content: "↪";
+    }
+
+    .main-nav a::before,
+    .logout::before {
+        display: block;
+        font-family: Arial, sans-serif;
+        font-size: 19px;
+        line-height: 1;
+    }
+}

@@ -69,3 +69,18 @@ a { color: inherit; text-decoration: none; }
     .bank-details div { align-items: flex-start; flex-direction: column; gap: 3px; }
     .bank-details dd { text-align: left; }
 }
+
+@media (max-width: 760px) {
+    .app-shell > .sidebar .main-nav a,
+    .app-shell > .sidebar .logout {
+        justify-content: center;
+        gap: 0;
+        padding: 11px 4px;
+        font-size: 0;
+    }
+
+    .payment-page {
+        width: calc(100% - 24px);
+        padding-top: 20px;
+    }
+}

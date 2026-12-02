@@ -121,8 +121,14 @@ table button {
 }
 table button:hover { background: var(--blue); filter: brightness(1.1); }
 
-table button:last-child { background: var(--danger); }
-table button:last-child:hover { background: var(--danger); filter: brightness(1.1); }
+#tablaProveedores button:last-of-type {
+    background: var(--danger);
+    color: #241010;
+}
+#tablaProveedores button:last-of-type:hover {
+    background: var(--danger);
+    filter: brightness(1.1);
+}
 
 .mensaje {
     min-height: 18px;

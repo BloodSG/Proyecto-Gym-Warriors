@@ -561,3 +561,8 @@ select.input_pago option {
         grid-template-columns: 1fr;
     }
 }
+
+h1.membresias_admin_titulo {
+    border-left: 4px solid var(--lime);
+    padding-left: 12px;
+}
