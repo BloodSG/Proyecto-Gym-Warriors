@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadísticas - Caja</title>
     <link rel="stylesheet" href="../CSS-Code/estadisticas_caja.css">
+    <script src="../SCRIPT-Code/estadisticasCaja.js?v=2" defer></script>
 </head>
 <body>
 
@@ -30,6 +31,7 @@
             </div>
 
             <div class="tabla_contenedor">
+                <p class="mensaje_tabla" id="mensaje-estadisticas-caja" role="status" aria-live="polite">Cargando cortes de caja...</p>
                 <table class="tabla_caja">
                     <thead>
                         <tr>
@@ -41,52 +43,11 @@
                             <th>Diferencia</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>CRT-0101</td>
-                            <td>24/11/2026</td>
-                            <td>$2,450.00</td>
-                            <td>$2,500.00</td>
-                            <td><span class="badge_estado badge_sobrante">Sobrante</span></td>
-                            <td class="diff_sobrante">+$50.00</td>
-                        </tr>
-                        <tr>
-                            <td>CRT-0102</td>
-                            <td>25/11/2026</td>
-                            <td>$3,120.00</td>
-                            <td>$3,075.00</td>
-                            <td><span class="badge_estado badge_faltante">Faltante</span></td>
-                            <td class="diff_faltante">-$45.00</td>
-                        </tr>
-                        <tr>
-                            <td>CRT-0103</td>
-                            <td>26/11/2026</td>
-                            <td>$1,890.00</td>
-                            <td>$1,890.00</td>
-                            <td><span class="badge_estado badge_exacto">Exacto</span></td>
-                            <td class="diff_exacto">$0.00</td>
-                        </tr>
-                        <tr>
-                            <td>CRT-0104</td>
-                            <td>27/11/2026</td>
-                            <td>$4,200.00</td>
-                            <td>$4,280.00</td>
-                            <td><span class="badge_estado badge_sobrante">Sobrante</span></td>
-                            <td class="diff_sobrante">+$80.00</td>
-                        </tr>
-                        <tr>
-                            <td>CRT-0105</td>
-                            <td>28/11/2026</td>
-                            <td>$2,760.00</td>
-                            <td>$2,730.00</td>
-                            <td><span class="badge_estado badge_faltante">Faltante</span></td>
-                            <td class="diff_faltante">-$30.00</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="cuerpo-estadisticas-caja"></tbody>
                     <tfoot>
                         <tr class="fila_suma_total">
                             <td colspan="5">SUMA DE DIFERENCIAS DEL PERIODO</td>
-                            <td class="diff_sobrante">+$55.00</td>
+                            <td id="total-diferencias">—</td>
                         </tr>
                     </tfoot>
                 </table>
