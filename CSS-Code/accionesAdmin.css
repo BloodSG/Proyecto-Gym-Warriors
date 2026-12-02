@@ -1,0 +1,51 @@
+.action-btn,
+.icon-button,
+.btn-accion,
+.btn-editar,
+.btn-eliminar,
+.btn-mini,
+#tablaProveedores button {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+    background: var(--blue);
+    color: #08111f;
+    cursor: pointer;
+    font: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+}
+
+.delete-button,
+.delete-btn,
+.btn-eliminar,
+.btn-mini.peligro,
+.tabla-admin .btn-accion[id="Eliminar"],
+#tablaProveedores button:last-of-type {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #241010;
+}
+
+.tabla-admin .btn-accion + .btn-accion,
+.measure-table .btn-editar + .btn-eliminar,
+.employee-list-card td .icon-button + .icon-button,
+#tablaProveedores button + button,
+.btn-mini + .btn-mini {
+    margin-left: 6px;
+}
+
+.action-btn:hover,
+.icon-button:hover,
+.btn-accion:hover,
+.btn-editar:hover,
+.btn-eliminar:hover,
+.btn-mini:hover,
+#tablaProveedores button:hover {
+    filter: brightness(1.1);
+}

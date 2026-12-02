@@ -300,6 +300,7 @@ body {
     .sidebar-label,
     .main-nav a:not(.active),
     .logout { font-size: 0; }
+    .main-nav .active { font-size: 0; }
     .main-nav a,
     .logout { justify-content: center; padding: 11px 4px; }
     .fila_form {
