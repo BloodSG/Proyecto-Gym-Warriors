@@ -8,7 +8,6 @@ const estado=await estadoPago();
 if(estado)
 {
     const contenedorEstadoPago=document.getElementById("estadopago");
-    const contenedorEstadoComp=document.getElementById("estadocomprobante");
     
     contenedorEstadoPago.innerHTML=``;
     if (estado.status=="success" && estado.data)
@@ -20,8 +19,8 @@ if(estado)
         {   
             console.log(pago["estado_pago"])
             let concepto="Pago a realizar de ";
-            if(pago["id_membresia"]){concepto+="| memebresia "}
-            if(pago["id_producto"]){concepto+="| prducto."}
+            if(pago["id_membresia"]){concepto+="| membresía "}
+            if(pago["id_producto"]){concepto+="| producto."}
             pagoshtml+=`<article class="payment-row">
                         <div class="payment-main">
                             <strong>Pago pendiente</strong>

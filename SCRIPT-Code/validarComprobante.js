@@ -31,7 +31,7 @@ function pintarTabla(datos)
         let concepto="Pago de ";
         if(venta["id_membresia"])
         {
-            concepto+="| membresia ";
+            concepto+="| membresía ";
         }
         if(venta["id_producto"])
         {

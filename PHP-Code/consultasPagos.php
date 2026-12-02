@@ -58,18 +58,6 @@ if($action=="subir")
 
     try
     {   
-        $conexion->beginTransaction();
-        $membresia=buscaMembresia($id_usuario,$conexion);
-
-        if(!$membresia["encontrado"])
-        {
-            $status="error";
-            $mensaje="Ocurrio un error con la sesión, vuelva a intentarlo";
-            salidaForzosa($status,$mensaje);
-        }
-        
-        $id_membresia=$membresia['id_membresia'];
-
         if(!isset($_POST["id_pago"]) || $_POST["id_pago"]=="" || $_POST["id_pago"]==null)
         {   
             $status="error";
@@ -77,6 +65,8 @@ if($action=="subir")
             salidaForzosa($status,$mensaje);
         }
         $id_pago=$_POST["id_pago"];
+
+        $conexion->beginTransaction();
 
         $query="SELECT  p.id_pago,
                         c.id_comprobante,
@@ -102,6 +92,7 @@ if($action=="subir")
 
         if (!$pagodeusuario || !empty($idComprobante))
         {
+            $conexion->rollBack();
             http_response_code(401);
             echo json_encode([
             "status" => "error",
@@ -113,6 +104,7 @@ if($action=="subir")
 
         if(!isset($_FILES["comprobante"]) || $_FILES["comprobante"]["error"]!=0)
         {
+            $conexion->rollBack();
             $status="error";
             $mensaje="No se ha subido nada";
             salidaForzosa($status,$mensaje);
@@ -121,6 +113,7 @@ if($action=="subir")
         $limiteBytes=5 * 1024 * 1024; // 5 megabites
         if ($_FILES['comprobante']['size'] > $limiteBytes) 
         {
+            $conexion->rollBack();
             $status="error";
             $mensaje="El archivo cargado no puede pesar mas de 5 Mb";
             salidaForzosa($status,$mensaje);
@@ -136,6 +129,7 @@ if($action=="subir")
         $archivo["type"]!="image/jpg" && 
         $archivo["type"]!="application/pdf")
         {
+            $conexion->rollBack();
             $status="error";
             $mensaje="El archivo cargado no es de tipo valido";
             salidaForzosa($status,$mensaje);
@@ -321,7 +315,7 @@ else if($action=="consulta" && $comando=="PagosAdmin")
             ON p.id_venta=v.id_venta
             INNER JOIN usuariocliente as u 
             ON v.id_usuario=u.id_usuario
-            INNER JOIN detalle_venta as d
+            LEFT JOIN detalle_venta as d
             ON d.id_venta=v.id_venta
             GROUP BY c.id_comprobante, p.id_pago, p.id_venta, u.nombre, u.apellido_1,
                      p.monto, p.fecha_pago, c.fecha_subida, p.estado, c.ruta_archivo, c.estado
@@ -422,23 +416,28 @@ else if($action=="consulta" && $comando=="estadoPago")
                     p.fecha_pago,
                     p.estado AS estado_pago,
                     v.id_usuario,
-                    c.id_comprobante,
-                    c.estado AS estado_comprobante,
-                    d.id_membresia,
-                    d.id_producto
+                    NULL AS id_comprobante,
+                    NULL AS estado_comprobante,
+                    MAX(d.id_membresia) AS id_membresia,
+                    MAX(d.id_producto) AS id_producto
             FROM pago AS p
             INNER JOIN venta AS v
             ON p.id_venta=v.id_venta
             AND v.estado='pendiente'
             AND p.metodo_pago IN ('tarjeta', 'transferencia')
             AND v.id_usuario=?
-            INNER JOIN detalle_venta as d
+            LEFT JOIN detalle_venta as d
             ON d.id_venta=v.id_venta
-            LEFT JOIN comprobante_pago as c
-            ON c.id_pago= p.id_pago
             WHERE p.estado=v.estado
-            AND (c.estado IS NULL
-                OR c.estado NOT IN ('pendiente', 'aprobado'))";
+            AND NOT EXISTS (
+                SELECT 1
+                FROM comprobante_pago AS c
+                WHERE c.id_pago=p.id_pago
+                AND c.estado IN ('pendiente', 'aprobado')
+            )
+            GROUP BY p.id_pago, p.id_venta, p.monto, p.metodo_pago,
+                     p.fecha_pago, p.estado, v.id_usuario
+            ORDER BY v.fecha_venta DESC, p.id_pago DESC";
     
     $Puente=$conexion->prepare($query);
     $Puente->execute([$id_usuario]);
@@ -801,10 +800,14 @@ else if($action=="validar" && $comando=="rechazar")
         if($comprobante["estado_venta"] === "pendiente")
         {
             $query4="UPDATE producto AS prod
-                     INNER JOIN detalle_venta AS d
+                     INNER JOIN (
+                         SELECT id_producto, SUM(cantidad) AS cantidad_total
+                         FROM detalle_venta
+                         WHERE id_venta=? AND id_producto IS NOT NULL
+                         GROUP BY id_producto
+                     ) AS d
                      ON d.id_producto=prod.id_producto
-                     SET prod.stock=prod.stock + d.cantidad
-                     WHERE d.id_venta=? AND d.id_producto IS NOT NULL";
+                     SET prod.stock=prod.stock + d.cantidad_total";
             $Puente=$conexion->prepare($query4);
             $Puente->execute([$comprobante["id_venta"]]);
         }
