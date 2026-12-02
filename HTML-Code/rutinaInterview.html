@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Entrevista para rutina de entrenamiento</title>
-        <link rel="stylesheet" href="../CSS-Code/initialInterview.css">
+        <link rel="stylesheet" href="../CSS-Code/initialInterview.css?v=3">
     </head>
     <body>
         <div class="app-shell">
@@ -50,13 +50,12 @@
                     </div>
 
                     <div class="card formularioEntrada">
-                        <form id="formRutina" action="../PHP-Code/procesarentrevista.php" method="post">
-                            <div id="mensajeAlerta" class="full-width mensaje-alerta" style="display: none;"></div>
+                        <form id="formRutina" action="../PHP-Code/procesarentrevista.php" method="post" novalidate>
                             <p>1. Datos personales</p>
 
                             <label class="full-width">
                                 Nombre completo
-                                <input type="text" name="nombre" id="nombre" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ\.\' \-]*" title="Usa solo letras, espacios y puntos" required>
+                                <input type="text" name="nombre" id="nombre" required>
                             </label>
 
                             <label>
@@ -78,12 +77,12 @@
 
                             <label>
                                 Estatura (cm)
-                                <input type="number" name="estatura" id="estatura" min="80" max="250" step="0.01" placeholder="ej. 170" required>
+                                <input type="text" name="estatura" id="estatura" inputmode="decimal" placeholder="ej. 170" required>
                             </label>
 
                             <label>
-                                Peso actual (kg)
-                                <input type="number" name="peso" id="peso" min="20" max="999.99" step="0.01" placeholder="ej. 70" required>
+                                Peso actual (kg) (rango: 20 a 300 kg)
+                                <input type="text" name="peso" id="peso" inputmode="decimal" placeholder="ej. 70" required>
                             </label>
 
                             <label>
@@ -103,12 +102,12 @@
 
                             <label>
                                 Teléfono
-                                <input type="tel" name="telefono" id="telefono" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
+                                <input type="tel" name="telefono" id="telefono" inputmode="numeric" required>
                             </label>
 
                             <label class="full-width">
                                 Correo electrónico
-                                <input type="email" name="correo" id="correo" maxlength="100" required>
+                                <input type="text" name="correo" id="correo" inputmode="email" required>
                             </label>
 
                             <p>2. Objetivo principal</p>
@@ -167,7 +166,7 @@
                             <div class="campo-doble-inline">
                                 <label>
                                     ¿Cuánto tiempo llevas entrenando?
-                                    <input type="number" name="tiempoEntrenando" id="tiempoEntrenando" min="0" max="600" required>
+                                    <input type="text" name="tiempoEntrenando" id="tiempoEntrenando" inputmode="numeric" required>
                                 </label>
                                 <label>
                                     Unidad
@@ -237,7 +236,7 @@
                             <div class="campo-doble-inline">
                                 <label>
                                     ¿Cuánto tiempo por sesión?
-                                    <input type="number" name="tiempoSesion" id="tiempoSesion" min="1" max="240" required>
+                                    <input type="text" name="tiempoSesion" id="tiempoSesion" inputmode="numeric" required>
                                 </label>
                                 <label>
                                     Unidad
@@ -507,7 +506,7 @@
                                 </label>
                                 <label>
                                     ¿Cuántas horas duermes en promedio?
-                                    <input type="number" name="horasSueño" id="horasSueño">
+                                    <input type="text" name="horasSueño" id="horasSueño" inputmode="numeric" required>
                                 </label>
                             </div>
 
@@ -786,11 +785,78 @@
             }
 
             const formRutina = document.getElementById('formRutina');
-            const mensajeAlerta = document.getElementById('mensajeAlerta');
 
             if (formRutina) {
+                function configurarGrupoObligatorio(selector) {
+                    const opciones = Array.from(formRutina.querySelectorAll(selector));
+                    const actualizar = () => {
+                        opciones.forEach(opcion => { opcion.required = false; });
+                        if (!opciones.some(opcion => opcion.checked)) {
+                            const primeraDisponible = opciones.find(opcion => !opcion.disabled);
+                            if (primeraDisponible) primeraDisponible.required = true;
+                        }
+                    };
+                    opciones.forEach(opcion => opcion.addEventListener('change', actualizar));
+                    actualizar();
+                }
+
+                configurarGrupoObligatorio('input[name="objetivos[]"]');
+                configurarGrupoObligatorio('input[name="lugar[]"]');
+                configurarGrupoObligatorio('input[name="equipo[]"]');
+                configurarGrupoObligatorio('input[name="preferencias[]"]');
+
+                let tooltipValidacion;
+
+                function ocultarTooltipValidacion() {
+                    if (tooltipValidacion) tooltipValidacion.hidden = true;
+                }
+
+                function mostrarCampoPendiente() {
+                    const campo = Array.from(formRutina.querySelectorAll(':required')).find(control => {
+                        if (control.disabled) return false;
+                        if (control.type === 'radio') {
+                            const grupo = formRutina.elements.namedItem(control.name);
+                            return !grupo || !grupo.value;
+                        }
+                        if (control.type === 'checkbox') return !control.checked;
+                        return control.value.trim() === '';
+                    });
+
+                    if (!campo) return false;
+
+                    if (!tooltipValidacion) {
+                        tooltipValidacion = document.createElement('div');
+                        tooltipValidacion.className = 'validation-tooltip';
+                        tooltipValidacion.setAttribute('role', 'alert');
+
+                        const icono = document.createElement('span');
+                        icono.className = 'validation-tooltip__icon';
+                        icono.textContent = '!';
+                        const texto = document.createElement('span');
+                        texto.className = 'validation-tooltip__message';
+                        tooltipValidacion.append(icono, texto);
+                        document.body.appendChild(tooltipValidacion);
+                    }
+
+                    tooltipValidacion.querySelector('.validation-tooltip__message').textContent = 'Completa este campo.';
+                    campo.scrollIntoView({ block: 'center' });
+                    campo.focus({ preventScroll: true });
+                    tooltipValidacion.hidden = false;
+
+                    const posicion = campo.getBoundingClientRect();
+                    const izquierdaMinima = window.scrollX + 8;
+                    const izquierdaMaxima = window.scrollX + window.innerWidth - tooltipValidacion.offsetWidth - 8;
+                    tooltipValidacion.style.left = Math.max(izquierdaMinima, Math.min(window.scrollX + posicion.left, izquierdaMaxima)) + 'px';
+                    tooltipValidacion.style.top = window.scrollY + posicion.bottom + 8 + 'px';
+                    return true;
+                }
+
+                formRutina.addEventListener('input', ocultarTooltipValidacion);
+                formRutina.addEventListener('change', ocultarTooltipValidacion);
+
                 formRutina.addEventListener('submit', function(e) {
                     e.preventDefault();
+                    if (mostrarCampoPendiente()) return;
 
                     const btnSubmit = formRutina.querySelector('.btn-enviar');
                     const textoOriginal = btnSubmit.innerHTML;
@@ -813,25 +879,15 @@
                     })
                     .then(response => response.json())
                     .then(data => {
-                        mensajeAlerta.style.display = 'block';
-                        mensajeAlerta.classList.remove('mensaje-alerta--success', 'mensaje-alerta--error');
+                        window.alert(data.message || 'No se recibió una respuesta válida del servidor.');
                         if (data.status === 'success') {
-                            mensajeAlerta.classList.add('mensaje-alerta--success');
-                            mensajeAlerta.innerHTML = data.message;
                             formRutina.reset();
                             document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.dispatchEvent(new Event('change')));
-                        } else {
-                            mensajeAlerta.classList.add('mensaje-alerta--error');
-                            mensajeAlerta.innerHTML = data.message;
                         }
-                        mensajeAlerta.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     })
                     .catch(error => {
-                        mensajeAlerta.style.display = 'block';
-                        mensajeAlerta.classList.remove('mensaje-alerta--success');
-                        mensajeAlerta.classList.add('mensaje-alerta--error');
-                        mensajeAlerta.innerHTML = 'Ocurrió un error de conexión con el servidor.';
-                        mensajeAlerta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        console.error('Error al enviar la entrevista de rutina:', error);
+                        window.alert('No se pudo procesar la entrevista. Revisa tu conexión e inténtalo de nuevo.');
                     })
                     .finally(() => {
                         btnSubmit.innerHTML = textoOriginal;

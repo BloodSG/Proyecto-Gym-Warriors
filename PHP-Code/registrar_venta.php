@@ -100,17 +100,19 @@ function obtenerEmpleadoYPago($conexion, $datos)
     }
     return [$empleado['id_empleado'], $metodoPago];
 }
-//Valida el cliente cuando se selecciona y lo requiere para ventas con membresia.
-function validarCliente($conexion, $idUsuario, $tieneMembresias)
+//Solo permite ventas sin cliente registrado para productos pagados en efectivo.
+function validarCliente($conexion, $idUsuario, $tieneMembresias, $metodoPago)
 {
     $idUsuario = trim((string)$idUsuario);
     if ($idUsuario === '') {
-        if (!$tieneMembresias) {
+        if (!$tieneMembresias && $metodoPago === 'efectivo') {
             return null;
         }
         responderVenta(
             'error',
-            'Debes seleccionar un cliente registrado para vender una membresia.',
+            $tieneMembresias
+                ? 'Debes seleccionar un cliente registrado para vender una membresia.'
+                : 'Para pagar con tarjeta o transferencia debes seleccionar un cliente registrado.',
             null,
             400
         );
@@ -377,7 +379,8 @@ try {
     $idUsuario = validarCliente(
         $conexion,
         $datos['id_usuario'] ?? null,
-        $tieneMembresias
+        $tieneMembresias,
+        $metodoPago
     );
     $conexion->beginTransaction();
     $resultadoProductos = prepararProductos($conexion, $items['productos']);

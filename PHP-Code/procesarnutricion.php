@@ -31,6 +31,9 @@ function obtenerDatosNutricion(): array {
         "sexo" => valorTexto($_POST, "sexo"),
         "telefono" => valorTexto($_POST, "telefono"),
         "fechaNac" => valorTexto($_POST, "fechaNac"),
+        "entrena" => valorTexto($_POST, "entrena"),
+        "diasEntrenamiento" => valorTexto($_POST, "diasporSem"),
+        "objetivoOtro" => valorTexto($_POST, "objetivoOtroText"),
         "peso" => valorTexto($_POST, "peso"),
         "estatura" => valorTexto($_POST, "estatura"),
         "ocupacion" => valorTexto($_POST, "ocupacion"),
@@ -62,22 +65,63 @@ function obtenerDatosNutricion(): array {
 
 function validarNutricion(array $datos): array {
     $errores = [];
+    $longitud = function_exists("mb_strlen") ? "mb_strlen" : "strlen";
     $patronNombre = '/^[\p{L}\p{M}][\p{L}\p{M}\.\' \-]*$/u';
 
-    if ($datos["nombre"] === "" || !preg_match($patronNombre, $datos["nombre"])) $errores[] = "El nombre es inválido. Solo usa letras y espacios.";
-    if (!filter_var($datos["correo"], FILTER_VALIDATE_EMAIL)) $errores[] = "Ingresa un correo electrónico válido (esto nos ayuda a ligarte a tu cuenta).";
+    if ($datos["nombre"] === "" || $longitud($datos["nombre"]) > 50 || !preg_match($patronNombre, $datos["nombre"])) $errores[] = "El nombre es inválido. Usa letras y espacios, con máximo 50 caracteres.";
+    if ($longitud($datos["correo"]) > 100 || !filter_var($datos["correo"], FILTER_VALIDATE_EMAIL)) $errores[] = "Ingresa un correo electrónico válido (máximo 100 caracteres).";
     if (!preg_match('/^[0-9]{10}$/', $datos["telefono"])) $errores[] = "El teléfono debe tener exactamente 10 números.";
     if (!in_array(strtolower($datos["sexo"]), ["femenino", "masculino"], true)) $errores[] = "Selecciona un sexo válido.";
     if (!is_numeric($datos["peso"]) || (float)$datos["peso"] < 20 || (float)$datos["peso"] > 300) $errores[] = "El peso debe ser un número real entre 20 y 300 kg.";
     if (!is_numeric($datos["estatura"]) || (float)$datos["estatura"] < 80 || (float)$datos["estatura"] > 250) $errores[] = "La estatura debe ser un número real en centímetros (ej. 170).";
-    
-    $fecha = DateTimeImmutable::createFromFormat("Y-m-d", $datos["fechaNac"]);
-    if (!$fecha || $fecha > new DateTimeImmutable("today")) $errores[] = "La fecha de nacimiento no es válida.";
+    if ($longitud($datos["ocupacion"]) > 30) $errores[] = "La ocupación admite máximo 30 caracteres.";
 
-    if ($datos["numComidas"] !== "" && (!filter_var($datos["numComidas"], FILTER_VALIDATE_INT) || (int)$datos["numComidas"] < 1)) $errores[] = "El número de comidas debe ser un número entero.";
-    if ($datos["agua"] !== "" && (!is_numeric($datos["agua"]) || (float)$datos["agua"] < 0)) $errores[] = "Los litros de agua deben ser un número válido.";
-    if ($datos["horasSueno"] !== "" && (!filter_var($datos["horasSueno"], FILTER_VALIDATE_INT) || (int)$datos["horasSueno"] < 0 || (int)$datos["horasSueno"] > 24)) $errores[] = "Las horas de sueño deben ser un número entre 0 y 24.";
-    
+    $fecha = DateTimeImmutable::createFromFormat("!Y-m-d", $datos["fechaNac"]);
+    $erroresFecha = DateTimeImmutable::getLastErrors();
+    $hoy = new DateTimeImmutable("today");
+    if (!$fecha || ($erroresFecha !== false && ($erroresFecha["warning_count"] > 0 || $erroresFecha["error_count"] > 0)) || $fecha->format("Y-m-d") !== $datos["fechaNac"]) {
+        $errores[] = "La fecha de nacimiento no es válida.";
+    } elseif ($fecha > $hoy) {
+        $errores[] = "La fecha de nacimiento no puede ser futura.";
+    } elseif ($fecha < $hoy->modify("-100 years")) {
+        $errores[] = "La edad no puede ser mayor de 100 años.";
+    }
+
+    $objetivosValidos = ["Perder grasa corporal", "Aumentar masa muscular", "Tonificar", "Mejorar rendimiento deportivo", "Ganar fuerza", "Mejorar salud", "Otro"];
+    if (!$datos["objetivos"] || array_diff($datos["objetivos"], $objetivosValidos)) $errores[] = "Selecciona al menos un objetivo válido.";
+    if (in_array("Otro", $datos["objetivos"], true) && $datos["objetivoOtro"] === "") $errores[] = "Especifica el otro objetivo.";
+    if ($longitud($datos["objetivoOtro"]) > 30) $errores[] = "La descripción del otro objetivo admite máximo 30 caracteres.";
+
+    if (!in_array($datos["entrena"], ["si", "no"], true)) $errores[] = "Indica si entrenas actualmente.";
+    if ($datos["diasEntrenamiento"] !== "" && (!filter_var($datos["diasEntrenamiento"], FILTER_VALIDATE_INT) || (int)$datos["diasEntrenamiento"] < 0 || (int)$datos["diasEntrenamiento"] > 7)) $errores[] = "Los días de entrenamiento deben estar entre 0 y 7.";
+
+    $enfermedadesValidas = ["Diabetes", "Hipertensión", "Hipotiroidismo", "Colesterol alto", "Problemas renales", "ninguna", "otra"];
+    if (array_diff($datos["enfermedades"], $enfermedadesValidas)) $errores[] = "Selecciona una condición de salud válida.";
+    if (in_array("ninguna", $datos["enfermedades"], true) && count($datos["enfermedades"]) > 1) $errores[] = "No combines 'Ninguna' con otra condición.";
+    if (in_array("otra", $datos["enfermedades"], true) && $datos["enfermedadOtra"] === "") $errores[] = "Especifica la otra condición de salud.";
+    if ($longitud($datos["enfermedadOtra"]) > 100) $errores[] = "La condición de salud admite máximo 100 caracteres.";
+
+    if (!filter_var($datos["numComidas"], FILTER_VALIDATE_INT) || (int)$datos["numComidas"] < 1 || (int)$datos["numComidas"] > 10) $errores[] = "Las comidas actuales deben ser un número entero entre 1 y 10.";
+    if (!in_array($datos["desayuno"], ["siempre", "aveces", "nunca"], true)) $errores[] = "Indica con qué frecuencia desayunas.";
+    if (!is_numeric($datos["agua"]) || (float)$datos["agua"] < 0 || (float)$datos["agua"] > 10) $errores[] = "El consumo de agua debe estar entre 0 y 10 litros.";
+    if (!in_array($datos["refresco"], ["diario", "ocasional", "nunca"], true)) $errores[] = "Selecciona una frecuencia válida para el refresco.";
+    if (!in_array($datos["alcohol"], ["alcoholSi", "alcoholNo"], true)) $errores[] = "Indica si consumes alcohol.";
+    if ($datos["alcohol"] === "alcoholSi" && $datos["frecuenciaAlcohol"] === "") $errores[] = "Indica la frecuencia con la que consumes alcohol.";
+    if (!in_array($datos["comidaRapida"], ["Nunca", "1 vez por semana", "2-3 veces por semana", "Más de 3 veces"], true)) $errores[] = "Selecciona una frecuencia válida para la comida rápida.";
+    if (!filter_var($datos["horasSueno"], FILTER_VALIDATE_INT) || (int)$datos["horasSueno"] < 0 || (int)$datos["horasSueno"] > 24) $errores[] = "Las horas de sueño deben ser un número entre 0 y 24.";
+    if (!in_array($datos["nivelEstres"], ["bajo", "medio", "alto"], true)) $errores[] = "Selecciona un nivel de estrés válido.";
+    if (!filter_var($datos["comidasDia"], FILTER_VALIDATE_INT) || (int)$datos["comidasDia"] < 1 || (int)$datos["comidasDia"] > 10) $errores[] = "Las comidas disponibles deben ser un número entero entre 1 y 10.";
+    if (!in_array($datos["preparaAlimentos"], ["si", "no"], true)) $errores[] = "Indica si preparas tus alimentos.";
+    if (!in_array($datos["comesFuera"], ["si", "no"], true)) $errores[] = "Indica si comes fuera de casa.";
+
+    $suplementosValidos = ["Proteína", "Creatina", "Pre-entreno", "Multivitamínico", "Omega 3", "Colágeno", "Magnesio", "Ninguno"];
+    if (array_diff($datos["suplementos"], $suplementosValidos)) $errores[] = "Selecciona suplementos válidos.";
+    if (in_array("Ninguno", $datos["suplementos"], true) && count($datos["suplementos"]) > 1) $errores[] = "No combines 'Ninguno' con otros suplementos.";
+    if ($longitud($datos["cualesSuplementos"]) > 100) $errores[] = "La descripción de suplementos admite máximo 100 caracteres.";
+    foreach (["favoritos", "noGustan", "restringidos"] as $campo) {
+        if ($longitud($datos[$campo]) > 200) $errores[] = "Las preferencias de alimentos admiten máximo 200 caracteres.";
+    }
+
     if (!filter_var($datos["compromiso"], FILTER_VALIDATE_INT) || (int)$datos["compromiso"] < 1 || (int)$datos["compromiso"] > 10) $errores[] = "El nivel de compromiso debe ser un número del 1 al 10.";
     if ($datos["aceptoConsentimiento"] !== "on") $errores[] = "Debes aceptar el consentimiento para enviar el formulario.";
 
@@ -99,7 +143,9 @@ function guardarEntrevistaNutricional(PDO $conexion, array $datos): string {
 
         $preparaAlimentos = (strtolower($datos["preparaAlimentos"]) === 'si') ? 1 : 0;
         $comeFuera = (strtolower($datos["comesFuera"]) === 'si') ? 1 : 0;
-        $objetivoPrincipal = implode(", ", $datos["objetivos"]);
+        $objetivos = $datos["objetivos"];
+        if (in_array("Otro", $objetivos, true)) $objetivos[array_search("Otro", $objetivos, true)] = $datos["objetivoOtro"];
+        $objetivoPrincipal = implode(", ", $objetivos);
 
         $idEntrevistaNutri = siguienteId($conexion, "entrevista_nutri_sup", "id_entrevista_nutricional", "EN");
         $sqlNutri = "INSERT INTO entrevista_nutri_sup 
@@ -176,25 +222,22 @@ function procesarNutricion(PDO $conexion): void {
     
     if ($errores) {
         http_response_code(422);
-        $mensaje = "Corrija los siguientes errores:<br><ul style='list-style: none; padding: 0; margin-top: 10px;'>";
-        foreach ($errores as $error) {
-            $mensaje .= "<li>" . htmlspecialchars($error, ENT_QUOTES, "UTF-8") . "</li>";
-        }
-        $mensaje .= "</ul>";
-        echo json_encode(['status' => 'error', 'message' => $mensaje]);
+        $mensaje = "Corrige los siguientes errores:\n- " . implode("\n- ", $errores);
+        echo json_encode(['status' => 'error', 'message' => $mensaje], JSON_UNESCAPED_UNICODE);
         return;
     }
     
     try {
         $folio = guardarEntrevistaNutricional($conexion, $datos);
-        $mensaje = "¡Plan Nutricional en camino!<br>Tu entrevista ha sido guardada exitosamente.<br>Folio de registro: <strong>" . htmlspecialchars($folio, ENT_QUOTES, "UTF-8") . "</strong>";
-        echo json_encode(['status' => 'success', 'message' => $mensaje]);
+        $mensaje = "¡Tu entrevista nutricional fue registrada correctamente!\nFolio de registro: " . $folio;
+        echo json_encode(['status' => 'success', 'message' => $mensaje], JSON_UNESCAPED_UNICODE);
     } catch (DomainException $error) {
         http_response_code(422);
-        echo json_encode(['status' => 'error', 'message' => htmlspecialchars($error->getMessage(), ENT_QUOTES, "UTF-8")]);
+        echo json_encode(['status' => 'error', 'message' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
     } catch (Throwable $error) {
+        error_log("Error al guardar entrevista nutricional: " . $error->getMessage());
         http_response_code(500);
-        echo json_encode(['status' => 'error', 'message' => "Error técnico: " . htmlspecialchars($error->getMessage(), ENT_QUOTES, "UTF-8")]);
+        echo json_encode(['status' => 'error', 'message' => "No fue posible guardar la entrevista. Revisa la conexión y la configuración de la BD."], JSON_UNESCAPED_UNICODE);
     }
 }
 

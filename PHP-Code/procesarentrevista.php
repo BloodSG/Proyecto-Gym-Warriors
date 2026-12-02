@@ -92,7 +92,7 @@ function validarDatosEntrevista(array $datos): array
         }
     }
 
-    if (!preg_match('/^\d{1,3}(?:\.\d{1,2})?$/', $datos["peso"]) || (float)$datos["peso"] < 20 || (float)$datos["peso"] > 999.99) $errores[] = "El peso debe ser un número entre 20 y 999.99 kg.";
+    if (!preg_match('/^\d{1,3}(?:\.\d{1,2})?$/', $datos["peso"]) || (float)$datos["peso"] < 20 || (float)$datos["peso"] > 300) $errores[] = "El peso debe ser un número entre 20 y 300 kg.";
     if (!preg_match('/^\d{1,3}(?:\.\d{1,2})?$/', $datos["estatura"]) || (float)$datos["estatura"] < 80 || (float)$datos["estatura"] > 250) $errores[] = "La estatura debe ser un número entre 80 y 250 cm.";
 
     $nivelesValidos = ["Principiante", "Intermedio", "Avanzado", "Atleta"];
@@ -328,9 +328,16 @@ function validarRutina(array $datos): array
 
     $fecha = DateTimeImmutable::createFromFormat("!Y-m-d", $datos["fecha"]);
     $erroresFecha = DateTimeImmutable::getLastErrors();
-    if (!$fecha || ($erroresFecha !== false && ($erroresFecha["warning_count"] || $erroresFecha["error_count"])) || $fecha->format("Y-m-d") !== $datos["fecha"] || $fecha > new DateTimeImmutable("today")) $errores[] = "La fecha de nacimiento no es válida.";
+    $hoy = new DateTimeImmutable("today");
+    if (!$fecha || ($erroresFecha !== false && ($erroresFecha["warning_count"] || $erroresFecha["error_count"])) || $fecha->format("Y-m-d") !== $datos["fecha"]) {
+        $errores[] = "La fecha de nacimiento no es válida.";
+    } elseif ($fecha > $hoy) {
+        $errores[] = "La fecha de nacimiento no puede ser futura.";
+    } elseif ($fecha < $hoy->modify("-100 years")) {
+        $errores[] = "La edad no puede ser mayor de 100 años.";
+    }
     if (!is_numeric($datos["estatura"]) || (float)$datos["estatura"] < 80 || (float)$datos["estatura"] > 250) $errores[] = "La estatura debe estar entre 80 y 250 cm.";
-    if (!is_numeric($datos["peso"]) || (float)$datos["peso"] < 20 || (float)$datos["peso"] > 999.99) $errores[] = "El peso debe estar entre 20 y 999.99 kg.";
+    if (!is_numeric($datos["peso"]) || (float)$datos["peso"] < 20 || (float)$datos["peso"] > 300) $errores[] = "El peso debe estar entre 20 y 300 kg.";
     if ($longitud($datos["ocupacion"]) > 30) $errores[] = "La ocupación admite máximo 30 caracteres.";
 
     $objetivosValidos = ["Ganar masa muscular", "Perder grasa", "Tonificar / Definir", "Mejorar fuerza", "Mejorar resistencia", "Salud general / Bienestar", "Rehabilitación / Recuperación", "Otro"];
@@ -341,8 +348,18 @@ function validarRutina(array $datos): array
     if (in_array("Otro", $objetivos, true)) $objetivos[array_search("Otro", $objetivos, true)] = $datos["objetivo_otro"];
     if ($longitud(implode(", ", $objetivos)) > 300) $errores[] = "Los objetivos combinados admiten máximo 300 caracteres.";
 
-    foreach (["experiencia" => ["si", "no"], "nivel" => ["principiante", "intermedio", "avanzado"], "entrenador" => ["si", "no"], "actividad_actual" => ["si", "no"], "deporte" => ["si", "no"], "estres" => ["bajo", "medio", "alto"], "sueno" => ["si", "no"], "dieta" => ["si", "no"]] as $campo => $valores) {
-        if (!in_array($datos[$campo], $valores, true)) $errores[] = "Selecciona una respuesta válida para " . $campo . ".";
+    $respuestasValidas = [
+        "experiencia" => [["si", "no"], "si tienes experiencia entrenando"],
+        "nivel" => [["principiante", "intermedio", "avanzado"], "tu nivel de experiencia"],
+        "entrenador" => [["si", "no"], "si has trabajado con un entrenador"],
+        "actividad_actual" => [["si", "no"], "si entrenas actualmente"],
+        "deporte" => [["si", "no"], "si realizas otro deporte"],
+        "estres" => [["bajo", "medio", "alto"], "tu nivel de estrés"],
+        "sueno" => [["si", "no"], "si duermes bien"],
+        "dieta" => [["si", "no"], "si sigues una dieta o plan alimenticio"],
+    ];
+    foreach ($respuestasValidas as $campo => [$valores, $etiqueta]) {
+        if (!in_array($datos[$campo], $valores, true)) $errores[] = "Responde correctamente " . $etiqueta . ".";
     }
     
     if (!is_numeric($datos["tiempo_entrenado"]) || (int)$datos["tiempo_entrenado"] < 0 || (int)$datos["tiempo_entrenado"] > 600) $errores[] = "Revisa el tiempo que llevas entrenando.";
@@ -393,13 +410,26 @@ function validarRutina(array $datos): array
     
     if ($datos["dieta"] === "si" && $datos["dieta_descripcion"] === "") $errores[] = "Describe la dieta o plan alimenticio.";
     if ($longitud($datos["dieta_descripcion"]) > 255) $errores[] = "La descripción de dieta admite máximo 255 caracteres.";
-    foreach (["condicion" => "condicion_descripcion", "lesion" => "lesion_descripcion", "limitacion" => "limitacion_descripcion"] as $campo => $descripcion) {
-        if (!in_array($datos[$campo], ["si", "no"], true)) $errores[] = "Responde sí o no para " . $campo . ".";
-        if ($datos[$campo] === "si" && $datos[$descripcion] === "") $errores[] = "Describe " . $campo . ".";
-        if ($longitud($datos[$descripcion]) > 100) $errores[] = "La descripción de " . $campo . " admite máximo 100 caracteres.";
+    $camposSalud = [
+        "condicion" => ["condicion_descripcion", "la condición médica"],
+        "lesion" => ["lesion_descripcion", "la lesión actual"],
+        "limitacion" => ["limitacion_descripcion", "la limitación de ejercicios"],
+    ];
+    foreach ($camposSalud as $campo => [$descripcion, $etiqueta]) {
+        if (!in_array($datos[$campo], ["si", "no"], true)) $errores[] = "Responde sí o no sobre " . $etiqueta . ".";
+        if ($datos[$campo] === "si" && $datos[$descripcion] === "") $errores[] = "Describe " . $etiqueta . ".";
+        if ($longitud($datos[$descripcion]) > 100) $errores[] = "La descripción de " . $etiqueta . " admite máximo 100 caracteres.";
     }
-    foreach (["fuerza", "resistencia", "flexibilidad", "energia", "disciplina", "motivacion"] as $campo) {
-        if (!filter_var($datos[$campo], FILTER_VALIDATE_INT) || (int)$datos[$campo] < 1 || (int)$datos[$campo] > 10) $errores[] = "La evaluación de " . $campo . " debe ser del 1 al 10.";
+    $evaluaciones = [
+        "fuerza" => "fuerza",
+        "resistencia" => "resistencia",
+        "flexibilidad" => "flexibilidad",
+        "energia" => "energía",
+        "disciplina" => "disciplina",
+        "motivacion" => "motivación",
+    ];
+    foreach ($evaluaciones as $campo => $etiqueta) {
+        if (!filter_var($datos[$campo], FILTER_VALIDATE_INT) || (int)$datos[$campo] < 1 || (int)$datos[$campo] > 10) $errores[] = "La evaluación de " . $etiqueta . " debe ser del 1 al 10.";
     }
     if ($longitud($datos["comentarios"]) > 40) $errores[] = "Los comentarios admiten máximo 40 caracteres.";
     if ($datos["acepto_reglamento"] !== "si") $errores[] = "Debes aceptar el reglamento para continuar.";
@@ -582,26 +612,22 @@ function procesarRutina(PDO $conexion): void
     
     if ($errores) {
         http_response_code(422);
-        $mensaje = "Corrija los siguientes errores:<br><ul style='list-style: none; padding: 0; margin-top: 10px;'>";
-        foreach ($errores as $error) {
-            $mensaje .= "<li>" . htmlspecialchars($error, ENT_QUOTES, "UTF-8") . "</li>";
-        }
-        $mensaje .= "</ul>";
-        echo json_encode(['status' => 'error', 'message' => $mensaje]);
+        $mensaje = "Corrige los siguientes errores:\n- " . implode("\n- ", $errores);
+        echo json_encode(['status' => 'error', 'message' => $mensaje], JSON_UNESCAPED_UNICODE);
         return;
     }
     
     try {
         $folio = guardarRutina($conexion, $datos);
-        $mensaje = "¡Entrevista de rutina guardada exitosamente!<br>Folio de registro: <strong>" . htmlspecialchars($folio, ENT_QUOTES, "UTF-8") . "</strong>";
-        echo json_encode(['status' => 'success', 'message' => $mensaje]);
+        $mensaje = "¡Tu entrevista de rutina fue registrada correctamente!\nFolio de registro: " . $folio;
+        echo json_encode(['status' => 'success', 'message' => $mensaje], JSON_UNESCAPED_UNICODE);
     } catch (DomainException $error) {
         http_response_code(422);
-        echo json_encode(['status' => 'error', 'message' => htmlspecialchars($error->getMessage(), ENT_QUOTES, "UTF-8")]);
+        echo json_encode(['status' => 'error', 'message' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
     } catch (Throwable $error) {
         error_log("Error al guardar entrevista de rutina: " . $error->getMessage());
         http_response_code(500);
-        echo json_encode(['status' => 'error', 'message' => "No fue posible guardar la entrevista. Revisa la conexión y la configuración de la BD."]);
+        echo json_encode(['status' => 'error', 'message' => "No fue posible guardar la entrevista. Revisa la conexión y la configuración de la BD."], JSON_UNESCAPED_UNICODE);
     }
 }
 

@@ -248,6 +248,14 @@ botonCobrar.addEventListener("click", async () => {
         return;
     }
 
+    if (
+        selectorCliente.value === "" &&
+        metodoPago.value !== "efectivo"
+    ) {
+        alert("Para pagar con tarjeta o transferencia debes seleccionar un cliente registrado.");
+        return;
+    }
+
     const items = Array.from(ticket.values()).map((item) => ({
         tipo: item.tipo,
         id: item.id,

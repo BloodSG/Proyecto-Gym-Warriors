@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Formulario de Entrada Nutricional</title>
-        <link rel="stylesheet" href="../CSS-Code/initialInterview.css">
+        <link rel="stylesheet" href="../CSS-Code/initialInterview.css?v=3">
     </head>
     <body>
         <div class="app-shell">
@@ -51,20 +51,18 @@
 
                     <div class="card formularioEntrada">
                         <!-- Se agregó action y method para mandar los datos al PHP -->
-                        <form id="formInicial" action="../PHP-Code/procesarNutricion.php" method="post">
-
-                            <div id="mensajeAlerta" class="full-width mensaje-alerta" style="display: none;"></div>
+                        <form id="formInicial" action="../PHP-Code/procesarNutricion.php" method="post" novalidate>
                             <p>1. Datos personales</p>
 
                             <label class="full-width">
                                 Nombre completo*
-                                <input type="text" name="nombre" id="nombre" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ\.\' \-]*" title="Usa solo letras, espacios y puntos" required>
+                                <input type="text" name="nombre" id="nombre" required>
                             </label>
 
                             <!-- CAMPO NUEVO: Indispensable para enlazar la entrevista al usuario en la BD -->
                             <label class="full-width">
                                 Correo electrónico*
-                                <input type="email" name="correo" id="correo" maxlength="100" placeholder="El correo con el que te registraste" required>
+                                <input type="text" name="correo" id="correo" inputmode="email" placeholder="El correo con el que te registraste" required>
                             </label>
 
                             <label>
@@ -81,7 +79,7 @@
 
                             <label>
                                 Teléfono*
-                                <input type="tel" name="telefono" id="telefono" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
+                                <input type="tel" name="telefono" id="telefono" inputmode="numeric" required>
                             </label>
 
                             <label>
@@ -90,13 +88,13 @@
                             </label>
 
                             <label>
-                                Peso actual (Kg)*
-                                <input type="number" name="peso" id="peso" min="20" max="300" step="0.1" placeholder="ej. 70" required>
+                                Peso actual (Kg)* (rango: 20 a 300 kg)
+                                <input type="text" name="peso" id="peso" inputmode="decimal" placeholder="ej. 70" required>
                             </label>
 
                             <label>
                                 Estatura (cm)*
-                                <input type="number" name="estatura" id="estatura" min="80" max="250" step="0.1" placeholder="ej. 170" required>
+                                <input type="text" name="estatura" id="estatura" inputmode="decimal" placeholder="ej. 170" required>
                             </label>
 
                             <label>
@@ -164,7 +162,7 @@
                                 </div>
                             </label>
                             <label>¿Cuántos días por semana?
-                                <input type="number" name="diasporSem" id="diasporSem" min="0" max="7">
+                                <input type="text" name="diasporSem" id="diasporSem" inputmode="numeric">
                             </label>
                             <label>¿Qué tipo de entrenamiento realizas?
                                 <input type="text" name="tipoEntrenamiento" id="tipoEntrenamiento" list="listaTiposEntrenamiento" placeholder="Elige o escribe un tipo">
@@ -226,7 +224,7 @@
 
                             <p>5. Alimentación actual</p>
                             <label>¿Cuántas comidas haces al día?
-                                <input type="number" name="numComidas" id="numComidas" min="1" max="10" required>
+                                <input type="text" name="numComidas" id="numComidas" inputmode="numeric" required>
                             </label>
                             <label>¿Desayunas?
                                 <div class="grupo-opciones">
@@ -242,7 +240,7 @@
                                 </div>
                             </label>
                             <label>¿Cuánta agua consumes al día?
-                                <input type="number" name="agua" step="0.1" min="0" max="10" placeholder="Litros" required>
+                                <input type="text" name="agua" inputmode="decimal" placeholder="Litros" required>
                             </label>
                             <label>¿Consumes refresco?
                                 <div class="grupo-opciones">
@@ -299,7 +297,7 @@
 
                             <p>6. Hábitos de sueño y estrés</p>
                             <label>¿Cuántas horas duermes en promedio?
-                                <input type="number" name="horasSueno" id="horasSueno" min="0" max="24" required>
+                                <input type="text" name="horasSueno" id="horasSueno" inputmode="numeric" required>
                             </label>
 
                             <p>7. Estrés</p>
@@ -346,7 +344,7 @@
 
                             <p>10. Disponibilidad</p>
                             <label>¿Cuántas veces puedes comer al día?
-                                <input type="number" name="comidasDia" id="comidasDia" min="1" max="10" placeholder="Ej. 4" required>
+                                <input type="text" name="comidasDia" id="comidasDia" inputmode="numeric" placeholder="Ej. 4" required>
                             </label>
                             <label>¿Preparas tus alimentos?
                                 <div class="grupo-opciones">
@@ -456,10 +454,70 @@
 
             // Lógica para enviar el formulario sin recargar la página (AJAX)
             const formInicial = document.getElementById('formInicial');
-            const mensajeAlerta = document.getElementById('mensajeAlerta');
+            let tooltipValidacion;
+
+            function ocultarTooltipValidacion() {
+                if (tooltipValidacion) tooltipValidacion.hidden = true;
+            }
+
+            function mostrarCampoPendiente() {
+                const campo = Array.from(formInicial.querySelectorAll(':required')).find(control => {
+                    if (control.disabled) return false;
+                    if (control.type === 'radio') {
+                        const grupo = formInicial.elements.namedItem(control.name);
+                        return !grupo || !grupo.value;
+                    }
+                    if (control.type === 'checkbox') return !control.checked;
+                    return control.value.trim() === '';
+                });
+
+                if (!campo) return false;
+
+                if (!tooltipValidacion) {
+                    tooltipValidacion = document.createElement('div');
+                    tooltipValidacion.className = 'validation-tooltip';
+                    tooltipValidacion.setAttribute('role', 'alert');
+
+                    const icono = document.createElement('span');
+                    icono.className = 'validation-tooltip__icon';
+                    icono.textContent = '!';
+                    const texto = document.createElement('span');
+                    texto.className = 'validation-tooltip__message';
+                    tooltipValidacion.append(icono, texto);
+                    document.body.appendChild(tooltipValidacion);
+                }
+
+                tooltipValidacion.querySelector('.validation-tooltip__message').textContent = 'Completa este campo.';
+                campo.scrollIntoView({ block: 'center' });
+                campo.focus({ preventScroll: true });
+                tooltipValidacion.hidden = false;
+
+                const posicion = campo.getBoundingClientRect();
+                const izquierdaMinima = window.scrollX + 8;
+                const izquierdaMaxima = window.scrollX + window.innerWidth - tooltipValidacion.offsetWidth - 8;
+                tooltipValidacion.style.left = Math.max(izquierdaMinima, Math.min(window.scrollX + posicion.left, izquierdaMaxima)) + 'px';
+                tooltipValidacion.style.top = window.scrollY + posicion.bottom + 8 + 'px';
+                return true;
+            }
+
+            formInicial.addEventListener('input', ocultarTooltipValidacion);
+            formInicial.addEventListener('change', ocultarTooltipValidacion);
+
+            function configurarGrupoObligatorio(selector) {
+                const opciones = Array.from(formInicial.querySelectorAll(selector));
+                const actualizar = () => {
+                    opciones.forEach(opcion => { opcion.required = false; });
+                    if (!opciones.some(opcion => opcion.checked) && opciones.length) opciones[0].required = true;
+                };
+                opciones.forEach(opcion => opcion.addEventListener('change', actualizar));
+                actualizar();
+            }
+
+            configurarGrupoObligatorio('input[name="objetivo[]"]');
 
             formInicial.addEventListener('submit', function(e) {
                 e.preventDefault(); // Evita que la página cambie a la pantalla blanca
+                if (mostrarCampoPendiente()) return;
 
                 const btnSubmit = formInicial.querySelector('.btn-enviar');
                 const textoOriginal = btnSubmit.innerHTML;
@@ -475,27 +533,17 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    mensajeAlerta.style.display = 'block';
-                    mensajeAlerta.classList.remove('mensaje-alerta--success', 'mensaje-alerta--error');
+                    window.alert(data.message || 'No se recibió una respuesta válida del servidor.');
                     if (data.status === 'success') {
-                        mensajeAlerta.classList.add('mensaje-alerta--success');
-                        mensajeAlerta.innerHTML = data.message;
                         formInicial.reset(); // Limpia el form
 
                         // Forzamos actualización de campos disabled
                         document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.dispatchEvent(new Event('change')));
-                    } else {
-                        mensajeAlerta.classList.add('mensaje-alerta--error');
-                        mensajeAlerta.innerHTML = data.message;
                     }
-                    mensajeAlerta.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 })
                 .catch(error => {
-                    mensajeAlerta.style.display = 'block';
-                    mensajeAlerta.classList.remove('mensaje-alerta--success');
-                    mensajeAlerta.classList.add('mensaje-alerta--error');
-                    mensajeAlerta.innerHTML = 'Ocurrió un error de conexión con el servidor.';
-                    mensajeAlerta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    console.error('Error al enviar la entrevista nutricional:', error);
+                    window.alert('No se pudo procesar la entrevista. Revisa tu conexión e inténtalo de nuevo.');
                 })
                 .finally(() => {
                     btnSubmit.innerHTML = textoOriginal;
