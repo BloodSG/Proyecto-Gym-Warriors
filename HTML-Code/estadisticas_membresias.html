@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadísticas - Membresías</title>
     <link rel="stylesheet" href="../CSS-Code/estadisticas_membresias.css">
+    <script type="module" src="../SCRIPT-Code/estadisticasMembresias.js"></script>
 </head>
 <body>
 
@@ -20,26 +21,18 @@
             <div class="dona_panel">
                 <div class="dona_contenedor">
                     <svg id="grafica-dona" viewBox="0 0 240 240" width="240" height="240" class="dona_svg">
-                        <!-- Radio = 76 | Circunferencia = 2 * pi * 76 ≈ 477.52 -->
-                        <circle cx="120" cy="120" r="76" fill="none" stroke="#b2dc52" stroke-width="28" stroke-dasharray="229.21 477.52" stroke-dashoffset="0"></circle>
-                        <circle cx="120" cy="120" r="76" fill="none" stroke="#4d9fff" stroke-width="28" stroke-dasharray="152.81 477.52" stroke-dashoffset="-229.21"></circle>
-                        <circle cx="120" cy="120" r="76" fill="none" stroke="#f59e0b" stroke-width="28" stroke-dasharray="95.50 477.52" stroke-dashoffset="-382.02"></circle>
+                        <circle cx="120" cy="120" r="76" fill="none" stroke="#232c40" stroke-width="28"></circle>
                     </svg>
-
-                    <span class="dona_etiqueta etiqueta_guerrero">48.0%</span>
-                    <span class="dona_etiqueta etiqueta_escudo">32.0%</span>
-                    <span class="dona_etiqueta etiqueta_elite">20.0%</span>
-
-                    <div class="dona_centro">
+                    <div id="porcentajes_dona">
+                    </div>
+                    <div class="dona_centro" id="dona_centro">
                         <span>Total</span>
-                        <strong id="total-clientes">150</strong>
+                        <strong id="total-clientes">0</strong>
                     </div>
                 </div>
 
-                <div class="dona_claves">
-                    <span class="clave_pill clave_guerrero">Guerrero combate</span>
-                    <span class="clave_pill clave_escudo">Escudo básico</span>
-                    <span class="clave_pill clave_elite">Elite warrior</span>
+                <div class="dona_claves" id="dona_claves">
+                    <span class="clave_pill">Cargando datos : D</span>
                 </div>
             </div>
 
@@ -52,29 +45,8 @@
                     </tr>
                 </thead>
                 <tbody id="cuerpo-leyenda">
-                    <tr class="fila_mayor">
-                        <td class="nombre_guerrero">
-                            <span class="punto_color color_guerrero"></span>
-                            Guerrero combate <span class="badge_mayor">Mayor</span>
-                        </td>
-                        <td>72</td>
-                        <td>48.0%</td>
-                    </tr>
                     <tr>
-                        <td class="nombre_escudo">
-                            <span class="punto_color color_escudo"></span>
-                            Escudo básico
-                        </td>
-                        <td>48</td>
-                        <td>32.0%</td>
-                    </tr>
-                    <tr>
-                        <td class="nombre_elite">
-                            <span class="punto_color color_elite"></span>
-                            Elite warrior
-                        </td>
-                        <td>30</td>
-                        <td>20.0%</td>
+                        <td colspan="3">Cargando datos : D</td>
                     </tr>
                 </tbody>
             </table>
@@ -98,67 +70,7 @@
 
             <div class="barras_svg_wrapper">
                 <svg id="grafica-barras-mes" viewBox="0 0 760 260" class="barras_svg" aria-label="Gráfica de barras agrupadas por mes de clientes nuevos y renovaciones">
-                    <!-- Líneas guía horizontales (máximo 60) -->
-                    <line x1="48" y1="30" x2="740" y2="30" class="barra_grid_line"></line>
-                    <text x="40" y="34" class="barra_eje_y">60</text>
-
-                    <line x1="48" y1="75" x2="740" y2="75" class="barra_grid_line"></line>
-                    <text x="40" y="79" class="barra_eje_y">45</text>
-
-                    <line x1="48" y1="120" x2="740" y2="120" class="barra_grid_line"></line>
-                    <text x="40" y="124" class="barra_eje_y">30</text>
-
-                    <line x1="48" y1="165" x2="740" y2="165" class="barra_grid_line"></line>
-                    <text x="40" y="169" class="barra_eje_y">15</text>
-
-                    <line x1="48" y1="210" x2="740" y2="210" class="barra_eje_base"></line>
-                    <text x="40" y="214" class="barra_eje_y">0</text>
-
-                    <!-- Escala: 180px de alto para 60 clientes -> 3px por cliente (y_base = 210) -->
-
-                    <!-- AGOSTO: Nuevos 24 (72px -> y=138), Renovaciones 38 (114px -> y=96) -->
-                    <g class="grupo_mes">
-                        <rect x="82" y="138" width="22" height="72" rx="3" class="barra_nuevos"></rect>
-                        <text x="93" y="132" class="barra_valor_texto">24</text>
-
-                        <rect x="108" y="96" width="22" height="114" rx="3" class="barra_renovaciones"></rect>
-                        <text x="119" y="90" class="barra_valor_texto">38</text>
-
-                        <text x="106" y="234" class="barra_eje_x">Ago</text>
-                    </g>
-
-                    <!-- SEPTIEMBRE: Nuevos 31 (93px -> y=117), Renovaciones 42 (126px -> y=84) -->
-                    <g class="grupo_mes">
-                        <rect x="194" y="117" width="22" height="93" rx="3" class="barra_nuevos"></rect>
-                        <text x="205" y="111" class="barra_valor_texto">31</text>
-
-                        <rect x="220" y="84" width="22" height="126" rx="3" class="barra_renovaciones"></rect>
-                        <text x="231" y="78" class="barra_valor_texto">42</text>
-
-                        <text x="218" y="234" class="barra_eje_x">Sep</text>
-                    </g>
-
-                    <!-- OCTUBRE: Nuevos 36 (108px -> y=102), Renovaciones 45 (135px -> y=75) -->
-                    <g class="grupo_mes">
-                        <rect x="306" y="102" width="22" height="108" rx="3" class="barra_nuevos"></rect>
-                        <text x="317" y="96" class="barra_valor_texto">36</text>
-
-                        <rect x="332" y="75" width="22" height="135" rx="3" class="barra_renovaciones"></rect>
-                        <text x="343" y="69" class="barra_valor_texto">45</text>
-
-                        <text x="330" y="234" class="barra_eje_x">Oct</text>
-                    </g>
-
-                    <!-- NOVIEMBRE: Nuevos 44 (132px -> y=78), Renovaciones 52 (156px -> y=54) -->
-                    <g class="grupo_mes">
-                        <rect x="418" y="78" width="22" height="132" rx="3" class="barra_nuevos"></rect>
-                        <text x="429" y="72" class="barra_valor_texto">44</text>
-
-                        <rect x="444" y="54" width="22" height="156" rx="3" class="barra_renovaciones"></rect>
-                        <text x="455" y="48" class="barra_valor_texto">52</text>
-
-                        <text x="442" y="234" class="barra_eje_x">Nov</text>
-                    </g>
+                    <text x="380" y="130" class="barra_eje_x">Cargando datos : D</text>
                 </svg>
             </div>
 
@@ -170,26 +82,9 @@
                         <th>Renovaciones</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="tabla_renovaciones">
                     <tr>
-                        <td>Agosto</td>
-                        <td class="col_nuevos">24</td>
-                        <td class="col_renovaciones">38</td>
-                    </tr>
-                    <tr>
-                        <td>Septiembre</td>
-                        <td class="col_nuevos">31</td>
-                        <td class="col_renovaciones">42</td>
-                    </tr>
-                    <tr>
-                        <td>Octubre</td>
-                        <td class="col_nuevos">36</td>
-                        <td class="col_renovaciones">45</td>
-                    </tr>
-                    <tr class="fila_mayor">
-                        <td class="nombre_guerrero">Noviembre <span class="badge_mayor">Mayor</span></td>
-                        <td class="col_nuevos">44</td>
-                        <td class="col_renovaciones">52</td>
+                        <td colspan="3">Cargando datos : D</td>
                     </tr>
                 </tbody>
             </table>

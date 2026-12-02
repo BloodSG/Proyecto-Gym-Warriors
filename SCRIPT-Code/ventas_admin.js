@@ -243,7 +243,6 @@ botonCobrar.addEventListener("click", async () => {
         (item) => item.tipo === "membresia"
     );
 
-    //Solo las membresías requieren un cliente registrado
     if (tieneMembresia && selectorCliente.value === "") {
         alert("Selecciona un cliente registrado antes de cobrar una membresía.");
         return;

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comprobantes de pago | Fitness Warriors</title>
     <link rel="stylesheet" href="../CSS-Code/comprobante.css">
+    <script type="module" src="../SCRIPT-Code/validarComprobante.js"></script>
 </head>
 <body>
     <div class="app-shell">
@@ -14,7 +15,7 @@
             </a>
             <p class="sidebar-label">Administración</p>
             <nav class="main-nav" aria-label="Navegación administrativa">
-                <a href="admin.html">Inicio</a>
+                <a href="admin.html#inicio">Inicio</a>
                 <a href="bajaempl.html">Empleados</a>
                 <a href="proveedores.html">Proveedores</a>
                 <a href="productosAdmin.html">Productos</a>
@@ -24,6 +25,8 @@
                 <a href="entrevistas.html">Entrevistas</a>
                 <a href="membrdispoadmin.html">Membresías</a>
                 <a class="active" href="comprobante.html" aria-current="page">Comprobantes</a>
+                <a href="medidasadmin.html">Medidas</a>
+                <a href="estadisticasprincipal.html">Estadísticas</a>
                 <a href="cortedecaja.html">Corte de caja</a>
             </nav>
             <a class="logout" href="loginView.html">Cerrar sesión</a>
@@ -50,10 +53,10 @@
                     <div class="filter-field">
                         <label for="filter-status">Estado</label>
                         <select id="filter-status">
-                            <option>Todos</option>
-                            <option>Pendiente</option>
-                            <option>Aceptado</option>
-                            <option>Negado</option>
+                            <option value="todos">Todos</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="aprobado">Aceptado</option>
+                            <option value="rechazado">Negado</option>
                         </select>
                     </div>
                     <div class="filter-field">
@@ -66,9 +69,8 @@
                     <div class="section-heading">
                         <div>
                             <h2 id="receipts-title">Lista de comprobantes</h2>
-                            <p>4 comprobantes encontrados</p>
                         </div>
-                        <span class="pending-count">3 pendientes</span>
+                        <span class="pending-count" id="pagos_pendiente">0 pendientes</span>
                     </div>
 
                     <div class="table-responsive">
@@ -83,53 +85,9 @@
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="tabla_pagos">
                                 <tr>
-                                    <td>Diana Castillo</td>
-                                    <td><strong>Membresía mensual</strong></td>
-                                    <td><strong>$350.00</strong></td>
-                                    <td><button type="button" class="proof-button"><span>PDF</span>Ver archivo</button></td>
-                                    <td><span class="status-badge pending">Pendiente</span></td>
-                                    <td>
-                                        <div class="action-buttons">
-                                            <button type="button" class="approve-button">Aceptar</button>
-                                            <button type="button" class="reject-button">Negar</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Juan Pérez</td>
-                                    <td><strong>Proteína 2 lb</strong></td>
-                                    <td><strong>$850.00</strong></td>
-                                    <td><button type="button" class="proof-button"><span>IMG</span>Ver archivo</button></td>
-                                    <td><span class="status-badge pending">Pendiente</span></td>
-                                    <td>
-                                        <div class="action-buttons">
-                                            <button type="button" class="approve-button">Aceptar</button>
-                                            <button type="button" class="reject-button">Negar</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>María López</td>
-                                    <td><strong>Bebida energética</strong></td>
-                                    <td><strong>$45.00</strong></td>
-                                    <td><button type="button" class="proof-button"><span>PDF</span>Ver archivo</button></td>
-                                    <td><span class="status-badge accepted">Aceptado</span></td>
-                                    <td><span class="completed-label">Validado</span></td>
-                                </tr>
-                                <tr>
-                                    <td>Carlos Ruiz</td>
-                                    <td><strong>Membresía trimestral</strong></td>
-                                    <td><strong>$950.00</strong></td>
-                                    <td><button type="button" class="proof-button"><span>IMG</span>Ver archivo</button></td>
-                                    <td><span class="status-badge pending">Pendiente</span></td>
-                                    <td>
-                                        <div class="action-buttons">
-                                            <button type="button" class="approve-button">Aceptar</button>
-                                            <button type="button" class="reject-button">Negar</button>
-                                        </div>
-                                    </td>
+                                    <td colspan="6">Cargando comprobantes...</td>
                                 </tr>
                             </tbody>
                         </table>

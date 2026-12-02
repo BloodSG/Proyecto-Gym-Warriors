@@ -109,6 +109,17 @@ body {
     overflow-x: auto;
 }
 
+.mensaje_tabla {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin: 0;
+    padding: 2px 0;
+}
+
+.mensaje_tabla[hidden] {
+    display: none;
+}
+
 .tabla_caja {
     width: 100%;
     border-collapse: collapse;

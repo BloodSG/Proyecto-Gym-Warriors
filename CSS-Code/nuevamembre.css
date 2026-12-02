@@ -1,75 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
+    --bg: #0a0e17;
+    --bg-elevated: #10151f;
+    --card: #131a28;
+    --border: #232c40;
     --lime: #b2dc52;
+    --blue: #4d9fff;
     --text: #f2f5fa;
-}
-body{
-    font-family: Arial;
-    background: #0a0e17;
-    background-size: cover;
-    padding:30px;
-    min-height:100vh;
-    margin:0;
-    margin-left: 205px;
-}
-.formulario{
-    width: 100%;
-    max-width: 560px;
-    background: rgba(19, 26, 40, 0.30);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    padding: 32px 28px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    margin:auto;
-}
-.logo{
-    text-align:center;
-}
-.logo img{
-    width:280px;
-}
-h1{
-    text-align:center;
-    color:#1c87d5;
-}
-p{
-    color:#8b97ad;
-}
-label{
-    
-    color:#8b97ad ;
-    font-weight:bold;
-    
-}
-input,
-select,
-textarea{
-    width:94%;
-    padding:10px;
-    margin-top:5px;
-    margin-bottom:15px;
-    border:1px solid #131a28;
-    border-radius:5px;
-    background:#0a0e17;
-    color:#F1F1F1;
-    font-family: Arial;
-    font-size: 13.3px;
-}
-textarea{
-    resize: vertical;
+    --text-dim: #8b97ad;
 }
 
-button{
-    width:100%;
-    padding:12px;
-    background:#b2dc52;
-    color:#04141f;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 32px 45px 237px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
 }
-/* Menú lateral */
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
+/* menu */
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -77,101 +33,149 @@ button{
     flex-direction: column;
     width: 205px;
     padding: 18px 15px;
-    background: linear-gradient(180deg, #07192c, #041120);
-    border-right: 1px solid #102b45;
+    background: linear-gradient(180deg, var(--bg-elevated), var(--bg));
+    border-right: 1px solid var(--border);
 }
-
-.brand {
-    display: block;
-    padding: 0 10px 14px;
-}
-
-.brand img {
-    display: block;
-    width: 145px;
-    max-width: 100%;
-    margin: auto;
-}
-
-.sidebar-label {
-    margin: 7px 27px 22px;
-    color: #8ea8c6;
-    font-size: 11px;
-}
-
-.main-nav {
-    display: grid;
-    gap: 5px;
-}
-
+.brand { display: block; padding: 0 10px 14px; }
+.brand img { display: block; width: 145px; max-width: 100%; margin: auto; }
+.sidebar-label { margin: 7px 27px 22px; color: var(--text-dim); font-size: 11px; }
+.main-nav { display: grid; gap: 3px; overflow-y: auto; }
 .main-nav a,
 .logout {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 13px;
+    padding: 9px 10px;
     border-left: 3px solid transparent;
     border-radius: 5px;
-    color: #8da8c6;
-    font-size: 12px;
+    color: var(--text-dim);
+    font-size: 11px;
     font-weight: 600;
 }
-
 .main-nav a:hover,
 .main-nav .active {
-    color: var(--text);
-    background: #102e4d;
     border-left-color: var(--lime);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
 }
-
 .nav-icon {
     display: inline-grid;
     width: 18px;
     place-items: center;
-    color: #9ab7d4;
+    color: var(--text-dim);
     font-size: 18px;
     line-height: 1;
 }
+.logout { margin-top: auto; }
+.logout:hover { text-decoration: none; }
 
-.logout {
-    margin-top: auto;
+/* formulario */
+.formulario {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+    padding: 32px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(19, 26, 40, 0.30);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.logo { text-align: center; }
+.logo img { width: 280px; max-width: 100%; }
+
+h1 {
+    margin: 0 0 5px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    text-align: left;
+    color: var(--text);
+}
+h1::before {
+    display: inline-block;
+    width: 3px;
+    height: 27px;
+    margin-right: 12px;
+    background: var(--lime);
+    content: "";
+    vertical-align: -2px;
+}
+p {
+    margin: 0 0 14px;
+    color: var(--text-dim);
+    font-size: 11px;
+}
+form br { display: none; }
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 600;
 }
 
-/* Adaptación del menú para pantallas pequeñas */
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: 0;
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: inherit;
+    font-size: 11px;
+    color-scheme: dark;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    border-color: var(--blue);
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+textarea { resize: vertical; }
 
+button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--lime);
+    color: #111b0b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+}
+button:hover { filter: brightness(1.08); }
+
+/* pantallas pequenas */
 @media (max-width: 760px) {
-    .sidebar {
-        position: static;
-        width: 67px;
-        padding: 12px 8px;
-    }
-
-    .brand {
-        padding: 4px 0 16px;
-    }
-
-    .brand img {
-        width: 50px;
-    }
-
-    .sidebar-label,
-    .main-nav a:not(.active)::after,
-    .main-nav a:not(.active) {
-        font-size: 0;
-    }
-
-    .main-nav a,
+    body { padding: 18px 14px 30px 81px; }
+    .sidebar { width: 67px; padding: 12px 8px; }
+    .brand { padding: 4px 0 16px; }
+    .brand img { width: 50px; }
+    .sidebar-label { display: none; }
+    .main-nav a:not(.active),
+    .main-nav .active,
     .logout {
         justify-content: center;
         padding: 11px 4px;
-    }
-
-    .main-nav .nav-icon,
-    .logout .nav-icon {
-        font-size: 19px;
-    }
-
-    .main-nav .active {
         font-size: 0;
     }
+    .main-nav .nav-icon,
+    .logout .nav-icon { font-size: 19px; }
+}
+@media (max-width: 560px) {
+    body { padding-right: 10px; padding-left: 77px; }
+    .formulario { padding: 22px 18px; }
+    h1 { font-size: 27px; }
+    .logo img { width: 200px; }
 }
