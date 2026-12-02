@@ -85,10 +85,13 @@ if (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'semana
                     FROM rutinas as rutina
                     INNER JOIN detalle_rutinas as detalle
                     ON rutina.id_rutina=detalle.id_rutina
-                    AND LOWER(detalle.dia_semana)=?
+                    AND REPLACE(REPLACE(REPLACE(LOWER(detalle.dia_semana), 'á', 'a'), 'í', 'i'), 'é', 'e')=?
                     INNER JOIN asignacion_rutinas as asignacion
                     ON rutina.id_rutina=asignacion.id_rutina
-                    WHERE asignacion.id_usuario=?";
+                    WHERE asignacion.id_usuario=?
+                    AND LOWER(asignacion.estatus)='activa'
+                    AND DATE(asignacion.fecha_inicio)<=CURDATE()
+                    AND (asignacion.fecha_fin IS NULL OR DATE(asignacion.fecha_fin)>=CURDATE())";
 
             //Filtra la rutina por el usuario actual
             $Puente=$conexion->prepare($query);
@@ -124,7 +127,10 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'li
                 INNER JOIN asignacion_rutinas AS a
                 ON a.id_rutina=d.id_rutina
                 WHERE d.id_rutina=? 
-                AND a.id_usuario=?";
+                AND a.id_usuario=?
+                AND LOWER(a.estatus)='activa'
+                AND DATE(a.fecha_inicio)<=CURDATE()
+                AND (a.fecha_fin IS NULL OR DATE(a.fecha_fin)>=CURDATE())";
         $Puente=$conexion->prepare($query);
         //Envia el ID de la rutina y el usuario como parámetros :v
         $Puente->execute([$id_rutina, $_SESSION['id_usuario']]);
@@ -143,10 +149,18 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'li
 elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'rutinas')
 {
     //Lista el historial de rutinas asignadas al usuario actual
-    $query = "SELECT id_rutina, nombre_rutina, fecha_creacion, estatus
-              FROM rutinas
-              WHERE id_usuario=?
-              ORDER BY fecha_creacion DESC";
+    $query = "SELECT r.id_rutina, r.nombre_rutina,
+                     DATE(a.fecha_inicio) AS fecha_inicio,
+                     CASE
+                         WHEN a.fecha_fin IS NULL THEN 'Sin fecha'
+                         WHEN CURDATE() > DATE(a.fecha_fin) THEN 'Finalizada'
+                         WHEN DATEDIFF(DATE(a.fecha_fin), CURDATE()) <= 5 THEN 'Por vencer'
+                         ELSE 'Activa'
+                     END AS estatus
+              FROM asignacion_rutinas AS a
+              INNER JOIN rutinas AS r ON r.id_rutina=a.id_rutina
+              WHERE a.id_usuario=?
+              ORDER BY a.fecha_inicio DESC";
     $Puente = $conexion->prepare($query);
     $Puente->execute([$_SESSION['id_usuario']]);
     $data = $Puente->fetchAll(PDO::FETCH_ASSOC);
@@ -175,10 +189,16 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'ac
                      (actividad.id_actividad IS NOT NULL) AS realizado
               FROM detalle_rutinas AS detalle
               INNER JOIN rutinas AS rutina ON rutina.id_rutina=detalle.id_rutina
+              INNER JOIN asignacion_rutinas AS asignacion
+                     ON asignacion.id_rutina=rutina.id_rutina
               LEFT JOIN actividad_realizada AS actividad
                      ON actividad.id_detalle_rutina=detalle.id_detalle_rutina
                     AND actividad.id_usuario=? AND actividad.fecha=?
-              WHERE rutina.id_usuario=? AND LOWER(detalle.dia_semana)=?
+              WHERE asignacion.id_usuario=?
+                AND LOWER(asignacion.estatus)='activa'
+                AND DATE(asignacion.fecha_inicio)<=CURDATE()
+                AND (asignacion.fecha_fin IS NULL OR DATE(asignacion.fecha_fin)>=CURDATE())
+                AND REPLACE(REPLACE(REPLACE(LOWER(detalle.dia_semana), 'á', 'a'), 'í', 'i'), 'é', 'e')=?
               ORDER BY detalle.orden ASC";
     $Puente = $conexion->prepare($query);
     $Puente->execute([$_SESSION['id_usuario'], $hoy, $_SESSION['id_usuario'], $dia]);
