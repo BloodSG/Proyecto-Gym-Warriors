@@ -163,16 +163,21 @@ try {
     );
     $cancelarPagos->execute([$idVenta]);
 
+    $fechaCancelacion = new DateTimeImmutable(
+        'now',
+        new DateTimeZone('America/Mexico_City')
+    );
     $cancelarVenta = $conexion->prepare(
         "UPDATE venta
          SET estado = 'cancelada',
              motivo_cancelacion = ?,
-             fecha_cancelacion = NOW(),
+             fecha_cancelacion = ?,
              cancelado_por = ?
          WHERE id_venta = ?"
     );
     $cancelarVenta->execute([
         $motivo,
+        $fechaCancelacion->format('Y-m-d H:i:s'),
         $_SESSION['id_empleado'],
         $idVenta
     ]);

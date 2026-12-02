@@ -1,5 +1,6 @@
 <?php
 session_start();
+date_default_timezone_set('America/Mexico_City');
 header('Content-Type: application/json; charset=utf-8');
 require_once 'libreria.php';
 //Respuesta JSON comun para validaciones y errores
@@ -99,16 +100,14 @@ function obtenerEmpleadoYPago($conexion, $datos)
     }
     return [$empleado['id_empleado'], $metodoPago];
 }
-//Valida el cliente solo cuando la venta contiene membresias
-//Las ventas de productos pueden guardar id_usuario como NULL como habiamos quedado en la bd alv
+//Valida el cliente cuando se selecciona y lo requiere para ventas con membresia.
 function validarCliente($conexion, $idUsuario, $tieneMembresias)
 {
-    if (!$tieneMembresias) {
-        return null;
-    }
-
     $idUsuario = trim((string)$idUsuario);
     if ($idUsuario === '') {
+        if (!$tieneMembresias) {
+            return null;
+        }
         responderVenta(
             'error',
             'Debes seleccionar un cliente registrado para vender una membresia.',
@@ -241,21 +240,24 @@ function guardarVentaCompleta(
     $subtotal
 ) {
     $idVenta = generarId($conexion, 'venta', 'id_venta', 'V');
+    $fechaRegistro = new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City'));
     $estadoPago = $metodoPago === 'efectivo' ? 'completada' : 'pendiente';
+    $estadoVenta = $estadoPago === 'completada' ? 'completada' : 'pendiente';
     $estadoMembresia = $estadoPago === 'completada' ? 'activo' : 'inactivo';
 
     $insertarVenta = $conexion->prepare(
         'INSERT INTO venta
          (id_venta, fecha_venta, subtotal, iva, total, metodo_pago,
           estado, id_usuario, id_empleado)
-         VALUES (?, NOW(), ?, 0.00, ?, ?, ?, ?, ?)'
+         VALUES (?, ?, ?, 0.00, ?, ?, ?, ?, ?)'
     );
     $insertarVenta->execute([
         $idVenta,
+        $fechaRegistro->format('Y-m-d H:i:s'),
         $subtotal,
         $subtotal,
         $metodoPago,
-        'pendiente',
+        $estadoVenta,
         $idUsuario,
         $idEmpleado
     ]);
@@ -336,13 +338,14 @@ function guardarVentaCompleta(
     $insertarPago = $conexion->prepare(
         'INSERT INTO pago
          (id_pago, id_venta, monto, metodo_pago, fecha_pago, estado, id_promocion)
-         VALUES (?, ?, ?, ?, CURDATE(), ?, NULL)'
+         VALUES (?, ?, ?, ?, ?, ?, NULL)'
     );
     $insertarPago->execute([
         $idPago,
         $idVenta,
         $subtotal,
         $metodoPago,
+        $fechaRegistro->format('Y-m-d'),
         $estadoPago
     ]);
     $conexion->commit();
@@ -355,7 +358,7 @@ function guardarVentaCompleta(
             'subtotal' => number_format($subtotal, 2, '.', ''),
             'iva' => '0.00',
             'total' => number_format($subtotal, 2, '.', ''),
-            'estado_venta' => 'pendiente',
+            'estado_venta' => $estadoVenta,
             'estado_pago' => $estadoPago,
             'metodo_pago' => $metodoPago
         ]

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadísticas - Rutinas</title>
     <link rel="stylesheet" href="../CSS-Code/estadisticas_rutinas.css">
+    <script src="../SCRIPT-Code/estadisticas_rutinas.js" defer></script>
 </head>
 <body>
 
@@ -13,16 +14,15 @@
             <h1 class="estadisticas_titulo">ESTADÍSTICAS DE RUTINAS</h1>
         </header>
 
-        <!-- Barra dividida en dos colores: Agregue datos de prueba solo para que se pueda visualizar bien la interfaz -->
         <section class="card_estadistica">
             <h2 class="card_titulo">Clientes con rutina vigente vs. sin rutina vigente</h2>
 
-            <div class="barra_dos_colores">
-                <div class="segmento_vigente" style="width: 72%;">
-                    <span>72 clientes (72.0%)</span>
+            <div class="barra_dos_colores" role="img" aria-label="Distribución de clientes con rutina vigente y sin rutina vigente">
+                <div class="segmento_vigente" id="segmento-vigente" style="width: 0%;">
+                    <span id="texto-vigente"></span>
                 </div>
-                <div class="segmento_sin_rutina" style="width: 28%;">
-                    <span>28 clientes (28.0%)</span>
+                <div class="segmento_sin_rutina" id="segmento-sin-rutina" style="width: 0%;">
+                    <span id="texto-sin-rutina"></span>
                 </div>
             </div>
 
@@ -34,58 +34,28 @@
                         <th>Porcentaje</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr class="fila_destacada">
-                        <td class="texto_vigente">
-                            <span class="punto_color color_vigente"></span>
-                            Con rutina vigente <span class="badge_mayor">Mayor</span>
-                        </td>
-                        <td>72</td>
-                        <td>72.0%</td>
-                    </tr>
-                    <tr>
-                        <td class="texto_sin_rutina">
-                            <span class="punto_color color_sin_rutina"></span>
-                            Sin rutina vigente
-                        </td>
-                        <td>28</td>
-                        <td>28.0%</td>
-                    </tr>
+                <tbody id="resumen-rutinas-body">
+                    <tr><td colspan="3">Cargando estadísticas...</td></tr>
                 </tbody>
             </table>
         </section>
 
-        <!-- Tarjeta con las rutinas activas -->
         <section class="card_estadistica">
             <h2 class="card_titulo">
                 Rutinas activas
-                <span class="contador_activas">34 activas</span>
+                <span class="contador_activas" id="contador-activas">Cargando...</span>
             </h2>
 
             <table class="tabla_estadistica">
                 <thead>
                     <tr>
                         <th>Rutina activa</th>
-                        <th>Enfoque</th>
+                        <th>Ejercicios</th>
                         <th>Clientes asignados</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr class="fila_destacada">
-                        <td class="texto_vigente">Hipertrofia tren superior</td>
-                        <td>Fuerza y volumen</td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td class="texto_sin_rutina">Acondicionamiento full body</td>
-                        <td>Resistencia y cardio</td>
-                        <td>11</td>
-                    </tr>
-                    <tr>
-                        <td class="texto_sin_rutina">Definición tren inferior</td>
-                        <td>Tonificación</td>
-                        <td>9</td>
-                    </tr>
+                <tbody id="rutinas-activas-body">
+                    <tr><td colspan="3">Cargando rutinas...</td></tr>
                 </tbody>
             </table>
         </section>
