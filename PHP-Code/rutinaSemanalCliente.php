@@ -83,10 +83,12 @@ if (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'semana
             // Busca solo la rutina del usuario que inició sesión.
             $query="SELECT DISTINCT rutina.id_rutina,rutina.nombre_rutina
                     FROM rutinas as rutina
-                    JOIN detalle_rutinas as detalle
+                    INNER JOIN detalle_rutinas as detalle
                     ON rutina.id_rutina=detalle.id_rutina
                     AND LOWER(detalle.dia_semana)=?
-                    AND rutina.id_usuario=?";
+                    INNER JOIN asignacion_rutinas as asignacion
+                    ON rutina.id_rutina=asignacion.id_rutina
+                    WHERE asignacion.id_usuario=?";
 
             //Filtra la rutina por el usuario actual
             $Puente=$conexion->prepare($query);
@@ -109,18 +111,20 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'li
     {
         $id_rutina=$_GET["id"];
         //Consulta ejercicios unicamente de la rutina del usuario actual
-        $query="SELECT detalle_rutinas.id_detalle_rutina AS id_ejercicio,
-                        nombre_ejercicio,
-                        series,
-                        repeticiones,
-                        peso_sugerido,
-                        tiempo_descanso,
-                        video_url,
-                        imagen_url,
-                        orden
-                FROM detalle_rutinas
-                INNER JOIN rutinas ON rutinas.id_rutina=detalle_rutinas.id_rutina
-                WHERE detalle_rutinas.id_rutina=? AND rutinas.id_usuario=?";
+        $query="SELECT d.id_detalle_rutina AS id_ejercicio,
+                        d.nombre_ejercicio,
+                        d.series,
+                        d.repeticiones,
+                        d.peso_sugerido,
+                        d.tiempo_descanso,
+                        d.video_url,
+                        d.imagen_url,
+                        d.orden
+                FROM detalle_rutinas AS d
+                INNER JOIN asignacion_rutinas AS a
+                ON a.id_rutina=d.id_rutina
+                WHERE d.id_rutina=? 
+                AND a.id_usuario=?";
         $Puente=$conexion->prepare($query);
         //Envia el ID de la rutina y el usuario como parámetros :v
         $Puente->execute([$id_rutina, $_SESSION['id_usuario']]);
