@@ -5,7 +5,7 @@
 function conectaDB()
 {
     //estabelce la conexion con la base de datos utilizando PDO
-    $servidor= 'gym-warriors-mysql.mysql.database.azure.com'; //nombre del servidor, en este caso es localhost porque la base de datos esta en el mismo servidor que el script php
+    $servidor= 'gym-warriors-mysql-2.mysql.database.azure.com'; //nombre del servidor, en este caso es localhost porque la base de datos esta en el mismo servidor que el script php
     $usuario= 'admin_gym';// nombre de usuario de la base de datos, para sql server es sa y para mysql es root
     $database= 'gym_warriors';// sin pierde, nombre de la base de datos
     $contraseña= 'ACCESSA101$'; 
