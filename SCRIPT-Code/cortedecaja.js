@@ -9,7 +9,17 @@ const textoDiferencia = document.getElementById("diferencia");
 const mensajeFormulario = document.getElementById("form-message");
 const botonCerrarCaja = document.querySelector(".btn-confirmar");
 const textoResponsable = document.querySelectorAll(".datos .dato strong")[1];
+const textoTotalEfectivo = document.getElementById("total-efectivo");
+
 let efectivoEsperado = 0;
+let cajaCerrada = false;
+
+function leerMontoTexto(elemento) {
+    if (!elemento) return 0;
+    const limpio = elemento.textContent.replace(/[^0-9.-]/g, "");
+    const valor = Number(limpio);
+    return Number.isFinite(valor) ? valor : 0;
+}
 
 function mostrarDiferencia() {
     const diferencia = Math.round((Number(campoEfectivoContado.value || 0) - efectivoEsperado) * 100) / 100;
@@ -62,6 +72,7 @@ fetch("../PHP-Code/caja.php?action=estado")
         efectivoEsperado = resumen.efectivo_esperado;
         textoEfectivoEsperado.textContent = formatoMoneda.format(efectivoEsperado);
         if (resumen.cerrada) {
+            cajaCerrada = true;
             campoEfectivoContado.value = resumen.efectivo_contado;
             campoEfectivoContado.readOnly = true;
             mostrarDiferencia();
@@ -69,6 +80,20 @@ fetch("../PHP-Code/caja.php?action=estado")
             return;
         }
         mostrarDiferencia();
+
+        if (textoTotalEfectivo) {
+            const observador = new MutationObserver(() => {
+                if (cajaCerrada) return;
+                const fondo = Number(campoFondoInicial.value || 0);
+                const efectivoDia = leerMontoTexto(textoTotalEfectivo);
+                if (efectivoDia > 0) {
+                    efectivoEsperado = Math.round((fondo + efectivoDia) * 100) / 100;
+                    textoEfectivoEsperado.textContent = formatoMoneda.format(efectivoEsperado);
+                    mostrarDiferencia();
+                }
+            });
+            observador.observe(textoTotalEfectivo, { childList: true, characterData: true, subtree: true });
+        }
     })
     .catch((error) => {
         console.error(error);
@@ -87,6 +112,7 @@ document.getElementById("cierre-form").addEventListener("submit", (evento) => {
                 mensajeFormulario.textContent = respuesta.mensaje;
                 return;
             }
+            cajaCerrada = true;
             textoEfectivoEsperado.textContent = formatoMoneda.format(respuesta.corte.efectivo_esperado);
             textoDiferencia.textContent = formatoMoneda.format(respuesta.corte.diferencia);
             textoDiferencia.className = respuesta.corte.diferencia === 0 ? "dif-ok" : "dif-mal";

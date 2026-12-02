@@ -220,20 +220,30 @@ if ($accion === "cerrar")
 
     $idCorte = "K" . date('ymdHi');
     $horaCierre = date('H:i:s');
+    $idCierre = $_SESSION["id_empleado"] ?? $_SESSION["id_usuario"];
 
-    $consultaCorte = "INSERT INTO corte_caja (id_corte, id_caja, hora_cierre, id_usuario_cierre,
-                                              total_efectivo, total_transferencias, total_tarjeta, total_dia,
-                                              efectivo_esperado, efectivo_contado, diferencia)
-                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $consultaCorte = "INSERT INTO corte_caja (
+                        id_corte, id_caja, hora_cierre, id_usuario_cierre,
+                        total_efectivo, total_transferencias, total_tarjeta, total_dia,
+                        efectivo_esperado, efectivo_contado, diferencia
+                      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     try
     {
         $conexion->beginTransaction();
 
         $puente = $conexion->prepare($consultaCorte);
         $puente->execute([
-            $idCorte, $cajaDelDia["id_caja"], $horaCierre, $_SESSION["id_usuario"],
-            $totales["efectivo"], $totales["transferencias"], $totales["tarjeta"], $totales["total"],
-            $efectivoEsperado, $efectivoContado, $diferencia
+            $idCorte,
+            $cajaDelDia["id_caja"],
+            $horaCierre,
+            $idCierre,
+            $totales["efectivo"],
+            $totales["transferencias"],
+            $totales["tarjeta"],
+            $totales["total"],
+            $efectivoEsperado,
+            $efectivoContado,
+            $diferencia
         ]);
 
         $puente = $conexion->prepare("UPDATE caja SET estado = 'cerrada' WHERE id_caja = ?");
@@ -244,7 +254,7 @@ if ($accion === "cerrar")
     catch (PDOException $errorCierre)
     {
         $conexion->rollBack();
-        responder("error", "No se pudo cerrar la caja");
+        responder("error", "No se pudo cerrar la caja: " . $errorCierre->getMessage());
     }
 
     responder("success", "Caja cerrada correctamente", [
@@ -299,7 +309,7 @@ if ($accion === "historial")
         $cortes[] = [
             "id_corte" => $fila["id_corte"],
             "fecha" => $fila["fecha"],
-            "responsable" => $fila["responsable"],
+            "responsable" => $fila["responsable"] ?: "Administrador",
             "total_dia" => (float)$fila["total_dia"],
             "diferencia" => (float)$fila["diferencia"]
         ];
@@ -358,7 +368,7 @@ if ($accion === "detalle")
     responder("success", "", [
         "corte" => [
             "fecha" => $corte["fecha"],
-            "responsable" => $corte["responsable"],
+            "responsable" => $corte["responsable"] ?: "Administrador",
             "fondo_inicial" => (float)$corte["fondo_inicial"],
             "total_efectivo" => (float)$corte["total_efectivo"],
             "total_transferencias" => (float)$corte["total_transferencias"],
