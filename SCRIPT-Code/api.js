@@ -2,9 +2,7 @@ const consulta="../PHP-Code/Productos.php";
 const consultaMem="../PHP-Code/cargaMembresias.php";
 const consultaClientes = "../PHP-Code/obtener_clientes.php";
 const consultaRutina="../PHP-Code/rutinaSemanalCliente.php";
-
-
-
+const consultaEstadisticaMemebre="../PHP-Code/estadisticasMembresias.php";
 const consultaComprobante="../PHP-Code/consultasPagos.php";
 // este archivo funciona de api, es decir, solo es el intermediario entre vase de datos y front
 
@@ -200,40 +198,6 @@ export async function cargaListaEjercicios(id_rutina)
     }
     return lista.json();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 export async function verComprobante(idComprobante) 
 {
@@ -448,4 +412,26 @@ export async function subeComprobante(inputFile,idPago)
     }
     return datos;
     
+}
+
+export async function obtenerEstadisticasMembresias(fechaInicio="", fechaFin="")
+{
+    let url=`${consultaEstadisticaMemebre}?action=consulta&comando=membresias`;
+    if(fechaInicio!=="" && fechaFin!=="")
+    {
+        url+=`&fecha_inicio=${encodeURIComponent(fechaInicio)}&fecha_fin=${encodeURIComponent(fechaFin)}`;
+    }
+
+    const respuesta= await fetch(url);
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        if (datos.redirect) {
+            alert(datos.mensaje)
+            window.top.location.replace(datos.redirect);
+            return null;
+        }
+        throw new Error(datos.mensaje || `Error HTTP: ${respuesta.status}`);
+    }
+    return datos;
 }
