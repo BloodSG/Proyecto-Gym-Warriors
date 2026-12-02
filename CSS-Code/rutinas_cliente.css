@@ -1,15 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg: #0b0f19;
-    --card: #131b2e;
+    --bg: #0a0e17;
+    --bg-elevated: #10151f;
+    --card: #131a28;
     --card-hover: #1b2640;
-    --border: #232e48;
-    --text: #f1f5f9;
-    --text-dim: #94a3b8;
-    --lime: #84cc16;
-    --blue: #38bdf8;
-    --danger: #ef4444;
+    --border: #232c40;
+    --lime: #b2dc52;
+    --blue: #4d9fff;
+    --blue-dim: #3a7fd6;
+    --text: #f2f5fa;
+    --text-dim: #8b97ad;
+    --danger: #ff6b6b;
     --warning: #f59e0b;
 }
 
@@ -29,7 +31,7 @@ body {
     flex-direction: column;
     width: 205px;
     padding: 18px 15px;
-    background: linear-gradient(180deg, #10151f, var(--bg));
+    background: linear-gradient(180deg, var(--bg-elevated), var(--bg));
     border-right: 1px solid var(--border);
 }
 .brand { display: block; padding: 0 10px 14px; }
@@ -123,7 +125,7 @@ body {
     display: inline-block;
     margin-top: 12px;
     background: var(--lime);
-    color: #0b0f19;
+    color: var(--bg);
     border: none;
     border-radius: 6px;
     padding: 8px 16px;
@@ -183,11 +185,11 @@ body {
     padding: 0;
     max-width: 500px;
     width: 90%;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 20px 25px -5px rgba(10, 14, 23, 0.7);
 }
 
 .modal_dialog::backdrop {
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(10, 14, 23, 0.75);
     backdrop-filter: blur(4px);
 }
 
@@ -286,7 +288,7 @@ body {
 
 .modal_acciones button[type="submit"] {
     background: var(--lime);
-    color: #0b0f19;
+    color: var(--bg);
     border: none;
 }
 
@@ -309,7 +311,7 @@ body {
     background: var(--blue);
     border: 1px solid var(--border);
     border-radius: 6px;
-    color: #0b0f19;
+    color: var(--bg);
     padding: 6px 12px;
     cursor: pointer;
     font-size: 12px;
@@ -318,13 +320,13 @@ body {
 
 .btn_accion:hover {
     border-color: var(--lime);
-    background: rgba(56, 248, 78, 0.15);
+    background: rgba(178, 220, 82, 0.15);
     color: var(--lime);
 }
 
 .btn_cancelar:hover {
     border-color: var(--danger);
-    background: rgba(239, 68, 68, 0.15);
+    background: rgba(255, 107, 107, 0.15);
     color: var(--danger);
 }
 
@@ -335,4 +337,9 @@ summary::-webkit-details-marker {
 
 ul {
     list-style: none;
+}
+
+h1.membresias_admin_titulo {
+    border-left: 4px solid var(--lime);
+    padding-left: 12px;
 }
