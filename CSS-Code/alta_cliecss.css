@@ -17,7 +17,7 @@ body {
     min-height: 100vh;
     margin: 0;
     padding: 30px;
-    background: url('fondo.png') no-repeat center center fixed;
+    background: url('../Recursos/Img_sis/fondo.jpeg') no-repeat center center fixed;
     background-size: cover;
     color: var(--text);
     font-family: Inter, Arial, sans-serif;
