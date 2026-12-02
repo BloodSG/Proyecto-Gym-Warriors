@@ -18,12 +18,62 @@ const selectorExistente = document.getElementById("select-item-existente");
 const selectorCliente = document.getElementById("select-cliente");
 const botonAgregarSelect = document.getElementById("btn-agregar-select");
 const metodoPago = document.getElementById("metodo-pago");
+const estadoCajaVenta = document.getElementById("estado-caja-venta");
 
 let catalogo = [];
 let ticket = new Map();
+let cajaAbierta = false;
 
 function formatoDinero(valor) {
     return "$" + Number(valor).toFixed(2);
+}
+
+function mostrarEstadoCaja(abierta, mensaje) {
+    cajaAbierta = abierta;
+    estadoCajaVenta.className = "estado-caja-venta " +
+        (abierta ? "caja-abierta" : "caja-cerrada");
+    estadoCajaVenta.replaceChildren(document.createTextNode(mensaje));
+
+    if (!abierta) {
+        estadoCajaVenta.appendChild(document.createTextNode(" "));
+        const enlace = document.createElement("a");
+        enlace.href = "detalle_cortedecaja.html";
+        enlace.textContent = "Abrir caja";
+        estadoCajaVenta.appendChild(enlace);
+    }
+    actualizarTicket();
+}
+
+async function verificarCajaAbierta() {
+    try {
+        const respuesta = await fetch("../PHP-Code/caja.php?action=estado", {
+            cache: "no-store"
+        });
+        const resultado = await respuesta.json();
+
+        if (resultado.redirect) {
+            window.location.href = resultado.redirect;
+            return false;
+        }
+        if (!respuesta.ok || resultado.status !== "success") {
+            throw new Error(resultado.mensaje || "No se pudo verificar el estado de la caja.");
+        }
+
+        const abierta = resultado.caja?.estado === "abierta";
+        mostrarEstadoCaja(
+            abierta,
+            abierta
+                ? "Caja abierta. Puedes registrar ventas."
+                : "No hay una caja abierta. Abre caja para poder vender."
+        );
+        return abierta;
+    } catch (error) {
+        cajaAbierta = false;
+        estadoCajaVenta.className = "estado-caja-venta caja-error";
+        estadoCajaVenta.textContent = error.message;
+        actualizarTicket();
+        return false;
+    }
 }
 
 //Lee respuestas JSON y muestra un mensaje claro si PHP devuelve HTML o texto
@@ -190,7 +240,7 @@ function actualizarTicket() {
 
     totalArticulos.textContent = cantidad;
     totalVenta.textContent = formatoDinero(total);
-    botonCobrar.disabled = ticket.size === 0;
+    botonCobrar.disabled = ticket.size === 0 || !cajaAbierta;
 }
 
 botonAgregarSelect.addEventListener("click", () => {
@@ -239,6 +289,10 @@ botonVaciar.addEventListener("click", () => {
 });
 
 botonCobrar.addEventListener("click", async () => {
+    if (!(await verificarCajaAbierta())) {
+        return;
+    }
+
     const tieneMembresia = Array.from(ticket.values()).some(
         (item) => item.tipo === "membresia"
     );
@@ -290,7 +344,7 @@ botonCobrar.addEventListener("click", async () => {
     } catch (error) {
         alert(error.message);
     } finally {
-        botonCobrar.disabled = ticket.size === 0;
+        botonCobrar.disabled = ticket.size === 0 || !cajaAbierta;
     }
 });
 
@@ -300,3 +354,5 @@ Promise.all([
 ]).catch((error) => {
     gridProductos.innerHTML = "<p>" + error.message + "</p>";
 });
+
+verificarCajaAbierta();

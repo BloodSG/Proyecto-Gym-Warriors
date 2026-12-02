@@ -213,11 +213,6 @@ if ($accion === "cerrar")
         responder("error", "La caja ya fue cerrada");
     }
 
-    $desde = $cajaDelDia["fecha"] . " " . $cajaDelDia["hora_apertura"];
-    $totales = totalesDeCaja($conexion, $cajaDelDia["fecha"], $desde, date('Y-m-d H:i:s'));
-    $efectivoEsperado = round((float)$cajaDelDia["fondo_inicial"] + $totales["efectivo"], 2);
-    $diferencia = round($efectivoContado - $efectivoEsperado, 2);
-
     $idCorte = "K" . date('ymdHi');
     $horaCierre = date('H:i:s');
     $idCierre = $_SESSION["id_empleado"] ?? $_SESSION["id_usuario"];
@@ -231,10 +226,37 @@ if ($accion === "cerrar")
     {
         $conexion->beginTransaction();
 
+        $bloquearCaja = $conexion->prepare(
+            "SELECT id_caja, fecha, hora_apertura, fondo_inicial
+             FROM caja
+             WHERE id_caja = ? AND estado = 'abierta'
+             FOR UPDATE"
+        );
+        $bloquearCaja->execute([$cajaDelDia["id_caja"]]);
+        $cajaAbierta = $bloquearCaja->fetch(PDO::FETCH_ASSOC);
+        if (!$cajaAbierta)
+        {
+            $conexion->rollBack();
+            responder("error", "La caja ya fue cerrada");
+        }
+
+        $desde = $cajaAbierta["fecha"] . " " . $cajaAbierta["hora_apertura"];
+        $totales = totalesDeCaja(
+            $conexion,
+            $cajaAbierta["fecha"],
+            $desde,
+            date('Y-m-d H:i:s')
+        );
+        $efectivoEsperado = round(
+            (float)$cajaAbierta["fondo_inicial"] + $totales["efectivo"],
+            2
+        );
+        $diferencia = round($efectivoContado - $efectivoEsperado, 2);
+
         $puente = $conexion->prepare($consultaCorte);
         $puente->execute([
             $idCorte,
-            $cajaDelDia["id_caja"],
+            $cajaAbierta["id_caja"],
             $horaCierre,
             $idCierre,
             $totales["efectivo"],
@@ -247,7 +269,7 @@ if ($accion === "cerrar")
         ]);
 
         $puente = $conexion->prepare("UPDATE caja SET estado = 'cerrada' WHERE id_caja = ?");
-        $puente->execute([$cajaDelDia["id_caja"]]);
+        $puente->execute([$cajaAbierta["id_caja"]]);
 
         $conexion->commit();
     }

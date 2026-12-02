@@ -383,6 +383,17 @@ try {
         $metodoPago
     );
     $conexion->beginTransaction();
+    $cajaAbierta = $conexion->query(
+        "SELECT id_caja
+         FROM caja
+         WHERE estado = 'abierta'
+         LIMIT 1
+         FOR UPDATE"
+    )->fetchColumn();
+    if (!$cajaAbierta) {
+        throw new RuntimeException('Debes abrir la caja antes de registrar una venta.');
+    }
+
     $resultadoProductos = prepararProductos($conexion, $items['productos']);
     $resultadoMembresias = $tieneMembresias
         ? prepararMembresias($conexion, $items['membresias'], $idUsuario)
