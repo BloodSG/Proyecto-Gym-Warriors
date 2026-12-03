@@ -103,12 +103,20 @@ if($action=="consulta" && $comando=="membresias")
             $hasta=$fechaFin . " 23:59:59";
             $query1="SELECT m.id_membresia,
                             m.nombre_tipo,
-                            COUNT(mc.id_membresia_cliente) AS cantidad
+                            COUNT(
+                                CASE
+                                    WHEN (mc.id_venta IS NOT NULL AND LOWER(v.estado) = 'completada')
+                                      OR (mc.id_venta IS NULL AND LOWER(mc.estado) = 'activo')
+                                    THEN mc.id_membresia_cliente
+                                END
+                            ) AS cantidad
                      FROM membresia AS m
                      LEFT JOIN membresia_cliente AS mc
                      ON m.id_membresia=mc.id_membresia
                      AND mc.fecha_inicio>=?
                      AND mc.fecha_inicio<=?
+                     LEFT JOIN venta AS v
+                     ON mc.id_venta=v.id_venta
                      GROUP BY m.id_membresia, m.nombre_tipo
                      ORDER BY cantidad DESC, m.id_membresia ASC";
             $Puente=$conexion->prepare($query1);
@@ -118,10 +126,18 @@ if($action=="consulta" && $comando=="membresias")
         {
             $query1="SELECT m.id_membresia,
                             m.nombre_tipo,
-                            COUNT(mc.id_membresia_cliente) AS cantidad
+                            COUNT(
+                                CASE
+                                    WHEN (mc.id_venta IS NOT NULL AND LOWER(v.estado) = 'completada')
+                                      OR (mc.id_venta IS NULL AND LOWER(mc.estado) = 'activo')
+                                    THEN mc.id_membresia_cliente
+                                END
+                            ) AS cantidad
                      FROM membresia AS m
                      LEFT JOIN membresia_cliente AS mc
                      ON m.id_membresia=mc.id_membresia
+                     LEFT JOIN venta AS v
+                     ON mc.id_venta=v.id_venta
                      GROUP BY m.id_membresia, m.nombre_tipo
                      ORDER BY cantidad DESC, m.id_membresia ASC";
             $Puente=$conexion->prepare($query1);
@@ -155,9 +171,14 @@ if($action=="consulta" && $comando=="membresias")
         }
 
         // Se lee en orden cronologico para distinguir la primera membresia (nuevo) de las siguientes (renovacion)
-        $query2="SELECT id_usuario, fecha_inicio
-                 FROM membresia_cliente
-                 ORDER BY fecha_inicio ASC";
+        // Solo entran ventas completadas o membresias asignadas sin venta que esten activas
+        $query2="SELECT mc.id_usuario, mc.fecha_inicio
+                 FROM membresia_cliente AS mc
+                 LEFT JOIN venta AS v
+                 ON mc.id_venta=v.id_venta
+                 WHERE (mc.id_venta IS NOT NULL AND LOWER(v.estado) = 'completada')
+                    OR (mc.id_venta IS NULL AND LOWER(mc.estado) = 'activo')
+                 ORDER BY mc.fecha_inicio ASC";
         $Puente=$conexion->prepare($query2);
         $Puente->execute();
         $registros=$Puente->fetchAll(PDO::FETCH_ASSOC);
