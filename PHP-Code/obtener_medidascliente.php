@@ -19,6 +19,13 @@ try{
                     cadera,
                     pecho,
                     brazo
+                    espalda,
+                    abdomen,
+                    pierna,
+                    gluteo,
+                    pantorrilla,
+                    imb,
+                    biceral
                 from medida_corporal
                 where id_usuario = ?
                 order by fecha_registro desc";

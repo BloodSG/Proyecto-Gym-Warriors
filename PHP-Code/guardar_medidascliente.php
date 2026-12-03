@@ -17,6 +17,14 @@ try{
     $cadera=$_POST["cadera"];
     $pecho=$_POST["pecho"];
     $brazo=$_POST["brazo"];
+    $espalda=$_POST["espalda"];
+    $abdomen=$_POST["abdomen"];
+    $pierna=$_POST["pierna"];
+    $gluteo=$_POST["gluteo"];
+    $pantorrilla=$_POST["pantorrilla"];
+    $imb=$_POST["imb"];
+    $biceral=$_POST["biceral"];
+    $edad=$_POST["edad"];
 
     // Obtener el último ID
     $consultaID="select id_medida
@@ -45,8 +53,16 @@ try{
                                             cadera,
                                             pecho,
                                             brazo,
+                                            espalda,
+                                            abdomen,
+                                            pierna,
+                                            gluteo,
+                                            pantorrilla,
+                                            imb,
+                                            biceral,
+                                            edad,
                                             id_usuario)
-                                            values(?,?,?,?,?,?,?,?,?,?)";
+                                            values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
     $sentencia=$conexion->prepare($consulta);
 
@@ -59,6 +75,14 @@ try{
                          $cadera,
                          $pecho,
                          $brazo,
+                         $espalda,
+                         $abdomen,
+                         $pierna,
+                         $gluteo,
+                         $pantorrilla,
+                         $imb,
+                         $biceral,
+                         $edad,
                          $id_usuario]);
 
     echo json_encode([
