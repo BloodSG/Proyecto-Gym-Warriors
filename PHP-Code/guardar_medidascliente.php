@@ -22,7 +22,7 @@ try{
     $pierna=$_POST["pierna"];
     $gluteo=$_POST["gluteo"];
     $pantorrilla=$_POST["pantorrilla"];
-    $imb=$_POST["imb"];
+    $imd=$_POST["imd"];
     $biceral=$_POST["biceral"];
     $edad=$_POST["edad"];
 
@@ -58,7 +58,7 @@ try{
                                             pierna,
                                             gluteo,
                                             pantorrilla,
-                                            imb,
+                                            imd,
                                             biceral,
                                             edad,
                                             id_usuario)
@@ -80,7 +80,7 @@ try{
                          $pierna,
                          $gluteo,
                          $pantorrilla,
-                         $imb,
+                         $imd,
                          $biceral,
                          $edad,
                          $id_usuario]);

@@ -105,7 +105,7 @@ formularioMedidas.addEventListener("submit", function(e){
     datosMedidas.append("pierna", document.querySelector("#pierna").value);
     datosMedidas.append("gluteo", document.querySelector("#gluteo").value);
     datosMedidas.append("pantorrilla", document.querySelector("#pantorrilla").value);
-    datosMedidas.append("imb", document.querySelector("#imb").value);
+    datosMedidas.append("imd", document.querySelector("#imd").value);
     datosMedidas.append("biceral", document.querySelector("#grasa-visceral").value);
     datosMedidas.append("edad", document.querySelector("#edad").value);
 
@@ -179,8 +179,9 @@ function cargarHistorial(id_usuario){
                                 <td>${medida.pierna}</td>
                                 <td>${medida.gluteo}</td>
                                 <td>${medida.pantorrilla}</td>
-                                <td>${medida.imb}</td>
+                                <td>${medida.imd}</td>
                                 <td>${medida.biceral}</td>
+                                <td>${medida.edad}</td>
                                 <td>
                                     <button class="btn-editar">Editar</button>
                                     <button class="btn-eliminar">Eliminar</button>
@@ -224,8 +225,9 @@ document.addEventListener("click", function(e){
         document.querySelector("#pierna").value=fila.children[10].textContent;
         document.querySelector("#gluteo").value=fila.children[11].textContent;
         document.querySelector("#pantorrilla").value=fila.children[12].textContent;
-        document.querySelector("#imb").value=fila.children[13].textContent;
+        document.querySelector("#imd").value=fila.children[13].textContent;
         document.querySelector("#grasa-visceral").value=fila.children[14].textContent;
+        document.querySelector("#edad").value=fila.children[15].textContent;
 
         document.querySelector(".primary-button").textContent="Actualizar medición";
 

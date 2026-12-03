@@ -15,6 +15,14 @@ try{
     $cadera=$_POST["cadera"];
     $pecho=$_POST["pecho"];
     $brazo=$_POST["brazo"];
+    $espalda=$_POST["espalda"];
+    $abdomen=$_POST["abdomen"];
+    $pierna=$_POST["pierna"];
+    $gluteo=$_POST["gluteo"];
+    $pantorrilla=$_POST["pantorrilla"];
+    $imd=$_POST["imd"];
+    $biceral=$_POST["biceral"];
+    $edad=$_POST["edad"];
 
     $consulta="
             update medida_corporal
@@ -26,7 +34,15 @@ try{
                 cintura=?,
                 cadera=?,
                 pecho=?,
-                brazo=?
+                brazo=?,
+                espalda=?,
+                abdomen=?,
+                pierna=?,
+                gluteo=?,
+                pantorrilla=?,
+                imd=?,
+                biceral=?,
+                edad=?
             where id_medida=?";
 
     $resultado=$conexion->prepare($consulta);
@@ -39,6 +55,14 @@ try{
                          $cadera,
                          $pecho,
                          $brazo,
+                         $espalda,
+                         $abdomen,
+                         $pierna,
+                         $gluteo,
+                         $pantorrilla,
+                         $imd,
+                         $biceral,
+                         $edad,
                          $id_medida]);
 
     echo json_encode([
