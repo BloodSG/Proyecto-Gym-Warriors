@@ -4,7 +4,6 @@ header('Content-Type: application/json; charset=utf-8');
 ini_set('display_errors', '0');
 require_once("libreria.php");
 
-<<<<<<< HEAD
 if (empty($_SESSION["logueado"])
     || ($_SESSION["tipo_usuario"] ?? "") !== "Cliente"
     || empty($_SESSION["id_usuario"])) {
@@ -12,13 +11,6 @@ if (empty($_SESSION["logueado"])
     echo json_encode([
         "status" => "error",
         "mensaje" => "Debes iniciar sesión como cliente para consultar tus medidas."
-=======
-$idUsuario = trim((string)($_GET["id_usuario"] ?? ($_SESSION["id_usuario"] ?? "")));
-if ($idUsuario === "") {
-    echo json_encode([
-        "status" => "error",
-        "mensaje" => "No se encontró el cliente"
->>>>>>> df141b0c282a4736cbd856ad116c6fe2ab3c72f5
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
