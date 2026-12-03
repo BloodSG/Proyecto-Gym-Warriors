@@ -27,23 +27,24 @@ if ($idUsuario === "" || $medida === "") {
 }
 
 $campos = [
-    "peso" => ["peso"],
-    "grasa_corporal" => ["porcentaje_grasa"],
-    "musculo" => ["porcentaje_musculo"],
-    "cintura" => ["cintura"],
-    "cadera" => ["cadera"],
-    "pecho" => ["pecho"],
-    "brazo" => ["brazo"],
-    "espalda" => ["espalda"],
-    "abdomen" => ["abdomen"],
-    "pierna" => ["pierna"],
-    "gluteo" => ["gluteo"],
-    "pantorrilla" => ["pantorrilla"],
-    "imb" => ["imb", "imd", "imc"],
-    "grasa_visceral" => ["grasa_visceral", "grasa_bisceral", "bceral", "visceral"]
+    "peso" => ["nombre" => "Peso", "columnas" => ["peso"]],
+    "porcentaje_grasa" => ["nombre" => "Porcentaje de grasa", "columnas" => ["porcentaje_grasa"]],
+    "porcentaje_musculo" => ["nombre" => "Porcentaje de músculo", "columnas" => ["porcentaje_musculo"]],
+    "cintura" => ["nombre" => "Cintura", "columnas" => ["cintura"]],
+    "cadera" => ["nombre" => "Cadera", "columnas" => ["cadera"]],
+    "pecho" => ["nombre" => "Pecho", "columnas" => ["pecho"]],
+    "brazo" => ["nombre" => "Brazo", "columnas" => ["brazo"]],
+    "espalda" => ["nombre" => "Espalda", "columnas" => ["espalda"]],
+    "abdomen" => ["nombre" => "Abdomen", "columnas" => ["abdomen"]],
+    "pierna" => ["nombre" => "Pierna", "columnas" => ["pierna"]],
+    "gluteo" => ["nombre" => "Glúteo", "columnas" => ["gluteo"]],
+    "pantorrilla" => ["nombre" => "Pantorrilla", "columnas" => ["pantorrilla"]],
+    "imd" => ["nombre" => "IMD", "columnas" => ["imd", "imb", "imc"]],
+    "bceral" => ["nombre" => "Grasa visceral (bceral)", "columnas" => ["bceral", "grasa_visceral", "grasa_bisceral", "visceral"]],
+    "edad" => ["nombre" => "Edad", "columnas" => ["edad"]]
 ];
 
-if (!isset($campos[$medida])) {
+if ($medida !== "todas" && !isset($campos[$medida])) {
     responderError(400, "La medida solicitada no es válida.");
 }
 
@@ -57,32 +58,49 @@ try {
     $consulta->execute([$idUsuario]);
     $registros = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
-    $columna = null;
+    $series = [];
     if (count($registros) > 0) {
-        foreach ($campos[$medida] as $posibleColumna) {
-            if (array_key_exists($posibleColumna, $registros[0])) {
-                $columna = $posibleColumna;
-                break;
+        $columnasDisponibles = array_keys($registros[0]);
+        $camposSolicitados = $medida === "todas"
+            ? $campos
+            : [$medida => $campos[$medida]];
+
+        foreach ($camposSolicitados as $clave => $campo) {
+            $columna = null;
+            foreach ($campo["columnas"] as $posibleColumna) {
+                if (in_array($posibleColumna, $columnasDisponibles, true)) {
+                    $columna = $posibleColumna;
+                    break;
+                }
             }
-        }
 
-        if ($columna === null) {
-            responderError(422, "La medida no está disponible en la base de datos.");
-        }
-    }
+            if ($columna === null) {
+                if ($medida !== "todas") {
+                    responderError(422, "La medida no está disponible en la base de datos.");
+                }
+                continue;
+            }
 
-    $datos = [];
-    foreach ($registros as $registro) {
-        $valor = $columna !== null ? $registro[$columna] : null;
-        $datos[] = [
-            "fecha_registro" => $registro["fecha_registro"],
-            "valor" => is_numeric($valor) ? (float)$valor : null
-        ];
+            $datos = [];
+            foreach ($registros as $registro) {
+                $valor = $registro[$columna];
+                $datos[] = [
+                    "fecha_registro" => $registro["fecha_registro"],
+                    "valor" => is_numeric($valor) ? (float)$valor : null
+                ];
+            }
+
+            $series[] = [
+                "clave" => $clave,
+                "nombre" => $campo["nombre"],
+                "datos" => $datos
+            ];
+        }
     }
 
     echo json_encode([
         "status" => "success",
-        "datos" => $datos
+        "series" => $series
     ], JSON_UNESCAPED_UNICODE);
 } catch (PDOException $e) {
     error_log("Error al consultar estadísticas de medidas: " . $e->getMessage());

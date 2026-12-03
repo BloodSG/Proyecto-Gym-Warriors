@@ -1,5 +1,6 @@
 const graficaMedidas = document.querySelector("#measure-chart");
 const estadoGraficaMedidas = document.querySelector("#measure-chart-status");
+const leyendaGraficaMedidas = document.querySelector("#measure-chart-legend");
 const selectorMedida = document.querySelector("#measure-chart-select");
 
 let clienteDeGrafica = null;
@@ -12,6 +13,11 @@ const areaGrafica = {
     arriba: 35,
     abajo: 225
 };
+const coloresGrafica = [
+    "#4d9fff", "#b2dc52", "#f59e0b", "#a855f7", "#34d399",
+    "#f43f5e", "#22d3ee", "#fb923c", "#e879f9", "#a3e635",
+    "#818cf8", "#facc15", "#2dd4bf", "#fb7185", "#c084fc"
+];
 
 function crearElementoSvg(nombre, atributos = {}) {
     const elemento = document.createElementNS("http://www.w3.org/2000/svg", nombre);
@@ -21,42 +27,108 @@ function crearElementoSvg(nombre, atributos = {}) {
     return elemento;
 }
 
-function formatoFecha(fecha) {
-    const partesISO = /^(\d{4})-(\d{2})-(\d{2})/.exec(fecha);
-    if (partesISO) {
-        return `${partesISO[3]}/${partesISO[2]}/${partesISO[1]}`;
+function fechaATimestamp(fecha) {
+    const texto = String(fecha);
+    let partes = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto);
+    if (partes) {
+        return Date.UTC(Number(partes[1]), Number(partes[2]) - 1, Number(partes[3]));
     }
 
-    const partesLocal = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(fecha);
-    return partesLocal ? fecha : String(fecha);
+    partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(texto);
+    if (partes) {
+        return Date.UTC(Number(partes[3]), Number(partes[2]) - 1, Number(partes[1]));
+    }
+
+    return NaN;
+}
+
+function formatoFecha(fecha) {
+    const timestamp = fechaATimestamp(fecha);
+    if (!Number.isFinite(timestamp)) {
+        return String(fecha);
+    }
+    return new Date(timestamp).toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "2-digit",
+        timeZone: "UTC"
+    });
 }
 
 function formatoValor(valor) {
     return Number(valor).toLocaleString("es-MX", { maximumFractionDigits: 2 });
 }
 
-function dibujarGrafica(registros, etiquetaMedida) {
+function prepararSeries(series, compararTodas) {
+    return series.map(serie => {
+        const puntos = serie.datos
+            .map(registro => ({
+                fecha: String(registro.fecha_registro),
+                timestamp: fechaATimestamp(registro.fecha_registro),
+                valorOriginal: Number(registro.valor)
+            }))
+            .filter(punto => Number.isFinite(punto.valorOriginal) && punto.valorOriginal > 0)
+            .sort((a, b) => a.timestamp - b.timestamp);
+
+        const valorBase = puntos.length > 0 ? puntos[0].valorOriginal : null;
+        return {
+            ...serie,
+            puntos: puntos.map(punto => ({
+                ...punto,
+                valorGrafica: compararTodas
+                    ? (punto.valorOriginal / valorBase) * 100
+                    : punto.valorOriginal
+            }))
+        };
+    }).filter(serie => serie.puntos.length > 0);
+}
+
+function dibujarLeyenda(series) {
+    leyendaGraficaMedidas.replaceChildren();
+
+    series.forEach((serie, indice) => {
+        const elemento = document.createElement("span");
+        elemento.className = "chart-legend-item";
+
+        const color = document.createElement("span");
+        color.className = "chart-legend-color";
+        color.style.backgroundColor = coloresGrafica[indice % coloresGrafica.length];
+
+        const nombre = document.createElement("span");
+        nombre.textContent = serie.nombre;
+
+        elemento.append(color, nombre);
+        leyendaGraficaMedidas.appendChild(elemento);
+    });
+}
+
+function dibujarGrafica(series, compararTodas) {
     graficaMedidas.replaceChildren();
+    leyendaGraficaMedidas.replaceChildren();
 
-    const puntos = registros
-        .map(registro => ({
-            fecha: String(registro.fecha_registro),
-            valor: Number(registro.valor)
-        }))
-        .filter(registro => Number.isFinite(registro.valor) && registro.valor > 0);
-
-    if (puntos.length === 0) {
-        estadoGraficaMedidas.textContent = `No hay mediciones válidas de ${etiquetaMedida} para este cliente.`;
-        graficaMedidas.setAttribute("aria-label", `Sin datos de ${etiquetaMedida}`);
+    const seriesValidas = prepararSeries(series, compararTodas);
+    if (seriesValidas.length === 0) {
+        estadoGraficaMedidas.textContent = "No hay mediciones válidas para graficar.";
+        graficaMedidas.setAttribute("aria-label", "Sin datos para mostrar");
         return;
     }
 
     let minimo = Infinity;
     let maximo = -Infinity;
-    puntos.forEach(punto => {
-        minimo = Math.min(minimo, punto.valor);
-        maximo = Math.max(maximo, punto.valor);
+    let fechaMinima = Infinity;
+    let fechaMaxima = -Infinity;
+    let totalPuntos = 0;
+
+    seriesValidas.forEach(serie => {
+        serie.puntos.forEach(punto => {
+            minimo = Math.min(minimo, punto.valorGrafica);
+            maximo = Math.max(maximo, punto.valorGrafica);
+            fechaMinima = Math.min(fechaMinima, punto.timestamp);
+            fechaMaxima = Math.max(fechaMaxima, punto.timestamp);
+            totalPuntos++;
+        });
     });
+
     const margen = minimo === maximo
         ? Math.max(Math.abs(minimo) * 0.1, 1)
         : (maximo - minimo) * 0.12;
@@ -65,12 +137,17 @@ function dibujarGrafica(registros, etiquetaMedida) {
     const rango = limiteSuperior - limiteInferior || 1;
     const altura = areaGrafica.abajo - areaGrafica.arriba;
     const ancho = areaGrafica.derecha - areaGrafica.izquierda;
-    const coordenadas = puntos.map((punto, indice) => ({
-        ...punto,
-        x: puntos.length === 1
-            ? areaGrafica.izquierda + ancho / 2
-            : areaGrafica.izquierda + (indice / (puntos.length - 1)) * ancho,
-        y: areaGrafica.abajo - ((punto.valor - limiteInferior) / rango) * altura
+    const rangoFechas = fechaMaxima - fechaMinima;
+    const coordenadasSeries = seriesValidas.map((serie, indice) => ({
+        ...serie,
+        color: coloresGrafica[indice % coloresGrafica.length],
+        coordenadas: serie.puntos.map(punto => ({
+            ...punto,
+            x: rangoFechas === 0
+                ? areaGrafica.izquierda + ancho / 2
+                : areaGrafica.izquierda + ((punto.timestamp - fechaMinima) / rangoFechas) * ancho,
+            y: areaGrafica.abajo - ((punto.valorGrafica - limiteInferior) / rango) * altura
+        }))
     }));
 
     const rejilla = crearElementoSvg("g", { class: "chart-grid" });
@@ -96,55 +173,82 @@ function dibujarGrafica(registros, etiquetaMedida) {
         etiquetas.appendChild(etiqueta);
     }
 
+    const fechasUnicas = Array.from(new Set(
+        coordenadasSeries.flatMap(serie => serie.coordenadas.map(punto => punto.timestamp))
+    )).sort((a, b) => a - b);
     const indicesFechas = new Set();
-    if (coordenadas.length <= 6) {
-        coordenadas.forEach((_, indice) => indicesFechas.add(indice));
+    if (fechasUnicas.length <= 6) {
+        fechasUnicas.forEach((_, indice) => indicesFechas.add(indice));
     } else {
         for (let indice = 0; indice <= 5; indice++) {
-            indicesFechas.add(Math.round((indice / 5) * (coordenadas.length - 1)));
+            indicesFechas.add(Math.round((indice / 5) * (fechasUnicas.length - 1)));
         }
     }
 
     indicesFechas.forEach(indice => {
-        const punto = coordenadas[indice];
+        const timestamp = fechasUnicas[indice];
+        const x = rangoFechas === 0
+            ? areaGrafica.izquierda + ancho / 2
+            : areaGrafica.izquierda + ((timestamp - fechaMinima) / rangoFechas) * ancho;
         const etiqueta = crearElementoSvg("text", {
-            x: punto.x,
+            x: x,
             y: altoGrafica - 20,
             "text-anchor": "middle"
         });
-        etiqueta.textContent = formatoFecha(punto.fecha);
+        etiqueta.textContent = new Date(timestamp).toLocaleDateString("es-MX", {
+            day: "2-digit",
+            month: "2-digit",
+            timeZone: "UTC"
+        });
         etiquetas.appendChild(etiqueta);
     });
 
-    const linea = crearElementoSvg("polyline", {
-        class: "chart-line",
-        points: coordenadas.map(punto => `${punto.x},${punto.y}`).join(" ")
-    });
-    const grupoPuntos = crearElementoSvg("g", { class: "chart-points" });
+    graficaMedidas.appendChild(rejilla);
+    graficaMedidas.appendChild(etiquetas);
 
-    coordenadas.forEach(punto => {
-        const circulo = crearElementoSvg("circle", {
-            cx: punto.x,
-            cy: punto.y,
-            r: 5
+    coordenadasSeries.forEach(serie => {
+        const linea = crearElementoSvg("polyline", {
+            class: "chart-line",
+            points: serie.coordenadas.map(punto => `${punto.x},${punto.y}`).join(" "),
+            style: `stroke:${serie.color}`
         });
-        const titulo = crearElementoSvg("title");
-        titulo.textContent = `${formatoFecha(punto.fecha)}: ${formatoValor(punto.valor)}`;
-        circulo.appendChild(titulo);
-        grupoPuntos.appendChild(circulo);
+        const grupoPuntos = crearElementoSvg("g", { class: "chart-points" });
+
+        serie.coordenadas.forEach(punto => {
+            const circulo = crearElementoSvg("circle", {
+                cx: punto.x,
+                cy: punto.y,
+                r: 5,
+                style: `fill:${serie.color}`
+            });
+            const titulo = crearElementoSvg("title");
+            const valor = compararTodas
+                ? `${formatoValor(punto.valorOriginal)} (índice ${formatoValor(punto.valorGrafica)}, base 100)`
+                : formatoValor(punto.valorOriginal);
+            titulo.textContent = `${serie.nombre} — ${formatoFecha(punto.fecha)}: ${valor}`;
+            circulo.appendChild(titulo);
+            grupoPuntos.appendChild(circulo);
+        });
+
+        graficaMedidas.append(linea, grupoPuntos);
     });
 
-    graficaMedidas.append(rejilla, etiquetas, linea, grupoPuntos);
+    dibujarLeyenda(coordenadasSeries);
     graficaMedidas.setAttribute(
         "aria-label",
-        `Evolución de ${etiquetaMedida} en ${puntos.length} mediciones`
+        compararTodas
+            ? `Comparación normalizada de ${coordenadasSeries.length} medidas en ${totalPuntos} registros`
+            : `Evolución de ${coordenadasSeries[0].nombre} en ${totalPuntos} registros`
     );
-    estadoGraficaMedidas.textContent = `${puntos.length} medición${puntos.length === 1 ? "" : "es"} de ${etiquetaMedida}.`;
+    estadoGraficaMedidas.textContent = compararTodas
+        ? `${coordenadasSeries.length} medidas graficadas como índice relativo (primer valor = 100). Pasa el cursor por los puntos para ver el valor original.`
+        : `${totalPuntos} medición${totalPuntos === 1 ? "" : "es"} de ${coordenadasSeries[0].nombre}.`;
 }
 
 async function cargarGraficaMedidas() {
     const numeroSolicitud = ++solicitudGrafica;
     graficaMedidas.replaceChildren();
+    leyendaGraficaMedidas.replaceChildren();
 
     if (!clienteDeGrafica) {
         estadoGraficaMedidas.textContent = "Selecciona un cliente para ver su evolución.";
@@ -152,14 +256,13 @@ async function cargarGraficaMedidas() {
         return;
     }
 
-    const opcionSeleccionada = selectorMedida.options[selectorMedida.selectedIndex];
-    const etiquetaMedida = opcionSeleccionada.textContent;
+    const medida = selectorMedida.value;
     estadoGraficaMedidas.textContent = "Cargando mediciones...";
 
     try {
         const parametros = new URLSearchParams({
             id_usuario: clienteDeGrafica,
-            medida: selectorMedida.value
+            medida: medida
         });
         const respuesta = await fetch(`../PHP-Code/estadisticasMedidas.php?${parametros.toString()}`);
         const resultado = await respuesta.json();
@@ -171,7 +274,7 @@ async function cargarGraficaMedidas() {
         if (numeroSolicitud !== solicitudGrafica) {
             return;
         }
-        dibujarGrafica(resultado.datos || [], etiquetaMedida);
+        dibujarGrafica(resultado.series || [], medida === "todas");
     } catch (error) {
         if (numeroSolicitud !== solicitudGrafica) {
             return;
