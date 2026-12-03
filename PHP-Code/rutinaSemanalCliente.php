@@ -186,7 +186,8 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'ac
                      detalle.dia_semana, detalle.nombre_ejercicio,
                      detalle.peso_sugerido, detalle.series, detalle.repeticiones,
                      detalle.tiempo_descanso, detalle.orden,
-                     (actividad.id_actividad IS NOT NULL) AS realizado
+           (actividad.id_actividad IS NOT NULL) AS realizado,
+           progreso.peso_kg AS peso_cargado
               FROM detalle_rutinas AS detalle
               INNER JOIN rutinas AS rutina ON rutina.id_rutina=detalle.id_rutina
               INNER JOIN asignacion_rutinas AS asignacion
@@ -194,6 +195,14 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'ac
               LEFT JOIN actividad_realizada AS actividad
                      ON actividad.id_detalle_rutina=detalle.id_detalle_rutina
                     AND actividad.id_usuario=? AND actividad.fecha=?
+              LEFT JOIN progreso_ejercicios AS progreso
+                     ON progreso.id_progreso = (
+                         SELECT MAX(p.id_progreso)
+                         FROM progreso_ejercicios AS p
+                         WHERE p.id_usuario=asignacion.id_usuario
+                           AND p.id_detalle_rutina=detalle.id_detalle_rutina
+                           AND DATE(p.fecha_registro)=?
+                     )
               WHERE asignacion.id_usuario=?
                 AND LOWER(asignacion.estatus)='activa'
                 AND DATE(asignacion.fecha_inicio)<=CURDATE()
@@ -201,7 +210,7 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'ac
                 AND REPLACE(REPLACE(REPLACE(LOWER(detalle.dia_semana), 'á', 'a'), 'í', 'i'), 'é', 'e')=?
               ORDER BY detalle.orden ASC";
     $Puente = $conexion->prepare($query);
-    $Puente->execute([$_SESSION['id_usuario'], $hoy, $_SESSION['id_usuario'], $dia]);
+    $Puente->execute([$_SESSION['id_usuario'], $hoy, $hoy, $_SESSION['id_usuario'], $dia]);
     $data = $Puente->fetchAll(PDO::FETCH_ASSOC);
     $status = 'success';
     $mensaje = empty($data) ? 'No hay actividades para el día seleccionado' : 'Actividades listadas correctamente';

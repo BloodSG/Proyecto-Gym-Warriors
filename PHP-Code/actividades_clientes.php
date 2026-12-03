@@ -67,9 +67,17 @@ try
         {
             $marcados = [];
         }
+        $pesos = $_POST['pesos'] ?? [];
+        if (!is_array($pesos))
+        {
+            salidaForzosa("error", "Los pesos enviados no son válidos");
+        }
  
         // Ejercicios de la rutina del cliente en ese dia
-        $query = "SELECT DISTINCT detalle.id_detalle_rutina
+        $query = "SELECT DISTINCT detalle.id_detalle_rutina,
+                                  detalle.id_rutina,
+                                  detalle.nombre_ejercicio,
+                                  detalle.dia_semana
                   FROM detalle_rutinas AS detalle
                   INNER JOIN rutinas AS rutina ON rutina.id_rutina = detalle.id_rutina
                   INNER JOIN asignacion_rutinas AS asignacion
@@ -81,11 +89,30 @@ try
                     AND REPLACE(REPLACE(REPLACE(LOWER(detalle.dia_semana), 'á', 'a'), 'í', 'i'), 'é', 'e') = ?";
         $Puente = $conexion->prepare($query);
         $Puente->execute([$usuario, $dia]);
-        $ejercicios = $Puente->fetchAll(PDO::FETCH_COLUMN);
+        $ejercicios = $Puente->fetchAll(PDO::FETCH_ASSOC);
  
         if (empty($ejercicios))
         {
             salidaForzosa("error", "No hay actividades para este día");
+        }
+
+        $pesosPorEjercicio = [];
+        foreach ($ejercicios as $ejercicio)
+        {
+            $idEjercicio = $ejercicio['id_detalle_rutina'];
+            $valorPeso = $pesos[$idEjercicio] ?? '';
+            if (!is_scalar($valorPeso) || trim((string)$valorPeso) === '')
+            {
+                salidaForzosa("error", "Ingresa el peso cargado de todas las actividades.");
+            }
+
+            $pesoTexto = trim((string)$valorPeso);
+            if (!is_numeric($pesoTexto) || (float)$pesoTexto < 0 || (float)$pesoTexto > 300)
+            {
+                salidaForzosa("error", "Ingresa un peso válido entre 0 y 300 kg.");
+            }
+
+            $pesosPorEjercicio[$idEjercicio] = number_format((float)$pesoTexto, 2, '.', '');
         }
  
         $guardar = $conexion->prepare("INSERT IGNORE INTO actividad_realizada
@@ -93,20 +120,60 @@ try
                                        VALUES (?, ?, ?)");
         $quitar = $conexion->prepare("DELETE FROM actividad_realizada
                                       WHERE id_usuario = ? AND id_detalle_rutina = ? AND fecha = ?");
- 
+        $buscarProgreso = $conexion->prepare("SELECT id_progreso
+                                              FROM progreso_ejercicios
+                                              WHERE id_usuario = ?
+                                                AND id_detalle_rutina = ?
+                                                AND DATE(fecha_registro) = ?
+                                              ORDER BY id_progreso DESC
+                                              LIMIT 1");
+        $actualizarProgreso = $conexion->prepare("UPDATE progreso_ejercicios
+                                                  SET peso_kg = ?
+                                                  WHERE id_progreso = ? AND id_usuario = ?");
+        $insertarProgreso = $conexion->prepare("INSERT INTO progreso_ejercicios
+                                               (id_usuario, id_rutina, id_detalle_rutina,
+                                                nombre_ejercicio, dia_semana, peso_kg, fecha_registro)
+                                               VALUES (?, ?, ?, ?, ?, ?, ?)");
         $conexion->beginTransaction();
  
         $marcadosTexto = array_map('strval', $marcados);
 
-        foreach ($ejercicios as $id_ejercicio)
+        foreach ($ejercicios as $ejercicio)
         {
-            if (in_array((string)$id_ejercicio, $marcadosTexto, true))
+            $idEjercicio = $ejercicio['id_detalle_rutina'];
+            $pesoCargado = $pesosPorEjercicio[$idEjercicio];
+
+            if (in_array((string)$idEjercicio, $marcadosTexto, true))
             {
-                $guardar->execute([$usuario, $id_ejercicio, $hoy]);
+                $guardar->execute([$usuario, $idEjercicio, $hoy]);
             }
             else
             {
-                $quitar->execute([$usuario, $id_ejercicio, $hoy]);
+                $quitar->execute([$usuario, $idEjercicio, $hoy]);
+            }
+
+            $buscarProgreso->execute([$usuario, $idEjercicio, $hoy]);
+            $idProgreso = $buscarProgreso->fetchColumn();
+
+            if ($idProgreso)
+            {
+                $actualizarProgreso->execute([
+                    $pesoCargado,
+                    $idProgreso,
+                    $usuario
+                ]);
+            }
+            else
+            {
+                $insertarProgreso->execute([
+                    $usuario,
+                    $ejercicio['id_rutina'],
+                    $idEjercicio,
+                    $ejercicio['nombre_ejercicio'],
+                    $ejercicio['dia_semana'],
+                    $pesoCargado,
+                    date('Y-m-d H:i:s')
+                ]);
             }
         }
  

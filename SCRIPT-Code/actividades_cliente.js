@@ -65,6 +65,23 @@ botonGuardar.addEventListener("click", function () {
         return;
     }
  
+    const camposPeso = Array.from(cuerpoActividades.querySelectorAll("input[data-id-ejercicio]"));
+    const pesosFaltantes = camposPeso.filter(campo => campo.value.trim() === "");
+    if (pesosFaltantes.length > 0) {
+        pesosFaltantes[0].focus();
+        alert("Ingresa el peso cargado de todas las actividades para guardar los cambios.");
+        return;
+    }
+
+    for (const campoPeso of camposPeso) {
+        const peso = Number(campoPeso.value);
+        if (!Number.isFinite(peso) || peso < 0 || peso > 300) {
+            campoPeso.focus();
+            alert("El peso cargado debe estar entre 0 y 300 kg.");
+            return;
+        }
+    }
+
     const datos = new FormData();
     datos.append("action", "guardar");
     datos.append("dia", dia);
@@ -73,17 +90,25 @@ botonGuardar.addEventListener("click", function () {
     cuerpoActividades.querySelectorAll("input[type=checkbox]:checked").forEach(function (casilla) {
         datos.append("realizados[]", casilla.value);
     });
+    camposPeso.forEach(function (campoPeso) {
+        datos.append(`pesos[${campoPeso.dataset.idEjercicio}]`, campoPeso.value.trim());
+    });
  
     fetch(URL_PHP, { method: "POST", body: datos })
     .then(leerJsonRespuesta)
     .then(resultado => {
-        alert(resultado.mensaje);
- 
-        if (resultado.status === "success") {
-            cargarHistorial();
+        if (resultado.status !== "success") {
+            alert(resultado.mensaje || "No se pudieron guardar los avances.");
+            return;
         }
+ 
+        alert(resultado.mensaje);
+        cargarHistorial();
     })
-    .catch(error => alert("No se pudo conectar con el servidor"));
+    .catch(error => {
+        console.error("Error al guardar avances:", error);
+        alert("No se pudieron guardar los avances. Intenta de nuevo.");
+    });
 });
  
 cargarHistorial();

@@ -62,21 +62,47 @@ function mostrarActividades(actividades) {
     if (!actividades.length) {
         const fila = document.createElement("tr");
         const celda = document.createElement("td");
-        celda.colSpan = 4;
+        celda.colSpan = 5;
         celda.textContent = "No hay actividades para este día.";
         fila.appendChild(celda);
         cuerpo.appendChild(fila);
         return;
     }
 
-    cuerpo.innerHTML = actividades.map(actividad => `
-        <tr>
-            <td style="text-align: center;"><input type="checkbox" value="${actividad.id_ejercicio}" ${Number(actividad.realizado) === 1 ? "checked" : ""} aria-label="Marcar ${actividad.nombre_ejercicio} como realizado"></td>
-            <td>${actividad.dia_semana}</td>
-            <td>${actividad.nombre_ejercicio}</td>
-            <td>${actividad.peso_sugerido}</td>
-        </tr>
-    `).join("");
+    actividades.forEach(actividad => {
+        const fila = document.createElement("tr");
+        const celdaRealizado = document.createElement("td");
+        celdaRealizado.style.textAlign = "center";
+
+        const realizado = document.createElement("input");
+        realizado.type = "checkbox";
+        realizado.value = actividad.id_ejercicio;
+        realizado.checked = Number(actividad.realizado) === 1;
+        realizado.setAttribute("aria-label", `Marcar ${actividad.nombre_ejercicio} como realizado`);
+        celdaRealizado.appendChild(realizado);
+
+        const celdaDia = document.createElement("td");
+        celdaDia.textContent = actividad.dia_semana || "";
+        const celdaNombre = document.createElement("td");
+        celdaNombre.textContent = actividad.nombre_ejercicio || "";
+        const celdaSugerido = document.createElement("td");
+        celdaSugerido.textContent = actividad.peso_sugerido ?? "";
+
+        const celdaPesoCargado = document.createElement("td");
+        const pesoCargado = document.createElement("input");
+        pesoCargado.type = "number";
+        pesoCargado.min = "0";
+        pesoCargado.max = "300";
+        pesoCargado.step = "0.01";
+        pesoCargado.value = actividad.peso_cargado ?? "";
+        pesoCargado.dataset.idEjercicio = actividad.id_ejercicio;
+        pesoCargado.setAttribute("aria-label", `Peso cargado para ${actividad.nombre_ejercicio}`);
+        pesoCargado.placeholder = "kg";
+        celdaPesoCargado.appendChild(pesoCargado);
+
+        fila.append(celdaRealizado, celdaDia, celdaNombre, celdaSugerido, celdaPesoCargado);
+        cuerpo.appendChild(fila);
+    });
 }
 
 
@@ -118,7 +144,7 @@ async function cargarActividades(dia) {
         const cuerpo = document.querySelector(".consulta:nth-of-type(2) tbody");
         const fila = document.createElement("tr");
         const celda = document.createElement("td");
-        celda.colSpan = 4;
+        celda.colSpan = 5;
         celda.textContent = "No fue posible consultar las actividades.";
         fila.appendChild(celda);
         cuerpo.replaceChildren(fila);
