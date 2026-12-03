@@ -195,8 +195,9 @@ button, input { font: inherit; }
 .selected-client strong { margin-bottom: 3px; font-size: 12px; }
 .selected-client span { color: var(--text-dim); font-size: 10px; }
 
-.measure-grid { display: grid; gap: 14px; }
+.measure-grid { display: grid; min-width: 0; gap: 14px; }
 .measurement-form, .history-card { padding: 20px; }
+.measurement-form, .history-card, .statistics-card { min-width: 0; }
 .form-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -260,6 +261,34 @@ button, input { font: inherit; }
 }
 .edit-button:hover { background: var(--blue); color: var(--bg); }
 
+.statistics-card { padding: 20px; }
+.chart-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.chart-toolbar .field { width: min(100%, 300px); }
+.chart-toolbar select {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: inherit;
+    font-size: 11px;
+}
+.chart-preview-note { margin: 0 0 14px; color: var(--text-dim); font-size: 10px; }
+.chart-container { position: relative; }
+.chart-preview { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-grid line { stroke: var(--border); stroke-width: 1; }
+.chart-axis-labels { fill: var(--text-dim); font: 12px Inter, Arial, sans-serif; }
+.chart-line { fill: none; stroke: var(--blue); stroke-width: 3; }
+.chart-points circle { fill: var(--blue); }
+
 @media (max-width: 760px) {
     .sidebar { width: 67px; padding: 12px 8px; }
     .brand { padding: 4px 0 16px; }
@@ -270,6 +299,8 @@ button, input { font: inherit; }
     .topbar { padding: 0 15px; }
     .content-wrap { width: calc(100% - 24px); }
     .form-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-toolbar { align-items: stretch; flex-direction: column; }
+    .chart-toolbar .field { width: 100%; }
 }
 
 @media (max-width: 560px) {
@@ -281,4 +312,5 @@ button, input { font: inherit; }
     .form-grid { grid-template-columns: 1fr; }
     .form-actions { flex-direction: column-reverse; }
     .form-actions button { width: 100%; }
+    .statistics-card { padding: 14px; }
 }
