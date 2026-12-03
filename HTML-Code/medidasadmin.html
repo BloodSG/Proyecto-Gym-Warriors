@@ -191,61 +191,45 @@
                                 <h2 id="statistics-title">Gráfica del cliente seleccionado</h2>
                             </div>
                         </div>
-                        <p class="chart-preview-note">Vista previa con datos de ejemplo; no representa mediciones reales.</p>
+                        <p id="measure-chart-status" class="chart-preview-note" aria-live="polite">Selecciona un cliente para ver su evolución.</p>
                         <div class="chart-toolbar">
                             <div class="field">
                                 <label for="measure-chart-select">Medida para graficar</label>
                                 <select id="measure-chart-select">
-                                    <option>Espalda</option>
-                                    <option>Abdomen</option>
-                                    <option>Pierna</option>
-                                    <option>Glúteo</option>
-                                    <option>Pantorrilla</option>
-                                    <option>IMB</option>
-                                    <option>Grasa visceral</option>
-                                    <option>Peso</option>
-                                    <option>Grasa corporal</option>
-                                    <option>Músculo</option>
-                                    <option>Cintura</option>
-                                    <option>Cadera</option>
-                                    <option>Pecho</option>
-                                    <option>Brazo</option>
+                                    <option value="todas">Todas las medidas (comparar evolución)</option>
+                                    <option value="peso">Peso</option>
+                                    <option value="porcentaje_grasa">Porcentaje de grasa</option>
+                                    <option value="porcentaje_musculo">Porcentaje de músculo</option>
+                                    <option value="cintura">Cintura</option>
+                                    <option value="cadera">Cadera</option>
+                                    <option value="pecho">Pecho</option>
+                                    <option value="brazo">Brazo</option>
+                                    <option value="espalda">Espalda</option>
+                                    <option value="abdomen">Abdomen</option>
+                                    <option value="pierna">Pierna</option>
+                                    <option value="gluteo">Glúteo</option>
+                                    <option value="pantorrilla">Pantorrilla</option>
+                                    <option value="imd">IMD</option>
+                                    <option value="bceral">Grasa visceral (bceral)</option>
+                                    <option value="edad">Edad</option>
                                 </select>
                             </div>
                         </div>
                         <div class="chart-container">
-                            <svg class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Ejemplo de gráfica de evolución de una medida">
-                                <g class="chart-grid">
-                                    <line x1="58" y1="35" x2="880" y2="35"></line>
-                                    <line x1="58" y1="82" x2="880" y2="82"></line>
-                                    <line x1="58" y1="129" x2="880" y2="129"></line>
-                                    <line x1="58" y1="176" x2="880" y2="176"></line>
-                                    <line x1="58" y1="223" x2="880" y2="223"></line>
-                                </g>
-                                <g class="chart-axis-labels">
-                                    <text x="12" y="39">100</text>
-                                    <text x="18" y="86">95</text>
-                                    <text x="18" y="133">90</text>
-                                    <text x="18" y="180">85</text>
-                                    <text x="18" y="227">80</text>
-                                    <text x="60" y="266">Jun</text>
-                                    <text x="215" y="266">Jul</text>
-                                    <text x="370" y="266">Ago</text>
-                                    <text x="525" y="266">Sep</text>
-                                    <text x="680" y="266">Oct</text>
-                                    <text x="835" y="266">Nov</text>
-                                </g>
-                                <polyline class="chart-line" points="60,65 215,92 370,105 525,150 680,174 835,205"></polyline>
-                                <g class="chart-points">
-                                    <circle cx="60" cy="65" r="5"></circle>
-                                    <circle cx="215" cy="92" r="5"></circle>
-                                    <circle cx="370" cy="105" r="5"></circle>
-                                    <circle cx="525" cy="150" r="5"></circle>
-                                    <circle cx="680" cy="174" r="5"></circle>
-                                    <circle cx="835" cy="205" r="5"></circle>
-                                </g>
-                            </svg>
+                            <svg id="measure-chart" class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Gráfica de evolución de medidas"></svg>
                         </div>
+                        <div id="measure-chart-legend" class="chart-legend" aria-label="Leyenda de medidas"></div>
+                        <details class="ver-tabla measure-chart-table">
+                            <summary>Ver como tabla</summary>
+                            <div class="measure-chart-table-wrap">
+                                <table class="measure-data-table">
+                                    <thead id="measure-chart-table-head"></thead>
+                                    <tbody id="measure-chart-table-body">
+                                        <tr><td>Selecciona un cliente para consultar sus medidas.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
                     </section>
 
                     <section class="weight-progress-card card" aria-labelledby="weight-progress-title">
@@ -331,6 +315,7 @@
     </div>
 
     <script src="../SCRIPT-Code/medidasadmin.js"></script>
+    <script src="../SCRIPT-Code/estadisticasMedidas.js"></script>
 </body>
 
 </html>

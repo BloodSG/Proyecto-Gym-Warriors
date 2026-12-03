@@ -94,3 +94,137 @@ function mostrarSinRegistros(){
                                                                 </td>
                                                             </tr>`;
 }
+
+async function cargarGraficaYTablaEjercicios() {
+    const tarjetaPeso = document.querySelector(".weight-progress-card");
+    if (!tarjetaPeso) return;
+
+    const plano = tarjetaPeso.querySelector(".plano");
+    const areaBarras = tarjetaPeso.querySelector(".plano .area");
+    const escalaLabels = tarjetaPeso.querySelectorAll(".plano .escala span");
+    const leyenda = tarjetaPeso.querySelector(".leyenda-barras");
+    const tablaHeadRow = tarjetaPeso.querySelector(".ver-tabla thead tr");
+    const cuerpoTabla = tarjetaPeso.querySelector(".ver-tabla tbody");
+
+    try {
+        const resp = await fetch("../PHP-Code/peso_ejercicios_cliente.php", {
+            credentials: "same-origin"
+        });
+        const data = await resp.json();
+
+        if (!data || data.status !== "success" || !Array.isArray(data.fechas) || data.fechas.length === 0) {
+            if (areaBarras) areaBarras.replaceChildren();
+            if (leyenda) leyenda.replaceChildren();
+            if (cuerpoTabla) {
+                const cols = tablaHeadRow ? tablaHeadRow.children.length : 2;
+                cuerpoTabla.innerHTML = `<tr><td colspan="${cols}">${data?.mensaje || "Sin ejercicios registrados por fecha"}</td></tr>`;
+            }
+            return;
+        }
+
+        const ejercicios = Array.isArray(data.ejercicios) ? data.ejercicios : [];
+        const fechas = data.fechas;
+
+        if (plano && ejercicios.length > 0) {
+            plano.style.setProperty("--n", String(Math.min(3, ejercicios.length)));
+        }
+
+        let maxPeso = 0;
+        fechas.forEach(f => {
+            ejercicios.forEach(ej => {
+                const val = Number(f.ejercicios?.[ej] ?? 0);
+                if (val > maxPeso) maxPeso = val;
+            });
+        });
+
+        const techoEscala = Math.max(80, Math.ceil(maxPeso / 20) * 20);
+        if (escalaLabels.length === 5) {
+            const paso = techoEscala / 4;
+            escalaLabels.forEach((span, idx) => {
+                span.textContent = String(Math.round(techoEscala - paso * idx));
+            });
+        }
+
+        if (leyenda) {
+            leyenda.replaceChildren();
+            ejercicios.slice(0, 3).forEach((ej, idx) => {
+                const li = document.createElement("li");
+                const punto = document.createElement("i");
+                punto.className = `punto e${idx + 1}`;
+                li.append(punto, ej);
+                leyenda.appendChild(li);
+            });
+        }
+
+        if (tablaHeadRow) {
+            tablaHeadRow.replaceChildren();
+            const thFecha = document.createElement("th");
+            thFecha.textContent = "Fecha";
+            tablaHeadRow.appendChild(thFecha);
+
+            ejercicios.forEach(ej => {
+                const th = document.createElement("th");
+                th.textContent = `${ej} (kg)`;
+                tablaHeadRow.appendChild(th);
+            });
+        }
+
+        if (cuerpoTabla) {
+            cuerpoTabla.replaceChildren();
+            fechas.forEach(f => {
+                const tr = document.createElement("tr");
+                const tdFecha = document.createElement("td");
+                tdFecha.textContent = f.fecha_completa || f.etiqueta;
+                tr.appendChild(tdFecha);
+
+                ejercicios.forEach(ej => {
+                    const tdPeso = document.createElement("td");
+                    const val = f.ejercicios?.[ej];
+                    tdPeso.textContent = val !== undefined ? String(val) : "0";
+                    tr.appendChild(tdPeso);
+                });
+
+                cuerpoTabla.appendChild(tr);
+            });
+        }
+
+        if (areaBarras) {
+            areaBarras.replaceChildren();
+            fechas.forEach(f => {
+                const colFecha = document.createElement("div");
+                colFecha.className = "mes";
+
+                const divBarras = document.createElement("div");
+                divBarras.className = "barras";
+
+                ejercicios.slice(0, 3).forEach((ej, idx) => {
+                    const pesoVal = Number(f.ejercicios?.[ej] ?? 0);
+                    const alturaPct = Math.max(2, Math.min(100, (pesoVal / techoEscala) * 100));
+
+                    const barra = document.createElement("div");
+                    barra.className = `barra e${idx + 1}`;
+                    barra.style.setProperty("--h", `${alturaPct.toFixed(1)}%`);
+                    barra.dataset.peso = `${pesoVal} kg`;
+                    barra.title = `${ej} (${f.fecha_completa || f.etiqueta}): ${pesoVal} kg`;
+
+                    divBarras.appendChild(barra);
+                });
+
+                const etq = document.createElement("span");
+                etq.className = "etq";
+                etq.textContent = f.etiqueta;
+
+                colFecha.append(divBarras, etq);
+                areaBarras.appendChild(colFecha);
+            });
+        }
+    } catch (err) {
+        console.error("Error al cargar gráfica por fecha:", err);
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", cargarGraficaYTablaEjercicios);
+} else {
+    cargarGraficaYTablaEjercicios();
+}
