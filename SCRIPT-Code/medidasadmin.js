@@ -9,11 +9,11 @@ let medidaEditando=null;
 // Buscar mientras escribe
 txtBuscar.addEventListener("input", function(){
     let texto=txtBuscar.value.trim();
+    clienteActual=null;
+    limpiarHistorial();
     if(texto.length<2){
         clienteSeleccionado.hidden=true;
         clienteSeleccionado.innerHTML="";
-        clienteActual=null;
-        limpiarHistorial();
         return;
     }
 
@@ -135,6 +135,9 @@ formularioMedidas.addEventListener("submit", function(e){
 
 // Cargar y mostrar las medidas guardadas del clinte que se selecciono
 function cargarHistorial(id_usuario){
+    document.dispatchEvent(new CustomEvent("medidas:cliente", {
+        detail: { id_usuario: id_usuario }
+    }));
     const tabla=document.querySelector(".measure-table tbody");
     tabla.innerHTML=`<tr>
                         <td colspan="9">
@@ -186,6 +189,9 @@ function cargarHistorial(id_usuario){
 function limpiarHistorial(){
     const tabla=document.querySelector(".measure-table tbody");
     tabla.innerHTML="";
+    document.dispatchEvent(new CustomEvent("medidas:cliente", {
+        detail: { id_usuario: null }
+    }));
 }
 
 
