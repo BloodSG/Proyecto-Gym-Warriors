@@ -306,6 +306,51 @@ button, input { font: inherit; }
     height: 9px;
     border-radius: 50%;
 }
+.statistics-card .ver-tabla {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+.statistics-card .ver-tabla summary {
+    width: fit-content;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    cursor: pointer;
+}
+.statistics-card .ver-tabla summary:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+.measure-chart-table-wrap {
+    width: 100%;
+    margin-top: 12px;
+    overflow-x: auto;
+}
+.measure-data-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+.measure-data-table th,
+.measure-data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    white-space: nowrap;
+}
+.measure-data-table th:first-child,
+.measure-data-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--card);
+    text-align: left;
+}
+.measure-data-table th { color: var(--text); font-weight: 600; }
+.measure-data-table td { color: var(--text-dim); }
 
 @media (max-width: 760px) {
     .sidebar { width: 67px; padding: 12px 8px; }

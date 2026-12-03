@@ -100,6 +100,14 @@ formularioMedidas.addEventListener("submit", function(e){
     datosMedidas.append("cadera", document.querySelector("#cadera").value);
     datosMedidas.append("pecho", document.querySelector("#pecho").value);
     datosMedidas.append("brazo", document.querySelector("#brazo").value);
+    datosMedidas.append("espalda", document.querySelector("#espalda").value);
+    datosMedidas.append("abdomen", document.querySelector("#abdomen").value);
+    datosMedidas.append("pierna", document.querySelector("#pierna").value);
+    datosMedidas.append("gluteo", document.querySelector("#gluteo").value);
+    datosMedidas.append("pantorrilla", document.querySelector("#pantorrilla").value);
+    datosMedidas.append("imd", document.querySelector("#imd").value);
+    datosMedidas.append("biceral", document.querySelector("#grasa-visceral").value);
+    datosMedidas.append("edad", document.querySelector("#edad").value);
 
     let archivoPHP;
 
@@ -125,7 +133,7 @@ formularioMedidas.addEventListener("submit", function(e){
 
     }).catch(error=>{
         console.error(error);
-        alert("Error al guardar la medición");
+        alert("Error al guardar las medidas del cliente.");
     });
 });
 
@@ -169,6 +177,14 @@ function cargarHistorial(id_usuario){
                                 <td>${medida.cadera}</td>
                                 <td>${medida.pecho}</td>
                                 <td>${medida.brazo}</td>
+                                <td>${medida.espalda}</td>
+                                <td>${medida.abdomen}</td>
+                                <td>${medida.pierna}</td>
+                                <td>${medida.gluteo}</td>
+                                <td>${medida.pantorrilla}</td>
+                                <td>${medida.imd}</td>
+                                <td>${medida.biceral}</td>
+                                <td>${medida.edad}</td>
                                 <td>
                                     <button class="btn-editar">Editar</button>
                                     <button class="btn-eliminar">Eliminar</button>
@@ -210,6 +226,14 @@ document.addEventListener("click", function(e){
         document.querySelector("#cadera").value=fila.children[5].textContent;
         document.querySelector("#pecho").value=fila.children[6].textContent;
         document.querySelector("#brazo").value=fila.children[7].textContent;
+        document.querySelector("#espalda").value=fila.children[8].textContent;
+        document.querySelector("#abdomen").value=fila.children[9].textContent;
+        document.querySelector("#pierna").value=fila.children[10].textContent;
+        document.querySelector("#gluteo").value=fila.children[11].textContent;
+        document.querySelector("#pantorrilla").value=fila.children[12].textContent;
+        document.querySelector("#imd").value=fila.children[13].textContent;
+        document.querySelector("#grasa-visceral").value=fila.children[14].textContent;
+        document.querySelector("#edad").value=fila.children[15].textContent;
 
         document.querySelector(".primary-button").textContent="Actualizar medición";
 

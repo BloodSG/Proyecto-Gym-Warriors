@@ -81,7 +81,7 @@
                                 </div>
                                 <div class="field">
                                     <label for="edad">Edad</label>
-                                    <input id="edad" type="number" min="0" max="120" step="1" placeholder="Ej. 25">
+                                    <input id="edad" type="number" min="0" max="120" step="1" placeholder="Ej. 25" required>
                                 </div>
                                 <div class="field">
                                     <label for="peso">Peso (kg)</label>
@@ -113,31 +113,31 @@
                                 </div>
                                 <div class="field">
                                     <label for="espalda">Espalda (cm)</label>
-                                    <input id="espalda" type="number" step="0.01" min="0" placeholder="Ej. 95.00">
+                                    <input id="espalda" type="number" step="0.01" min="0" placeholder="Ej. 95.00" required>
                                 </div>
                                 <div class="field">
                                     <label for="abdomen">Abdomen (cm)</label>
-                                    <input id="abdomen" type="number" step="0.01" min="0" placeholder="Ej. 82.00">
+                                    <input id="abdomen" type="number" step="0.01" min="0" placeholder="Ej. 82.00" required>
                                 </div>
                                 <div class="field">
                                     <label for="pierna">Pierna (cm)</label>
-                                    <input id="pierna" type="number" step="0.01" min="0" placeholder="Ej. 55.00">
+                                    <input id="pierna" type="number" step="0.01" min="0" placeholder="Ej. 55.00" required>
                                 </div>
                                 <div class="field">
                                     <label for="gluteo">Glúteo (cm)</label>
-                                    <input id="gluteo" type="number" step="0.01" min="0" placeholder="Ej. 98.00">
+                                    <input id="gluteo" type="number" step="0.01" min="0" placeholder="Ej. 98.00" required>
                                 </div>
                                 <div class="field">
                                     <label for="pantorrilla">Pantorrilla (cm)</label>
-                                    <input id="pantorrilla" type="number" step="0.01" min="0" placeholder="Ej. 36.00">
+                                    <input id="pantorrilla" type="number" step="0.01" min="0" placeholder="Ej. 36.00" required>
                                 </div>
                                 <div class="field">
-                                    <label for="imb">IMB (valor)</label>
-                                    <input id="imb" type="number" step="0.01" min="0" placeholder="Ingresa el valor">
+                                    <label for="imd">IMD (valor)</label>
+                                    <input id="imd" type="number" step="0.01" min="0" placeholder="Ingresa el valor" required>
                                 </div>
                                 <div class="field">
                                     <label for="grasa-visceral">Grasa visceral (%)</label>
-                                    <input id="grasa-visceral" type="number" step="0.01" min="0" placeholder="Ej. 8.00">
+                                    <input id="grasa-visceral" type="number" step="0.01" min="0" placeholder="Ej. 8.00" required>
                                 </div>
                             </div>
                             <div class="form-actions">
@@ -167,7 +167,6 @@
                                         <th>Cadera</th>
                                         <th>Pecho</th>
                                         <th>Brazo</th>
-                                        <th>Acciones</th>
                                         <th>Espalda</th>
                                         <th>Abdomen</th>
                                         <th>Pierna</th>
@@ -176,6 +175,7 @@
                                         <th>IMB</th>
                                         <th>Grasa visceral (%)</th>
                                         <th>Edad</th>
+                                        <th>Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -219,6 +219,17 @@
                             <svg id="measure-chart" class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Gráfica de evolución de medidas"></svg>
                         </div>
                         <div id="measure-chart-legend" class="chart-legend" aria-label="Leyenda de medidas"></div>
+                        <details class="ver-tabla measure-chart-table">
+                            <summary>Ver como tabla</summary>
+                            <div class="measure-chart-table-wrap">
+                                <table class="measure-data-table">
+                                    <thead id="measure-chart-table-head"></thead>
+                                    <tbody id="measure-chart-table-body">
+                                        <tr><td>Selecciona un cliente para consultar sus medidas.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
                     </section>
 
                     <section class="weight-progress-card card" aria-labelledby="weight-progress-title">

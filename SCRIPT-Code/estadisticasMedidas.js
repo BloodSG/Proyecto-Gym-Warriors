@@ -1,6 +1,8 @@
 const graficaMedidas = document.querySelector("#measure-chart");
 const estadoGraficaMedidas = document.querySelector("#measure-chart-status");
 const leyendaGraficaMedidas = document.querySelector("#measure-chart-legend");
+const encabezadoTablaMedidas = document.querySelector("#measure-chart-table-head");
+const cuerpoTablaMedidas = document.querySelector("#measure-chart-table-body");
 const selectorMedida = document.querySelector("#measure-chart-select");
 
 let clienteDeGrafica = null;
@@ -102,9 +104,69 @@ function dibujarLeyenda(series) {
     });
 }
 
+function mostrarMensajeTabla(mensaje) {
+    encabezadoTablaMedidas.replaceChildren();
+    cuerpoTablaMedidas.replaceChildren();
+
+    const fila = document.createElement("tr");
+    const celda = document.createElement("td");
+    celda.textContent = mensaje;
+    fila.appendChild(celda);
+    cuerpoTablaMedidas.appendChild(fila);
+}
+
+function dibujarTablaMedidas(series) {
+    encabezadoTablaMedidas.replaceChildren();
+    cuerpoTablaMedidas.replaceChildren();
+
+    if (series.length === 0) {
+        mostrarMensajeTabla("No hay mediciones registradas para mostrar.");
+        return;
+    }
+
+    const filaEncabezado = document.createElement("tr");
+    const encabezadoFecha = document.createElement("th");
+    encabezadoFecha.scope = "col";
+    encabezadoFecha.textContent = "Fecha de registro";
+    filaEncabezado.appendChild(encabezadoFecha);
+
+    series.forEach(serie => {
+        const encabezado = document.createElement("th");
+        encabezado.scope = "col";
+        encabezado.textContent = serie.nombre;
+        filaEncabezado.appendChild(encabezado);
+    });
+    encabezadoTablaMedidas.appendChild(filaEncabezado);
+
+    const cantidadRegistros = Math.max(...series.map(serie => serie.datos.length));
+    for (let indice = 0; indice < cantidadRegistros; indice++) {
+        const fila = document.createElement("tr");
+        const registroConFecha = series
+            .map(serie => serie.datos[indice])
+            .find(registro => registro);
+        const celdaFecha = document.createElement("td");
+        celdaFecha.textContent = registroConFecha
+            ? formatoFecha(registroConFecha.fecha_registro)
+            : "—";
+        fila.appendChild(celdaFecha);
+
+        series.forEach(serie => {
+            const celda = document.createElement("td");
+            const registro = serie.datos[indice];
+            const valor = registro ? Number(registro.valor) : NaN;
+            celda.textContent = Number.isFinite(valor) && valor > 0
+                ? formatoValor(valor)
+                : "Sin medida";
+            fila.appendChild(celda);
+        });
+        cuerpoTablaMedidas.appendChild(fila);
+    }
+}
+
 function dibujarGrafica(series, compararTodas) {
     graficaMedidas.replaceChildren();
     leyendaGraficaMedidas.replaceChildren();
+    dibujarTablaMedidas(series);
 
     const seriesValidas = prepararSeries(series, compararTodas);
     if (seriesValidas.length === 0) {
@@ -253,11 +315,13 @@ async function cargarGraficaMedidas() {
     if (!clienteDeGrafica) {
         estadoGraficaMedidas.textContent = "Selecciona un cliente para ver su evolución.";
         graficaMedidas.setAttribute("aria-label", "Gráfica de evolución de medidas");
+        mostrarMensajeTabla("Selecciona un cliente para consultar sus medidas.");
         return;
     }
 
     const medida = selectorMedida.value;
     estadoGraficaMedidas.textContent = "Cargando mediciones...";
+    mostrarMensajeTabla("Cargando mediciones...");
 
     try {
         const parametros = new URLSearchParams({
@@ -281,6 +345,7 @@ async function cargarGraficaMedidas() {
         }
         estadoGraficaMedidas.textContent = error.message;
         graficaMedidas.setAttribute("aria-label", "No se pudo cargar la gráfica");
+        mostrarMensajeTabla("No se pudieron cargar las mediciones.");
     }
 }
 
