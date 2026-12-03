@@ -33,7 +33,6 @@ function cargarMedidas(){
         document.querySelector("#cadera-actual").textContent=ultima.cadera + " cm";
         document.querySelector("#pecho-actual").textContent=ultima.pecho + " cm";
         document.querySelector("#brazo-actual").textContent=ultima.brazo + " cm";
-
         cargarTabla(medidas);
     }).catch(error=>{
         console.error(error);
@@ -63,6 +62,14 @@ function cargarTabla(medidas){
                             <td>${medida.cadera} cm</td>
                             <td>${medida.pecho} cm</td>
                             <td>${medida.brazo} cm</td>
+                            <td>${medida.espalda} cm</td>
+                            <td>${medida.abdomen} cm</td>
+                            <td>${medida.pierna} cm</td>
+                            <td>${medida.gluteo} cm</td>
+                            <td>${medida.pantorrilla} cm</td>
+                            <td>${medida.imd} cm</td>
+                            <td>${medida.biceral} cm</td>
+                            <td>${medida.edad} años</td>
                         </tr>`;
     });
 }

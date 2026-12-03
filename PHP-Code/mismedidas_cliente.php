@@ -28,7 +28,15 @@ try{
                 cintura,
                 cadera,
                 pecho,
-                brazo
+                brazo,
+                espalda,
+                abdomen,
+                pierna,
+                gluteo,
+                pantorrilla,
+                imd,
+                biceral,
+                edad
             from medida_corporal
             where id_usuario=?
             order by fecha_registro desc";
