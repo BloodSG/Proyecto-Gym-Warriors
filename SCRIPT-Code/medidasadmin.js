@@ -1,6 +1,16 @@
 // Buscar al cliente para seleccionar sus medidas
 const txtBuscar=document.querySelector("#client-search");
 const clienteSeleccionado=document.querySelector("#selected-client");
+const campoFechaRegistro=document.querySelector("#registro-fecha");
+
+if(campoFechaRegistro){
+    const hoy=new Date();
+    campoFechaRegistro.max=[
+        hoy.getFullYear(),
+        String(hoy.getMonth()+1).padStart(2,"0"),
+        String(hoy.getDate()).padStart(2,"0")
+    ].join("-");
+}
 
 let clienteActual=null;
 
@@ -283,6 +293,14 @@ formularioMedidas.addEventListener("reset", function(){
     document.querySelector(".primary-button").textContent="Guardar medición";
 });
 
+function mostrarEstadoProgresoEjercicios(areaBarras, mensaje) {
+    if (!areaBarras) return;
+    const estado = document.createElement("p");
+    estado.className = "chart-empty-state";
+    estado.textContent = mensaje;
+    areaBarras.replaceChildren(estado);
+}
+
 async function cargarProgresoEjerciciosAdmin(idUsuario) {
     const tarjetaPeso = document.querySelector(".weight-progress-card");
     if (!tarjetaPeso) return;
@@ -295,7 +313,7 @@ async function cargarProgresoEjerciciosAdmin(idUsuario) {
     const cuerpoTabla = tarjetaPeso.querySelector(".ver-tabla tbody");
 
     if (!idUsuario) {
-        if (areaBarras) areaBarras.replaceChildren();
+        mostrarEstadoProgresoEjercicios(areaBarras, "Selecciona un cliente para ver su progreso de ejercicios.");
         if (leyenda) leyenda.replaceChildren();
         if (cuerpoTabla) {
             const cols = tablaHeadRow ? tablaHeadRow.children.length : 2;
@@ -312,7 +330,10 @@ async function cargarProgresoEjerciciosAdmin(idUsuario) {
         const data = await resp.json();
 
         if (!data || data.status !== "success" || !Array.isArray(data.fechas) || data.fechas.length === 0) {
-            if (areaBarras) areaBarras.replaceChildren();
+            mostrarEstadoProgresoEjercicios(
+                areaBarras,
+                data?.mensaje || "Este cliente aún no tiene progreso de ejercicios registrado."
+            );
             if (leyenda) leyenda.replaceChildren();
             if (cuerpoTabla) {
                 const cols = tablaHeadRow ? tablaHeadRow.children.length : 2;
@@ -419,6 +440,7 @@ async function cargarProgresoEjerciciosAdmin(idUsuario) {
         }
     } catch (err) {
         console.error("Error al cargar progreso de ejercicios en admin:", err);
+        mostrarEstadoProgresoEjercicios(areaBarras, "No se pudo cargar el progreso de ejercicios.");
     }
 }
 

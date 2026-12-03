@@ -426,6 +426,13 @@ button, input { font: inherit; }
     scrollbar-color: var(--border) transparent;
     scrollbar-width: thin;
 }
+.weight-progress-card .chart-empty-state {
+    align-self: center;
+    margin: auto;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+}
 .weight-progress-card .area::-webkit-scrollbar { height: 8px; }
 .weight-progress-card .area::-webkit-scrollbar-track { background: transparent; }
 .weight-progress-card .area::-webkit-scrollbar-thumb {

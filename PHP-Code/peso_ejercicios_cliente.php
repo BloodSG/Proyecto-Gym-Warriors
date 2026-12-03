@@ -4,18 +4,31 @@ header('Content-Type: application/json; charset=utf-8');
 ini_set('display_errors', '0');
 require_once("libreria.php");
 
-if (empty($_SESSION["logueado"])
-    || ($_SESSION["tipo_usuario"] ?? "") !== "Cliente"
-    || empty($_SESSION["id_usuario"])) {
+if (empty($_SESSION["logueado"])) {
     http_response_code(401);
     echo json_encode([
         "status" => "error",
-        "mensaje" => "Debes iniciar sesión como cliente para consultar tus medidas."
+        "mensaje" => "Debes iniciar sesión para consultar el progreso."
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$idUsuario = trim((string)$_SESSION["id_usuario"]);
+$modoCliente = ($_SESSION["tipo_usuario"] ?? "") === "Cliente"
+    && !empty($_SESSION["id_usuario"]);
+$modoAdmin = !empty($_SESSION["id_empleado"])
+    && isset($_GET["id_usuario"])
+    && is_string($_GET["id_usuario"])
+    && trim($_GET["id_usuario"]) !== "";
+
+if (!$modoCliente && !$modoAdmin) {
+    http_response_code(401);
+    echo json_encode([
+        "status" => "error",
+        "mensaje" => "No tienes permisos para consultar este progreso."
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 date_default_timezone_set('America/Mexico_City');
 
 function soloFechaSinHora(string $fechaTexto): string
@@ -41,6 +54,29 @@ function formatearFechaCorta(string $fechaTexto, ?DateTime $dt): string
 
 try {
     $conexion = conectaDB();
+
+    if ($modoCliente) {
+        $idUsuario = trim((string)$_SESSION["id_usuario"]);
+    } else {
+        $consultaPermisos = $conexion->prepare(
+            "SELECT 1
+             FROM empleados AS e
+             INNER JOIN rol AS r ON e.id_rol = r.id_rol
+             WHERE e.id_empleado = ?
+               AND r.nombre_rol IN ('Manager', 'Recepcionista')
+             LIMIT 1"
+        );
+        $consultaPermisos->execute([$_SESSION["id_empleado"]]);
+        if (!$consultaPermisos->fetchColumn()) {
+            http_response_code(403);
+            echo json_encode([
+                "status" => "error",
+                "mensaje" => "No tienes permisos para consultar el progreso de este cliente."
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        $idUsuario = trim($_GET["id_usuario"]);
+    }
 
     $sql = "SELECT
                 id_progreso,
