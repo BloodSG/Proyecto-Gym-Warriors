@@ -234,7 +234,7 @@ button, input { font: inherit; }
 .table-responsive { width: 100%; overflow-x: auto; }
 .measure-table {
     width: 100%;
-    min-width: 920px;
+    min-width: 1420px;
     border-collapse: collapse;
     font-size: 10px;
 }

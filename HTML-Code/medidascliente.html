@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis medidas | Fitness Warriors</title>
-    <link rel="stylesheet" href="../CSS-Code/medidascliente.css">
+    <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=2">
     <link rel="stylesheet" href="../CSS-Code/menuCliente.css">
 </head>
 <body>
@@ -88,6 +88,87 @@
                     </div>
                 </section>
 
+                <section class="statistics-card card" aria-labelledby="statistics-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">EVOLUCIÓN</p>
+                            <h2 id="statistics-title">Estadísticas de medidas</h2>
+                        </div>
+                    </div>
+                    <p class="chart-preview-note">Vista previa con datos de ejemplo; no representa mediciones reales.</p>
+                    <div class="statistics-summary">
+                        <article class="measure-stat"><span>Peso</span><strong>-- kg</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Grasa</span><strong>-- %</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Músculo</span><strong>-- %</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Cintura</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Cadera</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Pecho</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Brazo</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Espalda</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Abdomen</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Pierna</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Glúteo</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Pantorrilla</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>IMB</span><strong>--</strong><small>Sin registros</small></article>
+                        <article class="measure-stat"><span>Grasa visceral</span><strong>-- %</strong><small>Sin registros</small></article>
+                    </div>
+                    <div class="chart-toolbar">
+                        <div class="field">
+                            <label for="measure-chart-select">Medida para graficar</label>
+                            <select id="measure-chart-select">
+                                <option>Espalda</option>
+                                <option>Abdomen</option>
+                                <option>Pierna</option>
+                                <option>Glúteo</option>
+                                <option>Pantorrilla</option>
+                                <option>IMB</option>
+                                <option>Grasa visceral</option>
+                                <option>Peso</option>
+                                <option>Grasa corporal</option>
+                                <option>Músculo</option>
+                                <option>Cintura</option>
+                                <option>Cadera</option>
+                                <option>Pecho</option>
+                                <option>Brazo</option>
+                            </select>
+                        </div>
+                        <p class="measure-trend">Última medición: <strong>--</strong></p>
+                    </div>
+                    <div class="chart-container">
+                        <svg class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Ejemplo de gráfica de evolución de una medida">
+                            <g class="chart-grid">
+                                <line x1="58" y1="35" x2="880" y2="35"></line>
+                                <line x1="58" y1="82" x2="880" y2="82"></line>
+                                <line x1="58" y1="129" x2="880" y2="129"></line>
+                                <line x1="58" y1="176" x2="880" y2="176"></line>
+                                <line x1="58" y1="223" x2="880" y2="223"></line>
+                            </g>
+                            <g class="chart-axis-labels">
+                                <text x="12" y="39">100</text>
+                                <text x="18" y="86">95</text>
+                                <text x="18" y="133">90</text>
+                                <text x="18" y="180">85</text>
+                                <text x="18" y="227">80</text>
+                                <text x="60" y="266">Jun</text>
+                                <text x="215" y="266">Jul</text>
+                                <text x="370" y="266">Ago</text>
+                                <text x="525" y="266">Sep</text>
+                                <text x="680" y="266">Oct</text>
+                                <text x="835" y="266">Nov</text>
+                            </g>
+                            <polyline class="chart-line" points="60,65 215,92 370,105 525,150 680,174 835,205"></polyline>
+                            <g class="chart-points">
+                                <circle cx="60" cy="65" r="5"></circle>
+                                <circle cx="215" cy="92" r="5"></circle>
+                                <circle cx="370" cy="105" r="5"></circle>
+                                <circle cx="525" cy="150" r="5"></circle>
+                                <circle cx="680" cy="174" r="5"></circle>
+                                <circle cx="835" cy="205" r="5"></circle>
+                            </g>
+                        </svg>
+                    </div>
+                </section>
+
                 <section class="history-card card" aria-labelledby="history-title">
                     <div class="section-heading">
                         <div>
@@ -108,6 +189,13 @@
                                     <th>Cadera</th>
                                     <th>Pecho</th>
                                     <th>Brazo</th>
+                                    <th>Espalda</th>
+                                    <th>Abdomen</th>
+                                    <th>Pierna</th>
+                                    <th>Glúteo</th>
+                                    <th>Pantorrilla</th>
+                                    <th>IMB</th>
+                                    <th>Grasa visceral (%)</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>

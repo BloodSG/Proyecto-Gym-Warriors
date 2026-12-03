@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medidas de clientes | Fitness Warriors</title>
-    <link rel="stylesheet" href="../CSS-Code/medidasadmin.css">
+    <link rel="stylesheet" href="../CSS-Code/medidasadmin.css?v=2">
     <link rel="stylesheet" href="../CSS-Code/accionesAdmin.css">
 </head>
 
@@ -107,6 +107,34 @@
                                     <label for="brazo">Brazo (cm)</label>
                                     <input id="brazo" type="number" step="0.01" min="0" placeholder="Ej. 31.50" required>
                                 </div>
+                                <div class="field">
+                                    <label for="espalda">Espalda (cm)</label>
+                                    <input id="espalda" type="number" step="0.01" min="0" placeholder="Ej. 95.00">
+                                </div>
+                                <div class="field">
+                                    <label for="abdomen">Abdomen (cm)</label>
+                                    <input id="abdomen" type="number" step="0.01" min="0" placeholder="Ej. 82.00">
+                                </div>
+                                <div class="field">
+                                    <label for="pierna">Pierna (cm)</label>
+                                    <input id="pierna" type="number" step="0.01" min="0" placeholder="Ej. 55.00">
+                                </div>
+                                <div class="field">
+                                    <label for="gluteo">Glúteo (cm)</label>
+                                    <input id="gluteo" type="number" step="0.01" min="0" placeholder="Ej. 98.00">
+                                </div>
+                                <div class="field">
+                                    <label for="pantorrilla">Pantorrilla (cm)</label>
+                                    <input id="pantorrilla" type="number" step="0.01" min="0" placeholder="Ej. 36.00">
+                                </div>
+                                <div class="field">
+                                    <label for="imb">IMB (valor)</label>
+                                    <input id="imb" type="number" step="0.01" min="0" placeholder="Ingresa el valor">
+                                </div>
+                                <div class="field">
+                                    <label for="grasa-visceral">Grasa visceral (%)</label>
+                                    <input id="grasa-visceral" type="number" step="0.01" min="0" placeholder="Ej. 8.00">
+                                </div>
                             </div>
                             <div class="form-actions">
                                 <button type="reset" class="secondary-button">Limpiar</button>
@@ -136,6 +164,13 @@
                                         <th>Pecho</th>
                                         <th>Brazo</th>
                                         <th>Acciones</th>
+                                        <th>Espalda</th>
+                                        <th>Abdomen</th>
+                                        <th>Pierna</th>
+                                        <th>Glúteo</th>
+                                        <th>Pantorrilla</th>
+                                        <th>IMB</th>
+                                        <th>Grasa visceral (%)</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -144,6 +179,7 @@
                         </div>
                     </section>
                 </div>
+
             </div>
         </main>
     </div>
