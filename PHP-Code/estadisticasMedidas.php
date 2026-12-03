@@ -40,7 +40,7 @@ $campos = [
     "gluteo" => ["nombre" => "Glúteo", "columnas" => ["gluteo"]],
     "pantorrilla" => ["nombre" => "Pantorrilla", "columnas" => ["pantorrilla"]],
     "imd" => ["nombre" => "IMD", "columnas" => ["imd", "imb", "imc"]],
-    "bceral" => ["nombre" => "Grasa visceral (bceral)", "columnas" => ["bceral", "grasa_visceral", "grasa_bisceral", "visceral"]],
+    "bceral" => ["nombre" => "Grasa visceral (bceral)", "columnas" => ["bceral", "biceral", "grasa_visceral", "grasa_bisceral", "visceral"]],
     "edad" => ["nombre" => "Edad", "columnas" => ["edad"]]
 ];
 
