@@ -137,5 +137,10 @@ if (window.parent && window.parent !== window) {
             fechaDesde: evento.data.fechaDesde || "",
             fechaHasta: evento.data.fechaHasta || ""
         });
+
+        const marcoBarras = document.querySelector(".ingresos-estadisticas-frame");
+        if (marcoBarras && marcoBarras.contentWindow) {
+            marcoBarras.contentWindow.postMessage(evento.data, window.location.origin);
+        }
     });
 }
