@@ -166,6 +166,16 @@ body {
     vertical-align: middle;
 }
 
+.tabla_membresias input[type="number"] {
+    width: 100%;
+    min-width: 90px;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--text);
+}
+
 .tabla_membresias tbody tr:hover {
     background: var(--card-hover);
 }
