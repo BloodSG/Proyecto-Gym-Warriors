@@ -80,43 +80,46 @@ function cargarMedidas(){
 
 function cargarTabla(medidas){
     const tabla=document.querySelector(".measure-table tbody");
+    const columnas=[
+        {campo:"fecha_registro", unidad:""},
+        {campo:"peso", unidad:"kg"},
+        {campo:"porcentaje_grasa", unidad:"%"},
+        {campo:"porcentaje_musculo", unidad:"%"},
+        {campo:"cintura", unidad:"cm"},
+        {campo:"cadera", unidad:"cm"},
+        {campo:"pecho", unidad:"cm"},
+        {campo:"brazo", unidad:"cm"},
+        {campo:"espalda", unidad:"cm"},
+        {campo:"abdomen", unidad:"cm"},
+        {campo:"pierna", unidad:"cm"},
+        {campo:"gluteo", unidad:"cm"},
+        {campo:"pantorrilla", unidad:"cm"},
+        {campo:"imd", unidad:""},
+        {campo:"biceral", unidad:""},
+        {campo:"edad", unidad:"años"}
+    ];
 
-    tabla.innerHTML="";
-
+    tabla.replaceChildren();
     medidas.forEach(medida=>{
-        tabla.innerHTML+=`<tr>
-                            <td>${medida.fecha_registro}</td>
-                            <td>${medida.peso} kg</td>
-                            <td>
-                                ${medida.porcentaje_grasa ?? "Sin medida"}
-                            </td>
-                            <td>
-                                ${medida.porcentaje_musculo ?? "Sin medida"}
-                            </td>
-                            <td>${medida.cintura} cm</td>
-                            <td>${medida.cadera} cm</td>
-                            <td>${medida.pecho} cm</td>
-                            <td>${medida.brazo} cm</td>
-<<<<<<< HEAD
-                            <td>${medida.espalda ?? "Sin medida"}</td>
-                            <td>${medida.abdomen ?? "Sin medida"}</td>
-                            <td>${medida.pierna ?? "Sin medida"}</td>
-                            <td>${medida.gluteo ?? "Sin medida"}</td>
-                            <td>${medida.pantorrilla ?? "Sin medida"}</td>
-                            <td>${medida.imd ?? "Sin medida"}</td>
-                            <td>${medida.biceral ?? "Sin medida"}</td>
-                            <td>${medida.edad ?? "Sin medida"}</td>
-=======
-                            <td>${medida.espalda} cm</td>
-                            <td>${medida.abdomen} cm</td>
-                            <td>${medida.pierna} cm</td>
-                            <td>${medida.gluteo} cm</td>
-                            <td>${medida.pantorrilla} cm</td>
-                            <td>${medida.imd} cm</td>
-                            <td>${medida.biceral} cm</td>
-                            <td>${medida.edad} años</td>
->>>>>>> c9d2e7adfcf49d5b6d41f19a4f21946c6cde3840
-                        </tr>`;
+        const fila=document.createElement("tr");
+        columnas.forEach(({campo, unidad})=>{
+            const celda=document.createElement("td");
+            const valor=medida[campo];
+            if(campo==="fecha_registro"){
+                celda.textContent=valor || "Sin fecha";
+            }else{
+                const numero=Number(valor);
+                celda.textContent=valor!==null
+                    && valor!==undefined
+                    && String(valor).trim()!==""
+                    && Number.isFinite(numero)
+                    && numero>0
+                    ? `${numero.toLocaleString("es-MX", {maximumFractionDigits:2})}${unidad ? ` ${unidad}` : ""}`
+                    : "Sin medida";
+            }
+            fila.appendChild(celda);
+        });
+        tabla.appendChild(fila);
     });
 }
 
