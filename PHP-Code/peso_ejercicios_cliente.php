@@ -5,11 +5,11 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 ini_set('display_errors', '0');
 
-$idUsuario = trim((string)($_SESSION["id_usuario"] ?? ($_GET["id_usuario"] ?? "")));
+$idUsuario = trim((string)($_GET["id_usuario"] ?? ($_SESSION["id_usuario"] ?? "")));
 if ($idUsuario === "") {
     echo json_encode([
         "status" => "error",
-        "mensaje" => "No se encontró el cliente en la sesión"
+        "mensaje" => "No se encontró el cliente"
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
