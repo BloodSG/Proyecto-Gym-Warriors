@@ -68,7 +68,6 @@ function cargarMedidas(){
         document.querySelector("#cadera-actual").textContent=ultima.cadera + " cm";
         document.querySelector("#pecho-actual").textContent=ultima.pecho + " cm";
         document.querySelector("#brazo-actual").textContent=ultima.brazo + " cm";
-
         cargarTabla(medidas);
     }).catch(error=>{
         console.error(error);
@@ -98,6 +97,7 @@ function cargarTabla(medidas){
                             <td>${medida.cadera} cm</td>
                             <td>${medida.pecho} cm</td>
                             <td>${medida.brazo} cm</td>
+<<<<<<< HEAD
                             <td>${medida.espalda ?? "Sin medida"}</td>
                             <td>${medida.abdomen ?? "Sin medida"}</td>
                             <td>${medida.pierna ?? "Sin medida"}</td>
@@ -106,6 +106,16 @@ function cargarTabla(medidas){
                             <td>${medida.imd ?? "Sin medida"}</td>
                             <td>${medida.biceral ?? "Sin medida"}</td>
                             <td>${medida.edad ?? "Sin medida"}</td>
+=======
+                            <td>${medida.espalda} cm</td>
+                            <td>${medida.abdomen} cm</td>
+                            <td>${medida.pierna} cm</td>
+                            <td>${medida.gluteo} cm</td>
+                            <td>${medida.pantorrilla} cm</td>
+                            <td>${medida.imd} cm</td>
+                            <td>${medida.biceral} cm</td>
+                            <td>${medida.edad} años</td>
+>>>>>>> c9d2e7adfcf49d5b6d41f19a4f21946c6cde3840
                         </tr>`;
     });
 }
