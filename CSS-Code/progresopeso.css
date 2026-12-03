@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #0a0e17;
+    --bg-elevated: #10151f;
+    --card: #131a28;
+    --border: #232c40;
+    --lime: #b2dc52;
+    --blue: #4d9fff;
+    --danger: #ff6b6b;
+    --text: #f2f5fa;
+    --text-dim: #8b97ad;
+
+    /* un color por ejercicio (hasta 15) */
+    --e1: #b2dc52;
+    --e2: #4d9fff;
+    --e3: #ff9f5a;
+    --e4: #b38cff;
+    --e5: #3ed6b4;
+    --e6: #ff7eb6;
+    --e7: #e8b93a;
+    --e8: #7fe0ff;
+    --e9: #8b97ad;
+    --e10: #d5dbe8;
+    --e11: #ff6b6b;
+    --e12: #6c7bff;
+    --e13: #a67c52;
+    --e14: #f0a6ff;
+    --e15: #2fbf71;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+/* barra de arriba: logo y cerrar sesion */
+.barra-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+}
+.cerrar {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    text-decoration: none;
+}
+.cerrar:hover { border-color: var(--lime); color: var(--lime); }
+
+/* contenido */
+.pagina {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+}
+h1 {
+    padding-left: 12px;
+    border-left: 3px solid var(--lime);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    line-height: 1;
+}
+.intro {
+    margin: 10px 0 24px 15px;
+    color: var(--text-dim);
+    font-size: 12px;
+}
+
+/* tarjeta de la grafica */
+.tarjeta {
+    padding: 20px 22px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.tarjeta h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+}
+.tarjeta header p {
+    margin: 4px 0 18px;
+    color: var(--text-dim);
+    font-size: 11px;
+}
+
+/* plano: escala a la izquierda y barras a la derecha */
+.plano {
+    --alto: 280px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.escala {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--alto);
+    padding-bottom: 28px;
+    color: var(--text-dim);
+    font-size: 11px;
+    text-align: right;
+    line-height: 0;
+}
+.escala span { display: block; }
+
+/* barra para desplazarse de lado cuando hay muchos ejercicios */
+.area::-webkit-scrollbar { height: 8px; }
+.area::-webkit-scrollbar-track { background: transparent; }
+.area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.area::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+/* lineas horizontales de fondo (cada 25% = 20 kg, la ultima es el 0) */
+.area {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    background:
+        linear-gradient(var(--border), var(--border)) 0 0 / 100% 1px no-repeat,
+        linear-gradient(var(--border), var(--border)) 0 25% / 100% 1px no-repeat,
+        linear-gradient(var(--border), var(--border)) 0 50% / 100% 1px no-repeat,
+        linear-gradient(var(--border), var(--border)) 0 75% / 100% 1px no-repeat,
+        linear-gradient(var(--border), var(--border)) 0 100% / 100% 1px no-repeat;
+    background-origin: content-box;
+    padding-bottom: 28px;
+}
+.mes {
+    flex: 1 0 calc(var(--n, 3) * 22px + 28px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    height: calc(var(--alto) - 28px);
+}
+.barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    padding: 0 8px;
+    justify-content: center;
+}
+.barra {
+    position: relative;
+    flex: 0 1 30px;
+    min-width: 8px;
+    height: var(--h);
+    border-radius: 5px 5px 0 0;
+    background: var(--e1);
+}
+.etq {
+    position: absolute;
+    bottom: -26px;
+    color: var(--text-dim);
+    font-size: 11px;
+}
+
+/* colores por ejercicio (barra y punto de la leyenda) */
+.e1 { background: var(--e1); }
+.e2 { background: var(--e2); }
+.e3 { background: var(--e3); }
+.e4 { background: var(--e4); }
+.e5 { background: var(--e5); }
+.e6 { background: var(--e6); }
+.e7 { background: var(--e7); }
+.e8 { background: var(--e8); }
+.e9 { background: var(--e9); }
+.e10 { background: var(--e10); }
+.e11 { background: var(--e11); }
+.e12 { background: var(--e12); }
+.e13 { background: var(--e13); }
+.e14 { background: var(--e14); }
+.e15 { background: var(--e15); }
+
+/* numero al pasar el mouse */
+.barra:hover { filter: brightness(1.15); }
+.barra:hover::after {
+    content: attr(data-peso);
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* leyenda */
+.leyenda-barras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 18px;
+    list-style: none;
+    color: var(--text-dim);
+    font-size: 12px;
+}
+.leyenda-barras li { display: flex; align-items: center; gap: 7px; }
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+/* ver como tabla */
+.ver-tabla { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 12px; }
+.ver-tabla summary {
+    width: fit-content;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    cursor: pointer;
+}
+.ver-tabla summary:hover { border-color: var(--lime); color: var(--lime); }
+.ver-tabla table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.ver-tabla th,
+.ver-tabla td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+}
+.ver-tabla th:first-child,
+.ver-tabla td:first-child { text-align: left; }
+.ver-tabla th { color: var(--text); font-weight: 600; }
+.ver-tabla td { color: var(--text-dim); }
+
+@media (max-width: 480px) {
+    .pagina { padding: 20px 16px 40px; }
+    .barra-menu { padding: 10px 16px; }
+    .tarjeta { padding: 16px 14px; }
+    .plano { --alto: 240px; }
+    .mes { flex-basis: calc(var(--n, 3) * 12px + 10px); }
+    .barras { padding: 0 3px; gap: 2px; }
+    .barra { min-width: 6px; }
+}
