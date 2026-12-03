@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis medidas | Fitness Warriors</title>
-    <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=2">
+    <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=3">
     <link rel="stylesheet" href="../CSS-Code/menuCliente.css">
 </head>
-<body>
+<body data-measure-mode="cliente">
     <div class="app-shell">
         <aside class="sidebar">
             <a class="brand" href="princi.html">
@@ -95,78 +95,63 @@
                             <h2 id="statistics-title">Estadísticas de medidas</h2>
                         </div>
                     </div>
-                    <p class="chart-preview-note">Vista previa con datos de ejemplo; no representa mediciones reales.</p>
+                    <p id="measure-chart-status" class="chart-preview-note" aria-live="polite">Cargando tus mediciones...</p>
                     <div class="statistics-summary">
-                        <article class="measure-stat"><span>Peso</span><strong>-- kg</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Grasa</span><strong>-- %</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Músculo</span><strong>-- %</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Cintura</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Cadera</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Pecho</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Brazo</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Espalda</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Abdomen</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Pierna</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Glúteo</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Pantorrilla</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>IMB</span><strong>--</strong><small>Sin registros</small></article>
-                        <article class="measure-stat"><span>Grasa visceral</span><strong>-- %</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="peso"><span>Peso</span><strong>-- kg</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="porcentaje_grasa"><span>Grasa corporal</span><strong>-- %</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="porcentaje_musculo"><span>Músculo</span><strong>-- %</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="cintura"><span>Cintura</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="cadera"><span>Cadera</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="pecho"><span>Pecho</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="brazo"><span>Brazo</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="espalda"><span>Espalda</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="abdomen"><span>Abdomen</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="pierna"><span>Pierna</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="gluteo"><span>Glúteo</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="pantorrilla"><span>Pantorrilla</span><strong>-- cm</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="imd"><span>IMD</span><strong>--</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="biceral"><span>Grasa visceral</span><strong>--</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="edad"><span>Edad</span><strong>--</strong><small>Sin registros</small></article>
                     </div>
                     <div class="chart-toolbar">
                         <div class="field">
                             <label for="measure-chart-select">Medida para graficar</label>
                             <select id="measure-chart-select">
-                                <option>Espalda</option>
-                                <option>Abdomen</option>
-                                <option>Pierna</option>
-                                <option>Glúteo</option>
-                                <option>Pantorrilla</option>
-                                <option>IMB</option>
-                                <option>Grasa visceral</option>
-                                <option>Peso</option>
-                                <option>Grasa corporal</option>
-                                <option>Músculo</option>
-                                <option>Cintura</option>
-                                <option>Cadera</option>
-                                <option>Pecho</option>
-                                <option>Brazo</option>
+                                <option value="todas">Todas las medidas (comparar evolución)</option>
+                                <option value="peso">Peso</option>
+                                <option value="porcentaje_grasa">Porcentaje de grasa</option>
+                                <option value="porcentaje_musculo">Porcentaje de músculo</option>
+                                <option value="cintura">Cintura</option>
+                                <option value="cadera">Cadera</option>
+                                <option value="pecho">Pecho</option>
+                                <option value="brazo">Brazo</option>
+                                <option value="espalda">Espalda</option>
+                                <option value="abdomen">Abdomen</option>
+                                <option value="pierna">Pierna</option>
+                                <option value="gluteo">Glúteo</option>
+                                <option value="pantorrilla">Pantorrilla</option>
+                                <option value="imd">IMD</option>
+                                <option value="biceral">Grasa visceral (biceral)</option>
+                                <option value="edad">Edad</option>
                             </select>
                         </div>
-                        <p class="measure-trend">Última medición: <strong>--</strong></p>
+                        <p class="measure-trend">Última medición: <strong id="measure-chart-last">--</strong></p>
                     </div>
                     <div class="chart-container">
-                        <svg class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Ejemplo de gráfica de evolución de una medida">
-                            <g class="chart-grid">
-                                <line x1="58" y1="35" x2="880" y2="35"></line>
-                                <line x1="58" y1="82" x2="880" y2="82"></line>
-                                <line x1="58" y1="129" x2="880" y2="129"></line>
-                                <line x1="58" y1="176" x2="880" y2="176"></line>
-                                <line x1="58" y1="223" x2="880" y2="223"></line>
-                            </g>
-                            <g class="chart-axis-labels">
-                                <text x="12" y="39">100</text>
-                                <text x="18" y="86">95</text>
-                                <text x="18" y="133">90</text>
-                                <text x="18" y="180">85</text>
-                                <text x="18" y="227">80</text>
-                                <text x="60" y="266">Jun</text>
-                                <text x="215" y="266">Jul</text>
-                                <text x="370" y="266">Ago</text>
-                                <text x="525" y="266">Sep</text>
-                                <text x="680" y="266">Oct</text>
-                                <text x="835" y="266">Nov</text>
-                            </g>
-                            <polyline class="chart-line" points="60,65 215,92 370,105 525,150 680,174 835,205"></polyline>
-                            <g class="chart-points">
-                                <circle cx="60" cy="65" r="5"></circle>
-                                <circle cx="215" cy="92" r="5"></circle>
-                                <circle cx="370" cy="105" r="5"></circle>
-                                <circle cx="525" cy="150" r="5"></circle>
-                                <circle cx="680" cy="174" r="5"></circle>
-                                <circle cx="835" cy="205" r="5"></circle>
-                            </g>
-                        </svg>
+                        <svg id="measure-chart" class="chart-preview" viewBox="0 0 900 300" role="img" aria-label="Gráfica de evolución de medidas"></svg>
                     </div>
+                    <div id="measure-chart-legend" class="chart-legend" aria-label="Leyenda de medidas"></div>
+                    <details class="ver-tabla measure-chart-table">
+                        <summary>Ver como tabla</summary>
+                        <div class="measure-chart-table-wrap">
+                            <table class="measure-data-table">
+                                <thead id="measure-chart-table-head"></thead>
+                                <tbody id="measure-chart-table-body">
+                                    <tr><td>Cargando tus mediciones...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
                 </section>
 
                 <section class="weight-progress-card card" aria-labelledby="weight-progress-title">
@@ -251,29 +236,30 @@
                         <div>
                             <p class="eyebrow">HISTORIAL</p>
                             <h2 id="history-title">Progreso registrado</h2>
+                            <p>Desliza horizontalmente para consultar todas las columnas de tus mediciones.</p>
                         </div>
                     </div>
 
                     <div class="table-responsive">
-                        <table class="measure-table">
+                        <table class="measure-table" aria-label="Historial completo de medidas corporales">
                             <thead>
                                 <tr>
-                                    <th>Fecha</th>
-                                    <th>Peso</th>
-                                    <th>Grasa</th>
-                                    <th>Músculo</th>
-                                    <th>Cintura</th>
-                                    <th>Cadera</th>
-                                    <th>Pecho</th>
-                                    <th>Brazo</th>
-                                    <th>Espalda</th>
-                                    <th>Abdomen</th>
-                                    <th>Pierna</th>
-                                    <th>Glúteo</th>
-                                    <th>Pantorrilla</th>
-                                    <th>IMB</th>
-                                    <th>Grasa visceral (%)</th>
-                                    <th>Edad</th>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Peso (kg)</th>
+                                    <th scope="col">Grasa corporal (%)</th>
+                                    <th scope="col">Músculo (%)</th>
+                                    <th scope="col">Cintura (cm)</th>
+                                    <th scope="col">Cadera (cm)</th>
+                                    <th scope="col">Pecho (cm)</th>
+                                    <th scope="col">Brazo (cm)</th>
+                                    <th scope="col">Espalda (cm)</th>
+                                    <th scope="col">Abdomen (cm)</th>
+                                    <th scope="col">Pierna (cm)</th>
+                                    <th scope="col">Glúteo (cm)</th>
+                                    <th scope="col">Pantorrilla (cm)</th>
+                                    <th scope="col">IMD</th>
+                                    <th scope="col">Grasa visceral</th>
+                                    <th scope="col">Edad</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -285,5 +271,6 @@
     </div>
 
     <script src="../SCRIPT-Code/mismedidas_cliente.js"></script>
+    <script src="../SCRIPT-Code/estadisticasMedidas.js"></script>
 </body>
 </html>

@@ -4,6 +4,8 @@ const leyendaGraficaMedidas = document.querySelector("#measure-chart-legend");
 const encabezadoTablaMedidas = document.querySelector("#measure-chart-table-head");
 const cuerpoTablaMedidas = document.querySelector("#measure-chart-table-body");
 const selectorMedida = document.querySelector("#measure-chart-select");
+const ultimaMedidaCliente = document.querySelector("#measure-chart-last");
+const esVistaCliente = document.body.dataset.measureMode === "cliente";
 
 let clienteDeGrafica = null;
 let solicitudGrafica = 0;
@@ -167,9 +169,15 @@ function dibujarGrafica(series, compararTodas) {
     graficaMedidas.replaceChildren();
     leyendaGraficaMedidas.replaceChildren();
     dibujarTablaMedidas(series);
+    if (ultimaMedidaCliente) {
+        ultimaMedidaCliente.textContent = compararTodas ? "Comparación de todas" : "--";
+    }
 
     const seriesValidas = prepararSeries(series, compararTodas);
     if (seriesValidas.length === 0) {
+        if (ultimaMedidaCliente) {
+            ultimaMedidaCliente.textContent = "--";
+        }
         estadoGraficaMedidas.textContent = "No hay mediciones válidas para graficar.";
         graficaMedidas.setAttribute("aria-label", "Sin datos para mostrar");
         return;
@@ -305,6 +313,10 @@ function dibujarGrafica(series, compararTodas) {
     estadoGraficaMedidas.textContent = compararTodas
         ? `${coordenadasSeries.length} medidas graficadas como índice relativo (primer valor = 100). Pasa el cursor por los puntos para ver el valor original.`
         : `${totalPuntos} medición${totalPuntos === 1 ? "" : "es"} de ${coordenadasSeries[0].nombre}.`;
+    if (ultimaMedidaCliente && !compararTodas) {
+        const ultimoPunto = coordenadasSeries[0].puntos[coordenadasSeries[0].puntos.length - 1];
+        ultimaMedidaCliente.textContent = `${formatoValor(ultimoPunto.valorOriginal)} — ${formatoFecha(ultimoPunto.fecha)}`;
+    }
 }
 
 async function cargarGraficaMedidas() {
@@ -312,22 +324,30 @@ async function cargarGraficaMedidas() {
     graficaMedidas.replaceChildren();
     leyendaGraficaMedidas.replaceChildren();
 
-    if (!clienteDeGrafica) {
+    if (!esVistaCliente && !clienteDeGrafica) {
         estadoGraficaMedidas.textContent = "Selecciona un cliente para ver su evolución.";
         graficaMedidas.setAttribute("aria-label", "Gráfica de evolución de medidas");
         mostrarMensajeTabla("Selecciona un cliente para consultar sus medidas.");
+        if (ultimaMedidaCliente) {
+            ultimaMedidaCliente.textContent = "--";
+        }
         return;
     }
 
     const medida = selectorMedida.value;
     estadoGraficaMedidas.textContent = "Cargando mediciones...";
     mostrarMensajeTabla("Cargando mediciones...");
+    if (ultimaMedidaCliente) {
+        ultimaMedidaCliente.textContent = "--";
+    }
 
     try {
-        const parametros = new URLSearchParams({
-            id_usuario: clienteDeGrafica,
-            medida: medida
-        });
+        const parametros = new URLSearchParams({ medida: medida });
+        if (esVistaCliente) {
+            parametros.set("modo", "cliente");
+        } else {
+            parametros.set("id_usuario", clienteDeGrafica);
+        }
         const respuesta = await fetch(`../PHP-Code/estadisticasMedidas.php?${parametros.toString()}`);
         const resultado = await respuesta.json();
 
@@ -346,6 +366,9 @@ async function cargarGraficaMedidas() {
         estadoGraficaMedidas.textContent = error.message;
         graficaMedidas.setAttribute("aria-label", "No se pudo cargar la gráfica");
         mostrarMensajeTabla("No se pudieron cargar las mediciones.");
+        if (ultimaMedidaCliente) {
+            ultimaMedidaCliente.textContent = "--";
+        }
     }
 }
 
@@ -355,3 +378,7 @@ document.addEventListener("medidas:cliente", evento => {
 });
 
 selectorMedida.addEventListener("change", cargarGraficaMedidas);
+
+if (esVistaCliente) {
+    cargarGraficaMedidas();
+}

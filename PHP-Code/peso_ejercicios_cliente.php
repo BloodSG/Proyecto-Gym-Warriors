@@ -1,18 +1,22 @@
 <?php
-require_once("libreria.php");
-date_default_timezone_set('America/Mexico_City');
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 ini_set('display_errors', '0');
+require_once("libreria.php");
 
-$idUsuario = trim((string)($_SESSION["id_usuario"] ?? ($_GET["id_usuario"] ?? "")));
-if ($idUsuario === "") {
+if (empty($_SESSION["logueado"])
+    || ($_SESSION["tipo_usuario"] ?? "") !== "Cliente"
+    || empty($_SESSION["id_usuario"])) {
+    http_response_code(401);
     echo json_encode([
         "status" => "error",
-        "mensaje" => "No se encontró el cliente en la sesión"
+        "mensaje" => "Debes iniciar sesión como cliente para consultar tus medidas."
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+$idUsuario = trim((string)$_SESSION["id_usuario"]);
+date_default_timezone_set('America/Mexico_City');
 
 function soloFechaSinHora(string $fechaTexto): string
 {

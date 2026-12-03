@@ -175,7 +175,7 @@ a { color: inherit; text-decoration: none; }
 .table-responsive { width: 100%; overflow-x: auto; }
 .measure-table {
     width: 100%;
-    min-width: 1280px;
+    min-width: 1420px;
     border-collapse: collapse;
     font-size: 10px;
 }
@@ -191,8 +191,11 @@ a { color: inherit; text-decoration: none; }
     border-bottom: 1px solid var(--border);
     color: var(--text-dim);
 }
+.measure-table tbody tr:hover { background: rgba(16, 21, 31, .65); }
 
 .statistics-card { padding: 20px; }
+.statistics-card .chart-container { height: auto; }
+.statistics-card .chart-preview { height: auto; }
 .statistics-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -238,6 +241,61 @@ a { color: inherit; text-decoration: none; }
 .chart-axis-labels { fill: var(--text-dim); font: 12px Inter, Arial, sans-serif; }
 .chart-line { fill: none; stroke: var(--blue); stroke-width: 3; }
 .chart-points circle { fill: var(--blue); }
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 8px;
+}
+.chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+    font-size: 10px;
+}
+.chart-legend-color { width: 9px; height: 9px; border-radius: 50%; }
+.statistics-card .ver-tabla {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+.statistics-card .ver-tabla summary {
+    width: fit-content;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    cursor: pointer;
+}
+.statistics-card .ver-tabla summary:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+.measure-chart-table-wrap { width: 100%; margin-top: 12px; overflow-x: auto; }
+.measure-data-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+.measure-data-table th,
+.measure-data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    white-space: nowrap;
+}
+.measure-data-table th:first-child,
+.measure-data-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--card);
+    text-align: left;
+}
+.measure-data-table th { color: var(--text); font-weight: 600; }
+.measure-data-table td { color: var(--text-dim); }
 
 @media (max-width: 760px) {
     .sidebar { width: 67px; padding: 12px 8px; }

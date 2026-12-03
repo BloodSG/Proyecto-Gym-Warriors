@@ -1,12 +1,13 @@
 <?php
 session_start();
-
+header('Content-Type: application/json; charset=utf-8');
 require_once "libreria.php";
 
-header('Content-Type: application/json');
-
 try{
-    if(!isset($_SESSION["id_usuario"])){
+    if(empty($_SESSION["logueado"])
+        || ($_SESSION["tipo_usuario"] ?? "") !== "Cliente"
+        || empty($_SESSION["id_usuario"])){
+        http_response_code(401);
         echo json_encode([
             "estado"=>false,
             "mensaje"=>"Sesión no válida"
@@ -28,10 +29,18 @@ try{
                 cintura,
                 cadera,
                 pecho,
-                brazo
+                brazo,
+                espalda,
+                abdomen,
+                pierna,
+                gluteo,
+                pantorrilla,
+                imd,
+                biceral,
+                edad
             from medida_corporal
             where id_usuario=?
-            order by fecha_registro desc";
+            order by fecha_registro desc, id_medida desc";
 
     $resultado=$conexion->prepare($consulta);
     $resultado->execute([$id_usuario]);

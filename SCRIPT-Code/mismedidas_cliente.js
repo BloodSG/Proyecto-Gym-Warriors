@@ -2,6 +2,40 @@ document.addEventListener("DOMContentLoaded", function(){
     cargarMedidas();
 });
 
+const unidadesMedidas = {
+    peso: "kg",
+    porcentaje_grasa: "%",
+    porcentaje_musculo: "%",
+    cintura: "cm",
+    cadera: "cm",
+    pecho: "cm",
+    brazo: "cm",
+    espalda: "cm",
+    abdomen: "cm",
+    pierna: "cm",
+    gluteo: "cm",
+    pantorrilla: "cm",
+    imd: "",
+    biceral: "",
+    edad: ""
+};
+
+function mostrarEstadisticasResumen(ultimaMedida){
+    document.querySelectorAll("[data-measure-stat]").forEach(tarjeta=>{
+        const campo=tarjeta.dataset.measureStat;
+        const valor=Number(ultimaMedida[campo]);
+        const unidad=unidadesMedidas[campo] || "";
+        const valorFormateado=Number.isFinite(valor) && valor > 0
+            ? Number(valor).toLocaleString("es-MX", {maximumFractionDigits: 2})
+            : "--";
+
+        tarjeta.querySelector("strong").textContent=unidad
+            ? `${valorFormateado} ${unidad}`
+            : valorFormateado;
+        tarjeta.querySelector("small").textContent="Último registro";
+    });
+}
+
 function cargarMedidas(){
     fetch("../PHP-Code/mismedidas_cliente.php")
     .then(respuesta=>respuesta.json())
@@ -19,6 +53,7 @@ function cargarMedidas(){
 
         // La primera medida es la más reciente
         let ultima=medidas[0];
+        mostrarEstadisticasResumen(ultima);
 
         // Tarjetas superiores
         document.querySelector("#peso-actual").textContent=ultima.peso + " kg";
@@ -63,6 +98,14 @@ function cargarTabla(medidas){
                             <td>${medida.cadera} cm</td>
                             <td>${medida.pecho} cm</td>
                             <td>${medida.brazo} cm</td>
+                            <td>${medida.espalda ?? "Sin medida"}</td>
+                            <td>${medida.abdomen ?? "Sin medida"}</td>
+                            <td>${medida.pierna ?? "Sin medida"}</td>
+                            <td>${medida.gluteo ?? "Sin medida"}</td>
+                            <td>${medida.pantorrilla ?? "Sin medida"}</td>
+                            <td>${medida.imd ?? "Sin medida"}</td>
+                            <td>${medida.biceral ?? "Sin medida"}</td>
+                            <td>${medida.edad ?? "Sin medida"}</td>
                         </tr>`;
     });
 }
@@ -79,10 +122,18 @@ function mostrarSinRegistros(){
     document.querySelector("#cadera-actual").textContent="-- cm";
     document.querySelector("#pecho-actual").textContent="-- cm";
     document.querySelector("#brazo-actual").textContent="-- cm";
+    document.querySelectorAll("[data-measure-stat] strong").forEach(valor=>{
+        const tarjeta=valor.closest("[data-measure-stat]");
+        const unidad=unidadesMedidas[tarjeta.dataset.measureStat] || "";
+        valor.textContent=unidad ? `-- ${unidad}` : "--";
+    });
+    document.querySelectorAll("[data-measure-stat] small").forEach(estado=>{
+        estado.textContent="Sin registros";
+    });
 
     document.querySelector(".measure-table tbody").innerHTML=`
                                                             <tr>
-                                                                <td colspan="8">
+                                                                <td colspan="16">
                                                                     No tienes mediciones registradas.
                                                                 </td>
                                                             </tr>`;

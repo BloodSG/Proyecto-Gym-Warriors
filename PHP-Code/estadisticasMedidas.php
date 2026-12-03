@@ -1,4 +1,5 @@
 <?php
+session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 require_once 'libreria.php';
@@ -13,19 +14,11 @@ function responderError(int $codigo, string $mensaje): void
     exit;
 }
 
-if (!isset($_GET["id_usuario"], $_GET["medida"])
-    || !is_string($_GET["id_usuario"])
-    || !is_string($_GET["medida"])) {
-    responderError(400, "Se requiere un cliente y una medida.");
+if (!isset($_GET["medida"]) || !is_string($_GET["medida"])) {
+    responderError(400, "Se requiere una medida.");
 }
 
-$idUsuario = trim($_GET["id_usuario"]);
 $medida = trim($_GET["medida"]);
-
-if ($idUsuario === "" || $medida === "") {
-    responderError(400, "Se requiere un cliente y una medida.");
-}
-
 $campos = [
     "peso" => ["nombre" => "Peso", "columnas" => ["peso"]],
     "porcentaje_grasa" => ["nombre" => "Porcentaje de grasa", "columnas" => ["porcentaje_grasa"]],
@@ -40,7 +33,7 @@ $campos = [
     "gluteo" => ["nombre" => "Glúteo", "columnas" => ["gluteo"]],
     "pantorrilla" => ["nombre" => "Pantorrilla", "columnas" => ["pantorrilla"]],
     "imd" => ["nombre" => "IMD", "columnas" => ["imd", "imb", "imc"]],
-    "bceral" => ["nombre" => "Grasa visceral (bceral)", "columnas" => ["bceral", "grasa_visceral", "grasa_bisceral", "visceral"]],
+    "biceral" => ["nombre" => "Grasa visceral (biceral)", "columnas" => ["biceral", "bceral", "grasa_visceral", "grasa_bisceral", "visceral"]],
     "edad" => ["nombre" => "Edad", "columnas" => ["edad"]]
 ];
 
@@ -48,8 +41,42 @@ if ($medida !== "todas" && !isset($campos[$medida])) {
     responderError(400, "La medida solicitada no es válida.");
 }
 
+$modoCliente = isset($_GET["modo"]) && $_GET["modo"] === "cliente";
+if ($modoCliente) {
+    if (empty($_SESSION["logueado"])
+        || ($_SESSION["tipo_usuario"] ?? "") !== "Cliente"
+        || empty($_SESSION["id_usuario"])) {
+        responderError(401, "Debes iniciar sesión como cliente para consultar tus medidas.");
+    }
+    $idUsuario = trim((string)$_SESSION["id_usuario"]);
+} else {
+    if (empty($_SESSION["logueado"])
+        || empty($_SESSION["id_empleado"])
+        || !isset($_GET["id_usuario"])
+        || !is_string($_GET["id_usuario"])
+        || trim($_GET["id_usuario"]) === "") {
+        responderError(401, "Debes iniciar sesión para consultar las medidas.");
+    }
+    $idUsuario = trim($_GET["id_usuario"]);
+}
+
 try {
     $conexion = conectaDB();
+    if (!$modoCliente) {
+        $consultaPermisos = $conexion->prepare(
+            "SELECT 1
+             FROM empleados AS e
+             INNER JOIN rol AS r ON e.id_rol = r.id_rol
+             WHERE e.id_empleado = ?
+               AND r.nombre_rol IN ('Manager', 'Recepcionista')
+             LIMIT 1"
+        );
+        $consultaPermisos->execute([$_SESSION["id_empleado"]]);
+        if (!$consultaPermisos->fetchColumn()) {
+            responderError(403, "No tienes permisos para consultar medidas de clientes.");
+        }
+    }
+
     $consulta = $conexion->prepare(
         "SELECT * FROM medida_corporal
          WHERE id_usuario = ?
