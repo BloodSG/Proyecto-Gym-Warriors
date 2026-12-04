@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis medidas | Fitness Warriors</title>
-    <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=3">
+    <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=4">
     <link rel="stylesheet" href="../CSS-Code/menuCliente.css">
 </head>
 
@@ -163,6 +163,14 @@
                         <h2 id="weight-progress-title">Comparación mensual de peso</h2>
                         <p>Peso levantado por ejercicio en cada mes (kg).</p>
                     </header>
+                    <div class="chart-toolbar weight-chart-toolbar">
+                        <div class="field">
+                            <label for="exercise-chart-select">Ejercicio para graficar</label>
+                            <select id="exercise-chart-select" disabled>
+                                <option value="todas">Todos los ejercicios</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="plano" style="--n:3">
                         <div class="escala">
                             <span>80</span><span>60</span><span>40</span><span>20</span><span>0</span>

@@ -2,6 +2,91 @@ document.addEventListener("DOMContentLoaded", function(){
     cargarMedidas();
 });
 
+const selectorEjercicioGraficaCliente=document.querySelector("#exercise-chart-select");
+
+function actualizarOpcionesEjercicioGraficaCliente(ejercicios) {
+    if (!selectorEjercicioGraficaCliente) {
+        return;
+    }
+
+    const ejercicioActual = selectorEjercicioGraficaCliente.value;
+    selectorEjercicioGraficaCliente.replaceChildren();
+
+    const opcionTodas = document.createElement("option");
+    opcionTodas.value = "todas";
+    opcionTodas.textContent = "Todos los ejercicios";
+    selectorEjercicioGraficaCliente.appendChild(opcionTodas);
+
+    ejercicios.forEach(ejercicio => {
+        const opcion = document.createElement("option");
+        opcion.value = ejercicio;
+        opcion.textContent = ejercicio;
+        selectorEjercicioGraficaCliente.appendChild(opcion);
+    });
+
+    selectorEjercicioGraficaCliente.disabled = ejercicios.length === 0;
+    selectorEjercicioGraficaCliente.value = ejercicios.includes(ejercicioActual)
+        ? ejercicioActual
+        : "todas";
+}
+
+function aplicarFiltroEjercicioGraficaCliente() {
+    const tarjetaPeso = document.querySelector(".weight-progress-card");
+    if (!tarjetaPeso || !selectorEjercicioGraficaCliente) {
+        return;
+    }
+
+    const ejercicioSeleccionado = selectorEjercicioGraficaCliente.value;
+    const barras = [...tarjetaPeso.querySelectorAll(".plano .barra")];
+    const barrasVisibles = barras.filter(barra =>
+        ejercicioSeleccionado === "todas" ||
+        barra.dataset.ejercicio === ejercicioSeleccionado
+    );
+    const pesoMaximo = barrasVisibles.reduce((maximo, barra) =>
+        Math.max(maximo, Number.parseFloat(barra.dataset.peso) || 0), 0
+    );
+    const techoEscala = pesoMaximo > 80
+        ? Math.ceil(pesoMaximo / 20) * 20
+        : 80;
+    const etiquetasEscala = tarjetaPeso.querySelectorAll(".plano .escala span");
+
+    if (etiquetasEscala.length === 5) {
+        const paso = techoEscala / 4;
+        etiquetasEscala.forEach((etiqueta, indice) => {
+            etiqueta.textContent = String(Math.round(techoEscala - paso * indice));
+        });
+    }
+
+    barras.forEach(barra => {
+        const visible = ejercicioSeleccionado === "todas" ||
+            barra.dataset.ejercicio === ejercicioSeleccionado;
+        const peso = Number.parseFloat(barra.dataset.peso) || 0;
+        const altura = Math.min(100, Math.max(2, (peso / techoEscala) * 100));
+        barra.style.display = visible ? "" : "none";
+        barra.style.setProperty("--h", altura.toFixed(1) + "%");
+    });
+
+    tarjetaPeso.querySelectorAll(".leyenda-barras li").forEach(item => {
+        item.style.display = ejercicioSeleccionado === "todas" ||
+            item.dataset.ejercicio === ejercicioSeleccionado
+            ? ""
+            : "none";
+    });
+
+    tarjetaPeso.querySelectorAll(".plano .mes").forEach(mes => {
+        const barrasDelDia = [...mes.querySelectorAll(".barra")];
+        const visiblesDelDia = barrasDelDia.filter(barra =>
+            ejercicioSeleccionado === "todas" ||
+            barra.dataset.ejercicio === ejercicioSeleccionado
+        ).length;
+        mes.style.setProperty("--n", String(Math.max(1, visiblesDelDia)));
+    });
+}
+
+if (selectorEjercicioGraficaCliente) {
+    selectorEjercicioGraficaCliente.addEventListener("change", aplicarFiltroEjercicioGraficaCliente);
+}
+
 const unidadesMedidas = {
     peso: "kg",
     porcentaje_grasa: "%",
@@ -193,6 +278,7 @@ async function cargarGraficaYTablaEjercicios()
 
         if (!data || data["status"] !== "success" || !Array.isArray(data["fechas"]) || data["fechas"].length === 0)
         {
+            actualizarOpcionesEjercicioGraficaCliente([]);
             if (areaBarras)
             {
                 areaBarras.replaceChildren();
@@ -229,6 +315,7 @@ async function cargarGraficaYTablaEjercicios()
         {
             ejercicios = data["ejercicios"];
         }
+        actualizarOpcionesEjercicioGraficaCliente(ejercicios);
         const fechas = data["fechas"];
 
         let maxPeso = 0;
@@ -276,6 +363,7 @@ async function cargarGraficaYTablaEjercicios()
                 const punto = document.createElement("i");
                 punto.className = "punto";
                 punto.style.backgroundColor = colorEjercicio;
+                li.dataset.ejercicio = nombreEjercicio;
 
                 li.appendChild(punto);
                 li.appendChild(document.createTextNode(nombreEjercicio));
@@ -369,6 +457,7 @@ async function cargarGraficaYTablaEjercicios()
                     barra.style.backgroundColor = colorEjercicio;
                     barra.style.setProperty("--h", alturaPct.toFixed(1) + "%");
                     barra.dataset.peso = pesoVal + " kg";
+                    barra.dataset.ejercicio = nombreEjercicio;
                     const etiquetaFecha = filaFecha["fecha_completa"] || filaFecha["etiqueta"];
                     barra.title = nombreEjercicio + " (" + etiquetaFecha + "): " + pesoVal + " kg";
 
@@ -391,10 +480,13 @@ async function cargarGraficaYTablaEjercicios()
                 areaBarras.appendChild(colFecha);
             }
         }
+
+        aplicarFiltroEjercicioGraficaCliente();
     }
     catch (err)
     {
         console.error("Error al cargar gráfica por fecha:", err);
+        actualizarOpcionesEjercicioGraficaCliente([]);
     }
 }
 

@@ -136,7 +136,8 @@ a { color: inherit; text-decoration: none; }
 .summary-card small { font-size: 9px; }
 
 .body-card, .history-card { padding: 20px; }
-.body-card { margin-bottom: 14px; }
+.summary-grid,
+.body-card { display: none; }
 .section-heading {
     display: flex;
     align-items: center;
@@ -333,6 +334,11 @@ a { color: inherit; text-decoration: none; }
     margin: 4px 0 18px;
     color: var(--text-dim);
     font-size: 11px;
+}
+.weight-progress-card .weight-chart-toolbar { margin-bottom: 14px; }
+.weight-progress-card .weight-chart-toolbar select:disabled {
+    cursor: not-allowed;
+    opacity: .65;
 }
 .weight-progress-card .plano {
     --alto: 280px;
