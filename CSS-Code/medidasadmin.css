@@ -142,12 +142,70 @@ button, input { font: inherit; }
     font-size: 21px;
 }
 
-.client-selector { margin-bottom: 14px; padding: 18px; }
+.client-selector {
+    margin-bottom: 14px;
+    padding: 20px;
+    border-color: rgba(77, 159, 255, .2);
+    background: linear-gradient(135deg, rgba(77, 159, 255, .055), transparent 58%), var(--card);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+}
+.client-selector .section-heading { margin-bottom: 18px; }
+.client-selector .section-heading h2 { font-size: 23px; }
 .search-form {
     display: grid;
-    grid-template-columns: minmax(220px, 1fr) auto;
+    grid-template-columns: minmax(220px, 1fr) 150px;
     align-items: end;
-    gap: 10px;
+    gap: 12px;
+}
+.field-search { position: relative; }
+.field-search::before {
+    position: absolute;
+    top: 31px;
+    left: 14px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--text-dim);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.field-search::after {
+    position: absolute;
+    top: 41px;
+    left: 25px;
+    width: 6px;
+    border-top: 1.5px solid var(--text-dim);
+    content: "";
+    transform: rotate(45deg);
+    transform-origin: left center;
+    pointer-events: none;
+}
+.search-form .field-search input {
+    height: 46px;
+    padding: 0 12px 0 38px;
+    border-radius: 8px;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.search-form .field-search input:hover { border-color: #3a4963; }
+.search-form .field-search input:focus {
+    border-color: var(--blue);
+    background: #121b2a;
+    box-shadow: 0 0 0 3px rgba(77, 159, 255, .13);
+}
+.search-form > .secondary-button {
+    min-height: 46px;
+    border: 1px solid rgba(178, 220, 82, .42);
+    border-radius: 8px;
+    background: rgba(178, 220, 82, .12);
+    color: var(--lime);
+    font-size: 11px;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.search-form > .secondary-button:hover {
+    transform: translateY(-1px);
+    border-color: var(--lime);
+    background: rgba(178, 220, 82, .2);
+    color: var(--text);
 }
 .field label {
     display: block;
@@ -173,12 +231,32 @@ button, input { font: inherit; }
     box-shadow: 0 0 0 2px rgba(77, 159, 255, .12);
 }
 .selected-client {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
+    grid-column: 1 / -1;
+    display: block;
+    margin-top: 2px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(10, 14, 23, .62);
+    color: var(--text-dim);
+    font-size: 11px;
+    line-height: 1.6;
+}
+.selected-client[hidden] { display: none; }
+.selected-client strong { color: var(--text); }
+.selected-client .cliente-opcion {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.selected-client .cliente-opcion:hover {
+    border-color: rgba(77, 159, 255, .24);
+    background: rgba(77, 159, 255, .1);
+    color: var(--text);
 }
 .client-avatar {
     display: grid;
@@ -233,26 +311,62 @@ button, input { font: inherit; }
 .secondary-button:hover { background: var(--bg-elevated); color: var(--text); }
 
 .table-responsive { width: 100%; overflow-x: auto; }
+.history-card .table-responsive {
+    max-height: 440px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(10, 14, 23, .32);
+    scrollbar-color: #3a4963 transparent;
+    scrollbar-width: thin;
+}
+.history-card .table-responsive::-webkit-scrollbar { width: 8px; height: 8px; }
+.history-card .table-responsive::-webkit-scrollbar-track { background: transparent; }
+.history-card .table-responsive::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: #3a4963;
+    background-clip: padding-box;
+}
+.history-card .table-responsive::-webkit-scrollbar-thumb:hover { background-color: var(--blue); }
 .measure-table {
     width: 100%;
     min-width: 1420px;
     border-collapse: collapse;
-    font-size: 10px;
+    font-size: 11px;
 }
 .measure-table th {
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 9px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px 10px;
+    border-bottom: 1px solid #34415a;
+    background: #182133;
+    color: #b7c2d5;
+    font-size: 10px;
+    font-weight: 600;
     text-align: left;
+    white-space: nowrap;
 }
 .measure-table td {
-    padding: 12px 8px;
+    padding: 12px 10px;
     border-bottom: 1px solid var(--border);
     color: var(--text-dim);
+    white-space: nowrap;
 }
 .measure-table td strong { color: var(--text); }
-.measure-table tbody tr:hover { background: rgba(16, 21, 31, .65); }
+.measure-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .018); }
+.measure-table tbody tr:hover { background: rgba(77, 159, 255, .08); }
+.measure-table th:first-child,
+.measure-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 110px;
+}
+.measure-table th:first-child { background: #182133; }
+.measure-table td:first-child { background: var(--card); }
+.measure-table tbody tr:nth-child(even) td:first-child { background: #151d2b; }
+.measure-table tbody tr:hover td:first-child { background: #19263a; }
 .edit-button {
     padding: 7px 9px;
     border: 1px solid var(--blue);
@@ -523,21 +637,70 @@ button, input { font: inherit; }
     border-color: var(--lime);
     color: var(--lime);
 }
-.weight-progress-card .ver-tabla table {
+.weight-progress-card .weight-table-wrap {
     width: 100%;
+    max-width: 100%;
     margin-top: 12px;
-    border-collapse: collapse;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(10, 14, 23, .32);
+    scrollbar-color: #3a4963 transparent;
+    scrollbar-width: thin;
+}
+.weight-progress-card .weight-table-wrap::-webkit-scrollbar { height: 8px; }
+.weight-progress-card .weight-table-wrap::-webkit-scrollbar-track { background: transparent; }
+.weight-progress-card .weight-table-wrap::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: #3a4963;
+    background-clip: padding-box;
+}
+.weight-progress-card .weight-table-wrap::-webkit-scrollbar-thumb:hover { background-color: var(--blue); }
+.weight-progress-card .ver-tabla table {
+    width: max-content;
+    min-width: 100%;
+    margin-top: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
     font-size: 12px;
 }
+.weight-progress-card .weight-table-wrap table { margin-top: 0; }
 .weight-progress-card .ver-tabla th, .weight-progress-card .ver-tabla td {
-    padding: 9px 10px;
+    width: 150px;
+    min-width: 130px;
+    max-width: 155px;
+    padding: 11px 13px;
     border-bottom: 1px solid var(--border);
-    text-align: right;
+    line-height: 1.35;
+    text-align: center;
+    vertical-align: middle;
+    white-space: normal;
 }
 .weight-progress-card .ver-tabla th:first-child,
-.weight-progress-card .ver-tabla td:first-child { text-align: left; }
-.weight-progress-card .ver-tabla th { color: var(--text); font-weight: 600; }
+.weight-progress-card .ver-tabla td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    text-align: left;
+}
+.weight-progress-card .ver-tabla th {
+    background: #182133;
+    color: #b7c2d5;
+    font-size: 11px;
+    font-weight: 600;
+}
+.weight-progress-card .ver-tabla th:first-child { z-index: 2; }
 .weight-progress-card .ver-tabla td { color: var(--text-dim); }
+.weight-progress-card .ver-tabla td:first-child { background: var(--card); }
+.weight-progress-card .ver-tabla tbody tr:nth-child(even) { background: rgba(255, 255, 255, .018); }
+.weight-progress-card .ver-tabla tbody tr:nth-child(even) td:first-child { background: #151d2b; }
+.weight-progress-card .ver-tabla tbody tr:hover { background: rgba(77, 159, 255, .07); }
+.weight-progress-card .ver-tabla tbody tr:hover td:first-child { background: #19263a; }
 
 @media (max-width: 480px) {
     .weight-progress-card { padding: 16px 14px; }
