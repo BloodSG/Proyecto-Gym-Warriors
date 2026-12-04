@@ -181,7 +181,7 @@ a {
     padding: 18px 21px;
     border: 1px solid #1467a3;
     border-radius: 11px;
-    background: linear-gradient(90deg, #081e36 0%, #071629 52%, rgba(6, 22, 39, .92)), url('WhatsApp Image 2026-09-17 at 09.34.33.jpeg') center/cover;
+    background: linear-gradient(90deg, #081e36 0%, #071629 52%, rgba(6, 22, 39, .92)), url('../Recursos/Img_sis/WhatsApp Image 2026-09-17 at 09.34.33.jpeg') center/cover;
 }
 
 .intro-banner>* {
@@ -240,7 +240,7 @@ a {
     position: absolute !important;
     inset: 0 0 0 auto;
     width: 45%;
-    background: linear-gradient(90deg, #08192a 0%, transparent 70%), url('WhatsApp Image 2026-09-17 at 09.34.33.jpeg') center/cover;
+    background: linear-gradient(90deg, #08192a 0%, transparent 70%), url('../Recursos/Img_sis/WhatsApp Image 2026-09-17 at 09.34.33.jpeg') center/cover;
     opacity: .55;
 }
 

@@ -3,7 +3,7 @@ body{
     padding: 20px;
     min-height: 100vh;
     margin: 0;
-    background-image: url('../Recursos/fondo.jpeg');
+    background-image: url('../Recursos/Img_sis/fondo.jpeg');
 }
 .contendor-banner{
     width: 100%;
