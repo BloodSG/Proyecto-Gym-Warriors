@@ -110,10 +110,11 @@ if (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'semana
 }
 elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'lista')
 {
-    if(isset($_GET["id"]))
+    if(isset($_GET["id"]) && isset($_GET["dia"]))
     {
         $id_rutina=$_GET["id"];
-        //Consulta ejercicios unicamente de la rutina del usuario actual
+        $dia=mb_strtolower(trim($_GET["dia"]), 'UTF-8');
+
         $query="SELECT d.id_detalle_rutina AS id_ejercicio,
                         d.nombre_ejercicio,
                         d.series,
@@ -127,13 +128,14 @@ elseif (($_GET['action'] ?? '') === 'cargar' && ($_GET['comando'] ?? '') === 'li
                 INNER JOIN asignacion_rutinas AS a
                 ON a.id_rutina=d.id_rutina
                 WHERE d.id_rutina=? 
+                AND LOWER(d.dia_semana)=?
                 AND a.id_usuario=?
                 AND LOWER(a.estatus)='activa'
                 AND DATE(a.fecha_inicio)<=CURDATE()
-                AND (a.fecha_fin IS NULL OR DATE(a.fecha_fin)>=CURDATE())";
+                AND (a.fecha_fin IS NULL OR DATE(a.fecha_fin)>=CURDATE())
+                ORDER BY d.orden ASC";
         $Puente=$conexion->prepare($query);
-        //Envia el ID de la rutina y el usuario como parámetros :v
-        $Puente->execute([$id_rutina, $_SESSION['id_usuario']]);
+        $Puente->execute([$id_rutina, $dia, $_SESSION['id_usuario']]);
         $data=$Puente->fetchAll(PDO::FETCH_ASSOC);
 
         if(empty($data))

@@ -180,9 +180,9 @@ export async function cargaRutinaDia(dia)
     return rutina_nombre.json();
 }
 
-export async function cargaListaEjercicios(id_rutina) 
+export async function cargaListaEjercicios(id_rutina, dia) 
 {   
-    const url=`${consultaRutina}?action=cargar&comando=lista&id=${encodeURIComponent(id_rutina)}`;
+    const url=`${consultaRutina}?action=cargar&comando=lista&id=${encodeURIComponent(id_rutina)}&dia=${encodeURIComponent(dia)}`;
     const lista=await fetch(url);
     //Verifica si la sesión del usuario no esta iniciada
     if (lista.status === 401) {

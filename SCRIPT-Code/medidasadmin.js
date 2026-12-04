@@ -293,152 +293,282 @@ formularioMedidas.addEventListener("reset", function(){
     document.querySelector(".primary-button").textContent="Guardar medición";
 });
 
-function mostrarEstadoProgresoEjercicios(areaBarras, mensaje) {
-    if (!areaBarras) return;
+function mostrarEstadoProgresoEjercicios(areaBarras, mensaje)
+{
+    if (!areaBarras)
+    {
+        return;
+    }
     const estado = document.createElement("p");
     estado.className = "chart-empty-state";
     estado.textContent = mensaje;
     areaBarras.replaceChildren(estado);
 }
 
-async function cargarProgresoEjerciciosAdmin(idUsuario) {
-    const tarjetaPeso = document.querySelector(".weight-progress-card");
-    if (!tarjetaPeso) return;
+function obtenerColorEjercicio(indice)
+{
+    const tono = (80 + (indice * 137)) % 360;
+    let saturacion = 78;
+    let luminosidad = 62;
 
-    const plano = tarjetaPeso.querySelector(".plano");
+    if (indice % 2 !== 0)
+    {
+        luminosidad = 68;
+    }
+    if (indice % 3 === 0)
+    {
+        saturacion = 72;
+    }
+
+    return "hsl(" + tono + ", " + saturacion + "%, " + luminosidad + "%)";
+}
+
+async function cargarProgresoEjerciciosAdmin(idUsuario)
+{
+    const tarjetaPeso = document.querySelector(".weight-progress-card");
+    if (!tarjetaPeso)
+    {
+        return;
+    }
+
     const areaBarras = tarjetaPeso.querySelector(".plano .area");
     const escalaLabels = tarjetaPeso.querySelectorAll(".plano .escala span");
     const leyenda = tarjetaPeso.querySelector(".leyenda-barras");
     const tablaHeadRow = tarjetaPeso.querySelector(".ver-tabla thead tr");
     const cuerpoTabla = tarjetaPeso.querySelector(".ver-tabla tbody");
 
-    if (!idUsuario) {
+    if (!idUsuario)
+    {
         mostrarEstadoProgresoEjercicios(areaBarras, "Selecciona un cliente para ver su progreso de ejercicios.");
-        if (leyenda) leyenda.replaceChildren();
-        if (cuerpoTabla) {
-            const cols = tablaHeadRow ? tablaHeadRow.children.length : 2;
-            cuerpoTabla.innerHTML = `<tr><td colspan="${cols}">Selecciona un cliente para ver su progreso de ejercicios.</td></tr>`;
+        if (leyenda)
+        {
+            leyenda.replaceChildren();
+        }
+        if (cuerpoTabla)
+        {
+            let cols = 2;
+            if (tablaHeadRow)
+            {
+                cols = tablaHeadRow.children.length;
+            }
+            cuerpoTabla.innerHTML = '<tr><td colspan="' + cols + '">Selecciona un cliente para ver su progreso de ejercicios.</td></tr>';
         }
         return;
     }
 
-    try {
+    try
+    {
         const resp = await fetch(
-            `../PHP-Code/peso_ejercicios_cliente.php?id_usuario=${encodeURIComponent(idUsuario)}`,
+            "../PHP-Code/peso_ejercicios_cliente.php?id_usuario=" + encodeURIComponent(idUsuario),
             { credentials: "same-origin" }
         );
         const data = await resp.json();
 
-        if (!data || data.status !== "success" || !Array.isArray(data.fechas) || data.fechas.length === 0) {
-            mostrarEstadoProgresoEjercicios(
-                areaBarras,
-                data?.mensaje || "Este cliente aún no tiene progreso de ejercicios registrado."
-            );
-            if (leyenda) leyenda.replaceChildren();
-            if (cuerpoTabla) {
-                const cols = tablaHeadRow ? tablaHeadRow.children.length : 2;
-                cuerpoTabla.innerHTML = `<tr><td colspan="${cols}">${data?.mensaje || "Sin ejercicios registrados para este cliente"}</td></tr>`;
+        if (!data || data["status"] !== "success" || !Array.isArray(data["fechas"]) || data["fechas"].length === 0)
+        {
+            let mensajeVacio = "Este cliente aún no tiene progreso de ejercicios registrado.";
+            if (data && data["mensaje"])
+            {
+                mensajeVacio = data["mensaje"];
+            }
+            mostrarEstadoProgresoEjercicios(areaBarras, mensajeVacio);
+            if (leyenda)
+            {
+                leyenda.replaceChildren();
+            }
+            if (cuerpoTabla)
+            {
+                let cols = 2;
+                if (tablaHeadRow)
+                {
+                    cols = tablaHeadRow.children.length;
+                }
+                let mensajeTabla = "Sin ejercicios registrados para este cliente";
+                if (data && data["mensaje"])
+                {
+                    mensajeTabla = data["mensaje"];
+                }
+                cuerpoTabla.replaceChildren();
+                const filaVacia = document.createElement("tr");
+                const celdaVacia = document.createElement("td");
+                celdaVacia.colSpan = cols;
+                celdaVacia.textContent = mensajeTabla;
+                filaVacia.appendChild(celdaVacia);
+                cuerpoTabla.appendChild(filaVacia);
             }
             return;
         }
 
-        const ejercicios = Array.isArray(data.ejercicios) ? data.ejercicios : [];
-        const fechas = data.fechas;
-
-        if (plano && ejercicios.length > 0) {
-            plano.style.setProperty("--n", String(Math.min(3, ejercicios.length)));
+        let ejercicios = [];
+        if (Array.isArray(data["ejercicios"]))
+        {
+            ejercicios = data["ejercicios"];
         }
+        const fechas = data["fechas"];
 
         let maxPeso = 0;
-        fechas.forEach(f => {
-            ejercicios.forEach(ej => {
-                const val = Number(f.ejercicios?.[ej] ?? 0);
-                if (val > maxPeso) maxPeso = val;
-            });
-        });
-
-        const techoEscala = Math.max(80, Math.ceil(maxPeso / 20) * 20);
-        if (escalaLabels.length === 5) {
-            const paso = techoEscala / 4;
-            escalaLabels.forEach((span, idx) => {
-                span.textContent = String(Math.round(techoEscala - paso * idx));
-            });
+        for (let i = 0; i < fechas.length; i++)
+        {
+            const filaFecha = fechas[i];
+            const ejerciciosDia = filaFecha["ejercicios"] || {};
+            for (let j = 0; j < ejercicios.length; j++)
+            {
+                const nombreEjercicio = ejercicios[j];
+                if (ejerciciosDia[nombreEjercicio] !== undefined)
+                {
+                    const val = Number(ejerciciosDia[nombreEjercicio]);
+                    if (val > maxPeso)
+                    {
+                        maxPeso = val;
+                    }
+                }
+            }
         }
 
-        if (leyenda) {
+        let techoEscala = 80;
+        if (maxPeso > 80)
+        {
+            techoEscala = Math.ceil(maxPeso / 20) * 20;
+        }
+        if (escalaLabels.length === 5)
+        {
+            const paso = techoEscala / 4;
+            for (let i = 0; i < escalaLabels.length; i++)
+            {
+                escalaLabels[i].textContent = String(Math.round(techoEscala - (paso * i)));
+            }
+        }
+
+        if (leyenda)
+        {
             leyenda.replaceChildren();
-            ejercicios.slice(0, 3).forEach((ej, idx) => {
+            for (let i = 0; i < ejercicios.length; i++)
+            {
+                const nombreEjercicio = ejercicios[i];
+                const colorEjercicio = obtenerColorEjercicio(i);
+
                 const li = document.createElement("li");
                 const punto = document.createElement("i");
-                punto.className = `punto e${idx + 1}`;
-                li.append(punto, ej);
+                punto.className = "punto";
+                punto.style.backgroundColor = colorEjercicio;
+
+                li.appendChild(punto);
+                li.appendChild(document.createTextNode(nombreEjercicio));
                 leyenda.appendChild(li);
-            });
+            }
         }
 
-        if (tablaHeadRow) {
+        if (tablaHeadRow)
+        {
             tablaHeadRow.replaceChildren();
             const thFecha = document.createElement("th");
             thFecha.textContent = "Fecha";
             tablaHeadRow.appendChild(thFecha);
 
-            ejercicios.forEach(ej => {
+            for (let i = 0; i < ejercicios.length; i++)
+            {
                 const th = document.createElement("th");
-                th.textContent = `${ej} (kg)`;
+                th.textContent = ejercicios[i] + " (kg)";
                 tablaHeadRow.appendChild(th);
-            });
+            }
         }
 
-        if (cuerpoTabla) {
+        if (cuerpoTabla)
+        {
             cuerpoTabla.replaceChildren();
-            fechas.forEach(f => {
+            for (let i = 0; i < fechas.length; i++)
+            {
+                const filaFecha = fechas[i];
                 const tr = document.createElement("tr");
                 const tdFecha = document.createElement("td");
-                tdFecha.textContent = f.fecha_completa || f.etiqueta;
+                tdFecha.textContent = filaFecha["fecha_completa"] || filaFecha["etiqueta"];
                 tr.appendChild(tdFecha);
 
-                ejercicios.forEach(ej => {
+                const ejerciciosDia = filaFecha["ejercicios"] || {};
+                for (let j = 0; j < ejercicios.length; j++)
+                {
+                    const nombreEjercicio = ejercicios[j];
                     const tdPeso = document.createElement("td");
-                    const val = f.ejercicios?.[ej];
-                    tdPeso.textContent = val !== undefined ? String(val) : "0";
+                    if (ejerciciosDia[nombreEjercicio] !== undefined)
+                    {
+                        tdPeso.textContent = String(ejerciciosDia[nombreEjercicio]);
+                    }
+                    else
+                    {
+                        tdPeso.textContent = "0";
+                    }
                     tr.appendChild(tdPeso);
-                });
+                }
 
                 cuerpoTabla.appendChild(tr);
-            });
+            }
         }
 
-        if (areaBarras) {
+        if (areaBarras)
+        {
             areaBarras.replaceChildren();
-            fechas.forEach(f => {
+            for (let i = 0; i < fechas.length; i++)
+            {
+                const filaFecha = fechas[i];
                 const colFecha = document.createElement("div");
                 colFecha.className = "mes";
 
                 const divBarras = document.createElement("div");
                 divBarras.className = "barras";
 
-                ejercicios.slice(0, 3).forEach((ej, idx) => {
-                    const pesoVal = Number(f.ejercicios?.[ej] ?? 0);
-                    const alturaPct = Math.max(2, Math.min(100, (pesoVal / techoEscala) * 100));
+                let cantidadBarrasDia = 0;
+                const ejerciciosDia = filaFecha["ejercicios"] || {};
 
+                for (let j = 0; j < ejercicios.length; j++)
+                {
+                    const nombreEjercicio = ejercicios[j];
+                    if (ejerciciosDia[nombreEjercicio] === undefined)
+                    {
+                        continue;
+                    }
+
+                    const pesoVal = Number(ejerciciosDia[nombreEjercicio]);
+                    let alturaPct = (pesoVal / techoEscala) * 100;
+                    if (alturaPct < 2)
+                    {
+                        alturaPct = 2;
+                    }
+                    if (alturaPct > 100)
+                    {
+                        alturaPct = 100;
+                    }
+
+                    const colorEjercicio = obtenerColorEjercicio(j);
                     const barra = document.createElement("div");
-                    barra.className = `barra e${idx + 1}`;
-                    barra.style.setProperty("--h", `${alturaPct.toFixed(1)}%`);
-                    barra.dataset.peso = `${pesoVal} kg`;
-                    barra.title = `${ej} (${f.fecha_completa || f.etiqueta}): ${pesoVal} kg`;
+                    barra.className = "barra";
+                    barra.style.backgroundColor = colorEjercicio;
+                    barra.style.setProperty("--h", alturaPct.toFixed(1) + "%");
+                    barra.dataset.peso = pesoVal + " kg";
+                    const etiquetaFecha = filaFecha["fecha_completa"] || filaFecha["etiqueta"];
+                    barra.title = nombreEjercicio + " (" + etiquetaFecha + "): " + pesoVal + " kg";
 
                     divBarras.appendChild(barra);
-                });
+                    cantidadBarrasDia++;
+                }
+
+                if (cantidadBarrasDia < 1)
+                {
+                    cantidadBarrasDia = 1;
+                }
+                colFecha.style.setProperty("--n", String(cantidadBarrasDia));
 
                 const etq = document.createElement("span");
                 etq.className = "etq";
-                etq.textContent = f.etiqueta;
+                etq.textContent = filaFecha["etiqueta"];
 
-                colFecha.append(divBarras, etq);
+                colFecha.appendChild(divBarras);
+                colFecha.appendChild(etq);
                 areaBarras.appendChild(colFecha);
-            });
+            }
         }
-    } catch (err) {
+    }
+    catch (err)
+    {
         console.error("Error al cargar progreso de ejercicios en admin:", err);
         mostrarEstadoProgresoEjercicios(areaBarras, "No se pudo cargar el progreso de ejercicios.");
     }

@@ -36,13 +36,14 @@ async function cargaDia()
     if(rutina.status != "success")
     {
         contenedorTitulo.innerHTML= `<h2>No hay rutina para este dia</h2>`;
+        contenedorEjercicios.innerHTML= ``;
         return;
     }
     const data=rutina.data;
     contenedorTitulo.innerHTML= `<h2>${data.nombre_rutina}</h2>`;
 
     console.log(data.id_rutina);
-    const ejercicios= await cargaListaEjercicios(data.id_rutina);
+    const ejercicios= await cargaListaEjercicios(data.id_rutina, dia);
     if(ejercicios.status != "success")
     {
         // Evita recorrer una lista vacía cuando la rutina no tiene ejercicios
