@@ -49,16 +49,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $conexion = conectaDB();
 
     try {
-        //veo que id esta en la base de datos para segir incrementando
-        $stmtMax = $conexion->query("SELECT id_detalle_rutina FROM detalle_rutinas ORDER BY id_detalle_rutina DESC LIMIT 1");
-        $ultimoRegistro = $stmtMax->fetch(PDO::FETCH_ASSOC);
+        // Saco el numero mas grande real de DET para no chocar despues del 99
+        $queryMax = "SELECT MAX(CAST(SUBSTRING(id_detalle_rutina, 4) AS UNSIGNED)) AS max_numero
+                     FROM detalle_rutinas
+                     WHERE id_detalle_rutina LIKE 'DET%'";
+        $stmtMax = $conexion->query($queryMax);
+        $filaMax = $stmtMax->fetch(PDO::FETCH_ASSOC);
 
-        if ($ultimoRegistro && isset($ultimoRegistro['id_detalle_rutina'])) {
-            $numero_actual = intval(str_replace('DET', '', $ultimoRegistro['id_detalle_rutina']));
-            $siguiente_numero = $numero_actual + 1;
-        } else {
-            //en caso de no encontrar ids lo inicio desde 1
-            $siguiente_numero = 1;
+        $siguiente_numero = 1;
+        if ($filaMax && $filaMax['max_numero'] !== null)
+        {
+            $siguiente_numero = intval($filaMax['max_numero']) + 1;
         }
 
         //aqui es lo mismo para el orden 

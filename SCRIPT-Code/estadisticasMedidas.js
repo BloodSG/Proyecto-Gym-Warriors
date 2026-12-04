@@ -243,23 +243,55 @@ function dibujarGrafica(series, compararTodas) {
         etiquetas.appendChild(etiqueta);
     }
 
-    const fechasUnicas = Array.from(new Set(
-        coordenadasSeries.flatMap(serie => serie.coordenadas.map(punto => punto.timestamp))
-    )).sort((a, b) => a - b);
-    const indicesFechas = new Set();
-    if (fechasUnicas.length <= 6) {
-        fechasUnicas.forEach((_, indice) => indicesFechas.add(indice));
-    } else {
-        for (let indice = 0; indice <= 5; indice++) {
-            indicesFechas.add(Math.round((indice / 5) * (fechasUnicas.length - 1)));
+    const fechasUnicas = [];
+    for (let i = 0; i < coordenadasSeries.length; i++)
+    {
+        const listaPuntos = coordenadasSeries[i].coordenadas;
+        for (let j = 0; j < listaPuntos.length; j++)
+        {
+            const ts = listaPuntos[j].timestamp;
+            if (!fechasUnicas.includes(ts))
+            {
+                fechasUnicas.push(ts);
+            }
+        }
+    }
+    fechasUnicas.sort(function (a, b)
+    {
+        return a - b;
+    });
+
+    const indicesFechas = [];
+    const maxEtiquetas = 12;
+    if (fechasUnicas.length <= maxEtiquetas)
+    {
+        for (let indice = 0; indice < fechasUnicas.length; indice++)
+        {
+            indicesFechas.push(indice);
+        }
+    }
+    else
+    {
+        for (let indice = 0; indice < maxEtiquetas; indice++)
+        {
+            const pos = Math.round((indice / (maxEtiquetas - 1)) * (fechasUnicas.length - 1));
+            if (!indicesFechas.includes(pos))
+            {
+                indicesFechas.push(pos);
+            }
         }
     }
 
-    indicesFechas.forEach(indice => {
+    for (let i = 0; i < indicesFechas.length; i++)
+    {
+        const indice = indicesFechas[i];
         const timestamp = fechasUnicas[indice];
-        const x = rangoFechas === 0
-            ? areaGrafica.izquierda + ancho / 2
-            : areaGrafica.izquierda + ((timestamp - fechaMinima) / rangoFechas) * ancho;
+        let x = areaGrafica.izquierda + (ancho / 2);
+        if (rangoFechas !== 0)
+        {
+            x = areaGrafica.izquierda + (((timestamp - fechaMinima) / rangoFechas) * ancho);
+        }
+
         const etiqueta = crearElementoSvg("text", {
             x: x,
             y: altoGrafica - 20,
@@ -271,7 +303,7 @@ function dibujarGrafica(series, compararTodas) {
             timeZone: "UTC"
         });
         etiquetas.appendChild(etiqueta);
-    });
+    }
 
     graficaMedidas.appendChild(rejilla);
     graficaMedidas.appendChild(etiquetas);
@@ -310,9 +342,19 @@ function dibujarGrafica(series, compararTodas) {
             ? `Comparación normalizada de ${coordenadasSeries.length} medidas en ${totalPuntos} registros`
             : `Evolución de ${coordenadasSeries[0].nombre} en ${totalPuntos} registros`
     );
-    estadoGraficaMedidas.textContent = compararTodas
-        ? `${coordenadasSeries.length} medidas graficadas como índice relativo (primer valor = 100). Pasa el cursor por los puntos para ver el valor original.`
-        : `${totalPuntos} medición${totalPuntos === 1 ? "" : "es"} de ${coordenadasSeries[0].nombre}.`;
+    if (compararTodas)
+    {
+        estadoGraficaMedidas.textContent = "";
+    }
+    else
+    {
+        let palabraMedicion = "mediciones";
+        if (totalPuntos === 1)
+        {
+            palabraMedicion = "medición";
+        }
+        estadoGraficaMedidas.textContent = totalPuntos + " " + palabraMedicion + " de " + coordenadasSeries[0].nombre + ".";
+    }
     if (ultimaMedidaCliente && !compararTodas) {
         const ultimoPunto = coordenadasSeries[0].puntos[coordenadasSeries[0].puntos.length - 1];
         ultimaMedidaCliente.textContent = `${formatoValor(ultimoPunto.valorOriginal)} — ${formatoFecha(ultimoPunto.fecha)}`;

@@ -13,16 +13,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conexion = conectaDB();
 
     try {
-        //agarro el ultimo id que existe en la base de datos y creo la siguiente si no hay una la inicio desde 1
-        $stmtMax = $conexion->query("SELECT id_rutina FROM rutinas ORDER BY id_rutina DESC LIMIT 1");
-        $ultimo = $stmtMax->fetch(PDO::FETCH_ASSOC);
+        // Saco el numero mas grande real de RUT para seguir incrementando sin repetir IDs
+        $queryMax = "SELECT MAX(CAST(SUBSTRING(id_rutina, 4) AS UNSIGNED)) AS max_numero
+                     FROM rutinas
+                     WHERE id_rutina LIKE 'RUT%'";
+        $stmtMax = $conexion->query($queryMax);
+        $filaMax = $stmtMax->fetch(PDO::FETCH_ASSOC);
 
-        if ($ultimo && isset($ultimo['id_rutina'])) {
-            $num = intval(str_replace('RUT', '', $ultimo['id_rutina'])) + 1;
-            $id_rutina = 'RUT' . str_pad($num, 2, '0', STR_PAD_LEFT);
-        } else {
-            $id_rutina = 'RUT01';
+        $num = 1;
+        if ($filaMax && $filaMax['max_numero'] !== null)
+        {
+            $num = intval($filaMax['max_numero']) + 1;
         }
+        $id_rutina = 'RUT' . str_pad($num, 2, '0', STR_PAD_LEFT);
 
         //los usuaruios fijos ya que la fokin base no acepta null
         

@@ -72,12 +72,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $conexion = conectaDB();
 
     try {
-        $stmtMax = $conexion->query("SELECT id_detalle_rutina FROM detalle_rutinas ORDER BY id_detalle_rutina DESC LIMIT 1");
-        $ultimoRegistro = $stmtMax->fetch(PDO::FETCH_ASSOC);
+        $queryMax = "SELECT MAX(CAST(SUBSTRING(id_detalle_rutina, 4) AS UNSIGNED)) AS max_numero
+                     FROM detalle_rutinas
+                     WHERE id_detalle_rutina LIKE 'DET%'";
+        $stmtMax = $conexion->query($queryMax);
+        $filaMax = $stmtMax->fetch(PDO::FETCH_ASSOC);
 
-        $siguiente_numero = ($ultimoRegistro && isset($ultimoRegistro['id_detalle_rutina'])) 
-            ? intval(str_replace('DET', '', $ultimoRegistro['id_detalle_rutina'])) + 1 
-            : 1;
+        $siguiente_numero = 1;
+        if ($filaMax && $filaMax['max_numero'] !== null)
+        {
+            $siguiente_numero = intval($filaMax['max_numero']) + 1;
+        }
 
         $stmtOrden = $conexion->prepare("SELECT MAX(orden) as max_orden FROM detalle_rutinas WHERE id_rutina = ?");
         $stmtOrden->execute([$id_rutina]);
