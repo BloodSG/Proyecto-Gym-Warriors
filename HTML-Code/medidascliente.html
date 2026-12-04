@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../CSS-Code/medidascliente.css?v=3">
     <link rel="stylesheet" href="../CSS-Code/menuCliente.css">
 </head>
+
 <body data-measure-mode="cliente">
     <div class="app-shell">
         <aside class="sidebar">
@@ -109,7 +111,7 @@
                         <article class="measure-stat" data-measure-stat="pierna"><span>Pierna</span><strong>-- cm</strong><small>Sin registros</small></article>
                         <article class="measure-stat" data-measure-stat="gluteo"><span>Glúteo</span><strong>-- cm</strong><small>Sin registros</small></article>
                         <article class="measure-stat" data-measure-stat="pantorrilla"><span>Pantorrilla</span><strong>-- cm</strong><small>Sin registros</small></article>
-                        <article class="measure-stat" data-measure-stat="imd"><span>IMD</span><strong>--</strong><small>Sin registros</small></article>
+                        <article class="measure-stat" data-measure-stat="imd"><span>IMB</span><strong>--</strong><small>Sin registros</small></article>
                         <article class="measure-stat" data-measure-stat="biceral"><span>Grasa visceral</span><strong>--</strong><small>Sin registros</small></article>
                         <article class="measure-stat" data-measure-stat="edad"><span>Edad</span><strong>--</strong><small>Sin registros</small></article>
                     </div>
@@ -130,7 +132,7 @@
                                 <option value="pierna">Pierna</option>
                                 <option value="gluteo">Glúteo</option>
                                 <option value="pantorrilla">Pantorrilla</option>
-                                <option value="imd">IMD</option>
+                                <option value="imd">IMB</option>
                                 <option value="biceral">Grasa visceral (biceral)</option>
                                 <option value="edad">Edad</option>
                             </select>
@@ -147,7 +149,9 @@
                             <table class="measure-data-table">
                                 <thead id="measure-chart-table-head"></thead>
                                 <tbody id="measure-chart-table-body">
-                                    <tr><td>Cargando tus mediciones...</td></tr>
+                                    <tr>
+                                        <td>Cargando tus mediciones...</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -217,15 +221,50 @@
                         <summary>Ver como tabla</summary>
                         <table>
                             <thead>
-                                <tr><th>Mes</th><th>Sentadilla (kg)</th><th>Peso muerto (kg)</th><th>Press de banca (kg)</th></tr>
+                                <tr>
+                                    <th>Mes</th>
+                                    <th>Sentadilla (kg)</th>
+                                    <th>Peso muerto (kg)</th>
+                                    <th>Press de banca (kg)</th>
+                                </tr>
                             </thead>
                             <tbody>
-                                <tr><td>Jun</td><td>35</td><td>45</td><td>25</td></tr>
-                                <tr><td>Jul</td><td>40</td><td>47.5</td><td>27.5</td></tr>
-                                <tr><td>Ago</td><td>42.5</td><td>52.5</td><td>30</td></tr>
-                                <tr><td>Sep</td><td>45</td><td>55</td><td>32.5</td></tr>
-                                <tr><td>Oct</td><td>50</td><td>65</td><td>32.5</td></tr>
-                                <tr><td>Nov</td><td>60</td><td>75</td><td>42.5</td></tr>
+                                <tr>
+                                    <td>Jun</td>
+                                    <td>35</td>
+                                    <td>45</td>
+                                    <td>25</td>
+                                </tr>
+                                <tr>
+                                    <td>Jul</td>
+                                    <td>40</td>
+                                    <td>47.5</td>
+                                    <td>27.5</td>
+                                </tr>
+                                <tr>
+                                    <td>Ago</td>
+                                    <td>42.5</td>
+                                    <td>52.5</td>
+                                    <td>30</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep</td>
+                                    <td>45</td>
+                                    <td>55</td>
+                                    <td>32.5</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct</td>
+                                    <td>50</td>
+                                    <td>65</td>
+                                    <td>32.5</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov</td>
+                                    <td>60</td>
+                                    <td>75</td>
+                                    <td>42.5</td>
+                                </tr>
                             </tbody>
                         </table>
                     </details>
@@ -257,7 +296,7 @@
                                     <th scope="col">Pierna (cm)</th>
                                     <th scope="col">Glúteo (cm)</th>
                                     <th scope="col">Pantorrilla (cm)</th>
-                                    <th scope="col">IMD</th>
+                                    <th scope="col">IMB</th>
                                     <th scope="col">Grasa visceral</th>
                                     <th scope="col">Edad</th>
                                 </tr>
@@ -273,4 +312,5 @@
     <script src="../SCRIPT-Code/mismedidas_cliente.js?v=3"></script>
     <script src="../SCRIPT-Code/estadisticasMedidas.js?v=2"></script>
 </body>
+
 </html>

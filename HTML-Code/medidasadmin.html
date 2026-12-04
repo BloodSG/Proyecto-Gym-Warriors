@@ -132,7 +132,7 @@
                                     <input id="pantorrilla" type="number" step="0.01" min="10" max="100" placeholder="Ej. 36.00" required>
                                 </div>
                                 <div class="field">
-                                    <label for="imd">IMD (valor)</label>
+                                    <label for="imd">IMB (valor)</label>
                                     <input id="imd" type="number" step="0.01" min="1" max="100" placeholder="Ingresa el valor" required>
                                 </div>
                                 <div class="field">
@@ -209,7 +209,7 @@
                                     <option value="pierna">Pierna</option>
                                     <option value="gluteo">Glúteo</option>
                                     <option value="pantorrilla">Pantorrilla</option>
-                                    <option value="imd">IMD</option>
+                                    <option value="imd">IMB</option>
                                     <option value="biceral">Grasa visceral (biceral)</option>
                                     <option value="edad">Edad</option>
                                 </select>
@@ -225,7 +225,9 @@
                                 <table class="measure-data-table">
                                     <thead id="measure-chart-table-head"></thead>
                                     <tbody id="measure-chart-table-body">
-                                        <tr><td>Selecciona un cliente para consultar sus medidas.</td></tr>
+                                        <tr>
+                                            <td>Selecciona un cliente para consultar sus medidas.</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -295,15 +297,50 @@
                             <summary>Ver como tabla</summary>
                             <table>
                                 <thead>
-                                    <tr><th>Mes</th><th>Sentadilla (kg)</th><th>Peso muerto (kg)</th><th>Press de banca (kg)</th></tr>
+                                    <tr>
+                                        <th>Mes</th>
+                                        <th>Sentadilla (kg)</th>
+                                        <th>Peso muerto (kg)</th>
+                                        <th>Press de banca (kg)</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Jun</td><td>35</td><td>45</td><td>25</td></tr>
-                                    <tr><td>Jul</td><td>40</td><td>47.5</td><td>27.5</td></tr>
-                                    <tr><td>Ago</td><td>42.5</td><td>52.5</td><td>30</td></tr>
-                                    <tr><td>Sep</td><td>45</td><td>55</td><td>32.5</td></tr>
-                                    <tr><td>Oct</td><td>50</td><td>65</td><td>32.5</td></tr>
-                                    <tr><td>Nov</td><td>60</td><td>75</td><td>42.5</td></tr>
+                                    <tr>
+                                        <td>Jun</td>
+                                        <td>35</td>
+                                        <td>45</td>
+                                        <td>25</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jul</td>
+                                        <td>40</td>
+                                        <td>47.5</td>
+                                        <td>27.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ago</td>
+                                        <td>42.5</td>
+                                        <td>52.5</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sep</td>
+                                        <td>45</td>
+                                        <td>55</td>
+                                        <td>32.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oct</td>
+                                        <td>50</td>
+                                        <td>65</td>
+                                        <td>32.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nov</td>
+                                        <td>60</td>
+                                        <td>75</td>
+                                        <td>42.5</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </details>
